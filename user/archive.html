@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Archive - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/archive.css">
+
+</head>
+<style>
+              :root {
+              --yellow: #f4b400;
+              --yellow-dark: #d99d00;
+              --dark: #202124;
+              --text: #303134;
+              --muted: #5f6368;
+              --background: #f8f9fa;
+              --white: #ffffff;
+              --border: #dadce0;
+              --danger: #d93025;
+              --green: #188038;
+              --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+          }
+
+          * {
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
+          }
+
+          body {
+              font-family: Arial, Helvetica, sans-serif;
+              background: var(--background);
+              color: var(--text);
+              min-height: 100vh;
+          }
+
+          a {
+              text-decoration: none;
+              color: inherit;
+          }
+
+          button,
+          input,
+          textarea {
+              font-family: inherit;
+          }
+
+          /* =========================================
+           APP
+        ========================================= */
+
+          .app {
+              min-height: 100vh;
+              display: flex;
+              flex-direction: column;
+          }
+
+          /* =========================================
+           HEADER
+        ========================================= */
+
+
+          .top-navbar {
+              height: 70px;
+
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              padding: 0 35px;
+
+              background: #ffffff;
+
+              border-bottom: 1px solid #dadce0;
+          }
+
+          .logo {
+              display: flex;
+              align-items: center;
+
+              gap: 12px;
+
+              color: #202124;
+
+              text-decoration: none;
+
+              font-size: 21px;
+              font-weight: 700;
+          }
+
+          .logo-icon {
+              width: 40px;
+              height: 40px;
+
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              background: #f4b400;
+
+              border-radius: 10px;
+
+              font-weight: 800;
+          }
+
+          .top-menu {
+              display: flex;
+
+              align-items: center;
+
+              gap: 30px;
+          }
+
+          .top-menu a {
+              text-decoration: none;
+
+              color: #5f6368;
+
+              font-size: 14px;
+
+              font-weight: 600;
+          }
+
+          .top-menu a:hover {
+              color: #b27b00;
+          }
+
+          /* =========================================
+           CONTENT
+        ========================================= */
+
+          .content-area {
+              flex: 1;
+              display: flex;
+          }
+
+          /* ==========================================
+   SIDEBAR
+========================================== */
+
+          .sidebar {
+              width: 270px;
+
+              background: #ffffff;
+
+              border-right: 1px solid #dadce0;
+
+              padding: 25px 15px;
+
+              flex-shrink: 0;
+          }
+
+
+          /* SIDEBAR ITEM */
+
+          .sidebar-item {
+              display: flex;
+              align-items: center;
+
+              gap: 15px;
+
+              padding: 14px 18px;
+
+              margin-bottom: 7px;
+
+              border-radius: 10px;
+
+              text-decoration: none;
+
+              color: #5f6368;
+
+              font-size: 14px;
+              font-weight: 500;
+
+              transition: 0.2s;
+          }
+
+          .sidebar-item:hover {
+              background: #fff8d7;
+
+              color: #202124;
+          }
+
+          .sidebar-item.active {
+              background: #fff3b0;
+
+              color: #202124;
+
+              font-weight: 700;
+          }
+
+
+          /* ICON */
+
+          .sidebar-icon {
+              width: 25px;
+
+              text-align: center;
+
+              font-size: 18px;
+          }
+
+
+          /* =========================================
+           MAIN
+        ========================================= */
+
+          .main {
+              flex: 1;
+              padding: 35px 45px;
+          }
+
+          .main-header {
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+
+              margin-bottom: 30px;
+          }
+
+          .page-label {
+              color: #9b7100;
+
+              font-size: 11px;
+              font-weight: 800;
+
+              letter-spacing: 2px;
+
+              margin-bottom: 8px;
+          }
+
+          .main-header h1 {
+              font-size: 32px;
+              margin-bottom: 8px;
+          }
+
+          .main-header p {
+              color: var(--muted);
+              font-size: 14px;
+          }
+
+          /* =========================================
+           ARCHIVE CARD
+        ========================================= */
+
+          .archive-container {
+              background: var(--white);
+
+              border: 1px solid var(--border);
+
+              border-radius: 12px;
+
+              overflow: hidden;
+
+              box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+          }
+
+          .archive-header {
+              padding: 18px 22px;
+
+              border-bottom: 1px solid var(--border);
+
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+          }
+
+          .archive-header h2 {
+              font-size: 17px;
+          }
+
+          .archive-count {
+              color: var(--muted);
+              font-size: 12px;
+          }
+
+          /* =========================================
+           NOTE LIST
+        ========================================= */
+
+          .notes-list {
+              display: flex;
+              flex-direction: column;
+          }
+
+          .note-item {
+              padding: 20px 22px;
+
+              border-bottom: 1px solid #eeeeee;
+
+              display: flex;
+              align-items: flex-start;
+              justify-content: space-between;
+
+              gap: 20px;
+
+              transition: 0.2s ease;
+          }
+
+          .note-item:last-child {
+              border-bottom: none;
+          }
+
+          .note-item:hover {
+              background: #fffdf5;
+          }
+
+          .note-item.label-archive-card {
+              margin: 12px;
+              border: 0;
+              border-radius: 16px;
+              min-height: 180px;
+              padding: 18px;
+              box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+          }
+
+          .label-archive-card.theme-white { background: #f1f3f4; color: #1f2937; }
+          .label-archive-card.theme-blue { background: #dfeeff; color: #0f172a; }
+          .label-archive-card.theme-navy { background: #24344d; color: #f4f7fb; }
+          .label-archive-card.theme-green { background: #2e4d45; color: #f4f7f4; }
+          .label-archive-card.theme-red { background: #f6d9d9; color: #3b1e1e; }
+          .label-archive-card.theme-gold { background: #f5ebbf; color: #2d2a1f; }
+
+          .label-archive-card .note-content {
+              display: grid !important;
+              grid-template-columns: minmax(0, 1fr);
+              align-content: start;
+              justify-items: start;
+              gap: 6px;
+              min-height: 0 !important;
+          }
+
+          .label-archive-card .note-title {
+              margin: 0 !important;
+              font-size: 22px;
+              text-align: left !important;
+          }
+
+          .label-archive-card .note-text {
+              margin: 0 !important;
+              color: inherit;
+              text-align: left !important;
+              white-space: pre-wrap;
+          }
+
+          .label-archive-card .note-date {
+              margin: 4px 0 0 !important;
+              text-align: left !important;
+          }
+
+          .label-archive-colors {
+              display: flex;
+              gap: 8px;
+              margin-top: 6px;
+          }
+
+          .label-archive-color {
+              width: 12px;
+              height: 12px;
+              border-radius: 50%;
+              border: 2px solid rgba(0, 0, 0, 0.12);
+          }
+
+          .label-archive-color.white { background: #f1f4f8; }
+          .label-archive-color.blue { background: #7bb4ff; }
+          .label-archive-color.green { background: #6cc67d; }
+          .label-archive-color.red { background: #f07d7d; }
+          .label-archive-color.gold { background: #e6d977; }
+
+          .archive-label-editor-backdrop {
+              position: fixed;
+              inset: 0;
+              z-index: 1000;
+              display: none;
+              align-items: center;
+              justify-content: center;
+              padding: 24px;
+              background: rgba(8, 16, 18, 0.32);
+          }
+
+          .archive-label-editor-backdrop.show { display: flex; }
+
+          .archive-label-editor {
+              width: min(100%, 900px);
+              min-height: 380px;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              padding: 26px 28px 18px;
+              border-radius: 12px;
+              box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+          }
+
+          .archive-label-editor.theme-white { background: #f1f3f4; color: #1f2937; }
+          .archive-label-editor.theme-blue { background: #dfeeff; color: #0f172a; }
+          .archive-label-editor.theme-navy { background: #24344d; color: #f4f7fb; }
+          .archive-label-editor.theme-green { background: #2e4d45; color: #f4f7f4; }
+          .archive-label-editor.theme-red { background: #f6d9d9; color: #3b1e1e; }
+          .archive-label-editor.theme-gold { background: #f5ebbf; color: #2d2a1f; }
+
+          .archive-label-editor-title,
+          .archive-label-editor-body {
+              width: 100%;
+              border: 0;
+              outline: 0;
+              background: transparent;
+              color: inherit;
+          }
+
+          .archive-label-editor-title {
+              margin-bottom: 14px;
+              font-size: 26px;
+              font-weight: 800;
+          }
+
+          .archive-label-editor-body {
+              min-height: 180px;
+              resize: vertical;
+              font-size: 18px;
+              line-height: 1.6;
+          }
+
+          .archive-label-editor-footer,
+          .archive-label-editor-colors,
+          .archive-label-editor-actions {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+          }
+
+          .archive-label-editor-footer {
+              justify-content: space-between;
+              margin-top: 18px;
+          }
+
+          .archive-label-editor-colors { gap: 14px; }
+
+          .archive-label-editor-color {
+              width: 20px;
+              height: 20px;
+              border: 2px solid rgba(0, 0, 0, 0.18);
+              border-radius: 50%;
+              cursor: pointer;
+          }
+
+          .archive-label-editor-color.selected { box-shadow: 0 0 0 3px rgba(255,255,255,0.45); }
+          .archive-label-editor-color.white { background: #f1f4f8; }
+          .archive-label-editor-color.blue { background: #7bb4ff; }
+          .archive-label-editor-color.navy { background: #3a4d7a; }
+          .archive-label-editor-color.green { background: #6cc67d; }
+          .archive-label-editor-color.red { background: #f07d7d; }
+          .archive-label-editor-color.gold { background: #e6d977; }
+
+          .archive-label-editor-actions button {
+              padding: 11px 18px;
+              border: 1px solid rgba(0, 0, 0, 0.2);
+              border-radius: 9px;
+              background: transparent;
+              color: inherit;
+              font-weight: 700;
+              cursor: pointer;
+          }
+
+          .archive-label-editor-actions .save-archive-label {
+              border-color: transparent;
+              background: #9ad9d7;
+              color: #1a2e35;
+          }
+
+          .note-content {
+              flex: 1;
+          }
+
+          .note-title {
+              font-size: 16px;
+              font-weight: 700;
+
+              margin-bottom: 7px;
+          }
+
+          .note-text {
+              color: var(--muted);
+
+              font-size: 13px;
+
+              line-height: 1.6;
+
+              max-width: 700px;
+          }
+
+          .note-date {
+              margin-top: 9px;
+
+              color: #9aa0a6;
+
+              font-size: 10px;
+          }
+
+          /* =========================================
+           ACTIONS
+        ========================================= */
+
+          .note-actions {
+              display: flex;
+              gap: 8px;
+
+              flex-shrink: 0;
+          }
+
+          .action-btn {
+              min-width: 38px;
+              height: 36px;
+
+              padding: 0 10px;
+
+              border: 1px solid var(--border);
+
+              background: white;
+
+              border-radius: 7px;
+
+              cursor: pointer;
+
+              font-size: 12px;
+
+              transition: 0.2s ease;
+          }
+
+          .action-btn:hover {
+              background: #f8f9fa;
+          }
+
+          .restore-btn:hover {
+              color: var(--green);
+              border-color: #b7dfc1;
+              background: #f1f8f3;
+          }
+
+          .delete-btn:hover {
+              color: var(--danger);
+              border-color: #f5c2c0;
+              background: #fff5f5;
+          }
+
+          /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+          .empty-state {
+              display: none;
+
+              text-align: center;
+
+              padding: 75px 20px;
+          }
+
+          .empty-icon {
+              width: 75px;
+              height: 75px;
+
+              margin: 0 auto 18px;
+
+              background: #fff3b0;
+
+              border-radius: 50%;
+
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              font-size: 32px;
+          }
+
+          .empty-state h3 {
+              font-size: 18px;
+              margin-bottom: 8px;
+          }
+
+          .empty-state p {
+              color: var(--muted);
+              font-size: 13px;
+          }
+
+          /* =========================================
+           FOOTER
+        ========================================= */
+
+          .footer {
+              margin-top: 35px;
+
+              padding-top: 18px;
+
+              border-top: 1px solid var(--border);
+
+              text-align: center;
+
+              color: #80868b;
+
+              font-size: 11px;
+          }
+
+          /* =========================================
+           MOBILE
+        ========================================= */
+
+          @media (max-width: 800px) {
+
+              .top-header {
+                  padding: 0 18px;
+              }
+
+              .sidebar {
+                  width: 75px;
+                  padding: 25px 8px;
+              }
+
+              .sidebar-title {
+                  display: none;
+              }
+
+              .menu-item {
+                  justify-content: center;
+                  padding: 13px 5px;
+              }
+
+              .menu-text {
+                  display: none;
+              }
+
+              .main {
+                  padding: 25px 18px;
+              }
+          }
+
+          @media (max-width: 600px) {
+
+              .main-header {
+                  flex-direction: column;
+                  gap: 10px;
+              }
+
+              .main-header h1 {
+                  font-size: 27px;
+              }
+
+              .note-item {
+                  flex-direction: column;
+              }
+
+              .note-actions {
+                  width: 100%;
+              }
+
+              .action-btn {
+                  flex: 1;
+              }
+
+              .logo span:last-child {
+                  display: none;
+              }
+
+              .header-right {
+                  gap: 10px;
+              }
+
+              .add-top,
+              .logout {
+                  font-size: 12px;
+              }
+          }
+</style>
+<body>
+
+    <div class="app">
+
+        <!-- ==========================================
+         TOP NAVBAR
+    =========================================== -->
+
+        <header class="top-navbar">
+
+            <a href="dashboard.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Keep Notes</span>
+            </a>
+
+            <nav class="top-menu">
+
+                <a href="dashboard.html">
+                    Home
+                </a>
+
+                <a href="/index.html" id="logoutBtn">
+                    Logout
+                </a>
+
+            </nav>
+
+        </header>
+
+        <!-- =========================================
+             CONTENT AREA
+        ========================================= -->
+
+        <div class="content-area">
+
+            <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="sidebar">
+
+            <a href="/user/dashboard.html" class="sidebar-item">
+                <span class="sidebar-icon">＋</span>
+                <span>Add New Notes</span>
+            </a>
+
+            <a href="/user/reminder.html" class="sidebar-item">
+                <span class="sidebar-icon">⏰</span>
+                <span>Reminder</span>
+            </a>
+
+            <a href="/user/labels.html" class="sidebar-item">
+                <span class="sidebar-icon">🏷</span>
+                <span>Labels</span>
+            </a>
+
+            <a href="/user/deleted.html" class="sidebar-item">
+                <span class="sidebar-icon">🗑</span>
+                <span>Deleted</span>
+            </a>
+
+            <a href="/user/archive.html" class="sidebar-item active" id="newNotesBtn">
+                <span class="sidebar-icon">📦</span>
+                <span>Archive</span>
+            </a>
+
+            <a href="/user/setting.html" class="sidebar-item">
+                <span class="sidebar-icon">⚙</span>
+                <span>Setting</span>
+            </a>
+
+            <a href="/user/profile.html" class="sidebar-item">
+                <span class="sidebar-icon">👤</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="/user/help.html" class="sidebar-item">
+                <span class="sidebar-icon">❓</span>
+                <span>Help &amp; Feedback</span>
+            </a>
+
+        </aside>
+
+
+            <!-- =====================================
+                 MAIN
+            ====================================== -->
+
+            <main class="main">
+
+                <div class="main-header">
+
+                    <div>
+
+
+                    <div class="archive-label-editor-backdrop" id="archiveLabelEditorBackdrop">
+                        <div class="archive-label-editor theme-white" id="archiveLabelEditor">
+                            <div>
+                                <input class="archive-label-editor-title" id="archiveLabelEditorTitle" type="text" aria-label="Label title">
+                                <textarea class="archive-label-editor-body" id="archiveLabelEditorBody" aria-label="Label notes"></textarea>
+                            </div>
+                            <div class="archive-label-editor-footer">
+                                <div class="archive-label-editor-colors" id="archiveLabelEditorColors">
+                                    <span class="archive-label-editor-color white selected" data-color="white" title="White"></span>
+                                    <span class="archive-label-editor-color blue" data-color="blue" title="Blue"></span>
+                                    <span class="archive-label-editor-color navy" data-color="navy" title="Navy"></span>
+                                    <span class="archive-label-editor-color green" data-color="green" title="Green"></span>
+                                    <span class="archive-label-editor-color red" data-color="red" title="Red"></span>
+                                    <span class="archive-label-editor-color gold" data-color="gold" title="Gold"></span>
+                                </div>
+                                <div class="archive-label-editor-actions">
+                                    <button type="button" id="cancelArchiveLabelEdit">Cancel</button>
+                                    <button type="button" class="save-archive-label" id="saveArchiveLabelEdit">Save changes</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="page-label">
+                            SAVED NOTES
+                        </div>
+
+                        <h1>
+                            Archive
+                        </h1>
+
+                        <p>
+                            Notes that you have archived are kept here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     ARCHIVE
+                ================================== -->
+
+                <section class="archive-container">
+
+                    <div class="archive-header">
+
+                        <h2>
+                            Archived Notes
+                        </h2>
+
+                        <span class="archive-count" id="archiveCount">
+
+                            0 notes
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="notes-list" id="notesList">
+                    </div>
+
+
+                    <!-- EMPTY -->
+
+                    <div class="empty-state" id="emptyState">
+
+                        <div class="empty-icon">
+                            📦
+                        </div>
+
+                        <h3>
+                            No archived notes
+                        </h3>
+
+                        <p>
+                            Notes you archive will appear here.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="footer">
+                    © 2026 Keep Notes — All rights reserved.
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =============================================
+         JAVASCRIPT
+    ============================================== -->
+
+    <script src="/js/keep-notes-settings.js"></script>
+    <script>
+
+        /* =========================================
+           LOAD ARCHIVED NOTES
+        ========================================= */
+
+        function getCurrentUserIdForArchive() {
+            try {
+                const user = JSON.parse(localStorage.getItem("user") || "null");
+                return user ? String(user._id || user.id || "guest") : "guest";
+            } catch (error) {
+                return "guest";
+            }
+        }
+
+        const archiveStorageKey = `keepNotesArchived_${getCurrentUserIdForArchive()}`;
+        let archivedNotes = JSON.parse(localStorage.getItem(archiveStorageKey) || "[]");
+        let activeEditingArchivedLabelId = null;
+        let activeArchivedLabelColor = "white";
+
+
+        /* =========================================
+           DISPLAY NOTES
+        ========================================= */
+
+        function renderArchivedNotes() {
+
+            const list =
+                document.getElementById("notesList");
+
+            const empty =
+                document.getElementById("emptyState");
+
+            const count =
+                document.getElementById("archiveCount");
+
+
+            list.innerHTML = "";
+
+
+            /* COUNT */
+
+            count.textContent =
+                `${archivedNotes.length} ${archivedNotes.length === 1
+                    ? "note"
+                    : "notes"
+                }`;
+
+
+            /* EMPTY */
+
+            if (archivedNotes.length === 0) {
+
+                empty.style.display = "block";
+
+                return;
+            }
+
+
+            empty.style.display = "none";
+
+
+            /* NOTES */
+
+            archivedNotes.forEach(function (note) {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = note.source === "label"
+                    ? `note-item label-archive-card theme-${note.color || note.labelData?.color || "white"}`
+                    : "note-item";
+
+
+                item.innerHTML = `
+
+                    <div class="note-content">
+
+                        <div class="note-title">
+                            ${escapeHTML(note.title)}
+                        </div>
+
+                        <div class="note-text">
+                            ${escapeHTML(note.text || note.labelData?.note || "No items")}
+                        </div>
+
+                        <div class="note-date">
+                            Archived on ${escapeHTML(
+                    note.date || "Recently"
+                )}
+                        </div>
+
+                        ${note.source === "label" ? `
+                            <div class="label-archive-colors" aria-label="Label colors">
+                                <span class="label-archive-color white"></span>
+                                <span class="label-archive-color blue"></span>
+                                <span class="label-archive-color green"></span>
+                                <span class="label-archive-color red"></span>
+                                <span class="label-archive-color gold"></span>
+                            </div>
+                        ` : ""}
+
+                    </div>
+
+
+                    <div class="note-actions">
+
+                        <button
+                            class="action-btn restore-btn"
+                            onclick="restoreNote(${note.id})">
+
+                            ↩ Restore
+
+                        </button>
+
+
+                        <button
+                            class="action-btn delete-btn"
+                            onclick="deleteArchivedNote(${note.id})">
+
+                            🗑 Delete
+
+                        </button>
+
+                    </div>
+
+                `;
+
+                if (note.source === "label") {
+                    item.querySelector(".note-content").style.cursor = "pointer";
+                    item.querySelector(".note-content").addEventListener("click", function () {
+                        openArchivedLabelEditor(note.id);
+                    });
+                }
+
+
+                list.appendChild(item);
+
+            });
+
+        }
+
+
+        function openArchivedLabelEditor(id) {
+            const note = archivedNotes.find(item => String(item.id) === String(id));
+            if (!note || note.source !== "label") return;
+
+            activeEditingArchivedLabelId = note.id;
+            activeArchivedLabelColor = note.color || note.labelData?.color || "white";
+            document.getElementById("archiveLabelEditorTitle").value = note.title || "";
+            document.getElementById("archiveLabelEditorBody").value = note.text || note.labelData?.note || "";
+            document.getElementById("archiveLabelEditor").className = `archive-label-editor theme-${activeArchivedLabelColor}`;
+            document.querySelectorAll(".archive-label-editor-color").forEach(color => {
+                color.classList.toggle("selected", color.dataset.color === activeArchivedLabelColor);
+            });
+            document.getElementById("archiveLabelEditorBackdrop").classList.add("show");
+            document.getElementById("archiveLabelEditorTitle").focus();
+        }
+
+
+        function closeArchivedLabelEditor() {
+            activeEditingArchivedLabelId = null;
+            document.getElementById("archiveLabelEditorBackdrop").classList.remove("show");
+        }
+
+
+        function saveArchivedLabelEditor() {
+            const note = archivedNotes.find(item => String(item.id) === String(activeEditingArchivedLabelId));
+            if (!note) return;
+
+            const title = document.getElementById("archiveLabelEditorTitle").value.trim();
+            const text = document.getElementById("archiveLabelEditorBody").value.trim();
+            note.title = title || note.title || "Untitled";
+            note.text = text;
+            note.color = activeArchivedLabelColor;
+            note.labelData = {
+                ...(note.labelData || {}),
+                name: note.title,
+                note: text,
+                color: activeArchivedLabelColor
+            };
+
+            localStorage.setItem(archiveStorageKey, JSON.stringify(archivedNotes));
+            renderArchivedNotes();
+            closeArchivedLabelEditor();
+        }
+
+
+        /* =========================================
+           RESTORE NOTE
+        ========================================= */
+
+        function restoreNote(id) {
+
+            const note =
+                archivedNotes.find(
+                    item => item.id === id
+                );
+
+
+            if (!note) {
+                return;
+            }
+
+
+            const confirmRestore =
+                confirm(
+                    `Restore "${note.title}"?`
+                );
+
+
+            if (!confirmRestore) {
+                return;
+            }
+
+
+            /* Remove from archive */
+
+            archivedNotes =
+                archivedNotes.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                archiveStorageKey,
+                JSON.stringify(archivedNotes)
+            );
+
+
+            if (note.source === "label" && note.labelData) {
+                const labelsKey = `keepNotesLabels_${getCurrentUserIdForArchive()}`;
+                const labels = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+                labels.push(note.labelData);
+                localStorage.setItem(labelsKey, JSON.stringify(labels));
+            } else {
+                const notesKey = `keepNotesNotes_${getCurrentUserIdForArchive()}`;
+                const notes = JSON.parse(localStorage.getItem(notesKey) || "[]");
+                notes.push(note);
+                localStorage.setItem(notesKey, JSON.stringify(notes));
+            }
+
+
+            renderArchivedNotes();
+
+
+            alert("Note restored successfully.");
+
+        }
+
+
+        /* =========================================
+           DELETE ARCHIVED NOTE
+        ========================================= */
+
+        function deleteArchivedNote(id) {
+
+            const note =
+                archivedNotes.find(
+                    item => item.id === id
+                );
+
+
+            if (!note) {
+                return;
+            }
+
+
+            if (window.KeepNotesSettings.load().confirmDelete &&
+                !confirm(`Permanently delete "${note.title}"?`)) {
+                return;
+            }
+
+
+            archivedNotes =
+                archivedNotes.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                archiveStorageKey,
+                JSON.stringify(archivedNotes)
+            );
+
+
+            renderArchivedNotes();
+
+        }
+
+
+        /* =========================================
+           HTML ESCAPE
+        ========================================= */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =========================================
+           LOGOUT
+        ========================================= */
+
+        function logoutUser() {
+
+            localStorage.removeItem("token");
+
+            localStorage.removeItem("user");
+
+        }
+
+
+        /* =========================================
+           START
+        ========================================= */
+
+        renderArchivedNotes();
+
+        document.getElementById("cancelArchiveLabelEdit").addEventListener("click", closeArchivedLabelEditor);
+        document.getElementById("saveArchiveLabelEdit").addEventListener("click", saveArchivedLabelEditor);
+        document.querySelectorAll(".archive-label-editor-color").forEach(color => {
+            color.addEventListener("click", function () {
+                activeArchivedLabelColor = this.dataset.color;
+                document.getElementById("archiveLabelEditor").className = `archive-label-editor theme-${activeArchivedLabelColor}`;
+                document.querySelectorAll(".archive-label-editor-color").forEach(dot => {
+                    dot.classList.toggle("selected", dot === this);
+                });
+            });
+        });
+        document.getElementById("archiveLabelEditorBackdrop").addEventListener("click", function (event) {
+            if (event.target === this) closeArchivedLabelEditor();
+        });
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeArchivedLabelEditor();
+        });
+
+    </script>
+
+</body>
+
+</html>

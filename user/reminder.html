@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reminders - Keep Notes</title>
+
+    <!-- <link rel="stylesheet" href="../assets/css/reminder.css"> -->
+</head>
+<style>
+    /* ==========================================
+   KEEP NOTES - REMINDER PAGE
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #202124;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.top-navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #202124;
+
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4b400;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+.top-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.top-menu a {
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.top-menu a:hover {
+    color: #b27b00;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    flex-shrink: 0;
+
+    padding: 25px 15px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dadce0;
+}
+
+.sidebar-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #fff8d7;
+
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background: #fff3b0;
+
+    color: #202124;
+
+    font-weight: 700;
+}
+
+.sidebar-icon {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    flex: 1;
+
+    padding: 45px;
+
+    max-width: 1250px;
+
+    margin: 0 auto;
+     padding: 30px 30px !important;   /* space aur kam chahiye to 20px kar dijiye */
+    max-width: none !important;
+}
+
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.page-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.page-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #b27b00;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.page-header h1 {
+    margin-bottom: 8px;
+
+    font-size: 34px;
+
+    letter-spacing: -1px;
+}
+
+.page-header p {
+    color: #5f6368;
+
+    font-size: 13px;
+}
+
+.create-reminder-btn {
+    padding: 14px 22px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #f4b400;
+
+    color: #202124;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.create-reminder-btn:hover {
+    background: #d99d00;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   STATS
+========================================== */
+
+.reminder-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-bottom: 45px;
+}
+
+.stat-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 20px;
+
+    background: #ffffff;
+
+    border: 1px solid #e0e0e0;
+
+    border-radius: 12px;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #fff3b0;
+
+    font-size: 20px;
+}
+
+.stat-number {
+    display: block;
+
+    margin-bottom: 3px;
+
+    font-size: 23px;
+
+    font-weight: 700;
+}
+
+.stat-title {
+    color: #80868b;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   REMINDER SECTION
+========================================== */
+
+.reminder-section {
+    max-width: 1000px;
+}
+
+.section-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+}
+
+.section-heading span {
+    color: #80868b;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px;
+
+    background: #ffffff;
+
+    border: 1px dashed #dadce0;
+
+    border-radius: 15px;
+
+    text-align: center;
+}
+
+.empty-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 50%;
+
+    background: #fff3b0;
+
+    font-size: 28px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+
+    font-size: 18px;
+}
+
+.empty-state p {
+    max-width: 380px;
+
+    margin-bottom: 20px;
+
+    color: #80868b;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+.empty-state button {
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #f4b400;
+
+    color: #202124;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* ==========================================
+   REMINDER LIST
+========================================== */
+
+.reminder-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.reminder-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 18px;
+
+    background: #ffffff;
+
+    border: 1px solid #e0e0e0;
+
+    border-radius: 12px;
+
+    transition: 0.2s;
+}
+
+.reminder-card:hover {
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.06);
+
+    transform: translateY(-2px);
+}
+
+.reminder-card.completed {
+    opacity: 0.6;
+}
+
+.reminder-card.completed h3 {
+    text-decoration: line-through;
+}
+
+
+/* CHECK */
+
+.reminder-check {
+    width: 28px;
+    height: 28px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #dadce0;
+
+    border-radius: 50%;
+
+    color: #202124;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.reminder-card.completed .reminder-check {
+    background: #f4b400;
+
+    border-color: #f4b400;
+}
+
+
+/* CONTENT */
+
+.reminder-content {
+    flex: 1;
+}
+
+.reminder-content h3 {
+    margin-bottom: 6px;
+
+    font-size: 15px;
+}
+
+.reminder-content p {
+    margin-bottom: 10px;
+
+    color: #80868b;
+
+    font-size: 12px;
+}
+
+.reminder-meta {
+    display: flex;
+
+    gap: 18px;
+
+    color: #9aa0a6;
+
+    font-size: 10px;
+}
+
+
+/* DELETE */
+
+.delete-reminder {
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    opacity: 0.5;
+
+    font-size: 15px;
+}
+
+.delete-reminder:hover {
+    opacity: 1;
+}
+
+
+/* ==========================================
+   MODAL
+========================================== */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(32, 33, 36, 0.45);
+
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+
+    width: min(100%, 500px);
+
+    padding: 30px;
+
+    background: #ffffff;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.close-modal {
+    position: absolute;
+
+    top: 15px;
+
+    right: 18px;
+
+    width: 30px;
+    height: 30px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #80868b;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+.modal-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #b27b00;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.modal-header h2 {
+    margin-bottom: 6px;
+
+    font-size: 25px;
+}
+
+.modal-header p {
+    margin-bottom: 25px;
+
+    color: #80868b;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #dadce0;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-family: inherit;
+
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #f4b400;
+
+    box-shadow:
+        0 0 0 3px rgba(244, 180, 0, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.notification-help {
+    margin-top: -6px;
+    margin-bottom: 18px;
+    color: #5f6368;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.notification-help button {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #dadce0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #202124;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notification-help button:hover {
+    border-color: #f4b400;
+}
+
+.sms-fallback-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    color: #202124;
+    font-size: 12px;
+}
+
+.sms-fallback-option input {
+    width: 16px;
+    height: 16px;
+    accent-color: #b27b00;
+}
+
+.sms-phone-input {
+    margin-top: 10px;
+}
+
+.sms-phone-input:disabled {
+    background: #f1f3f4;
+    color: #80868b;
+}
+
+.notification-status {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.form-row {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 15px;
+}
+
+
+/* ==========================================
+   MODAL BUTTONS
+========================================== */
+
+.modal-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+}
+
+.cancel-btn {
+    border: 1px solid #dadce0;
+
+    background: #ffffff;
+
+    color: #5f6368;
+}
+
+.save-btn {
+    border: none;
+
+    background: #f4b400;
+
+    color: #202124;
+}
+
+.save-btn:hover {
+    background: #d99d00;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 800px) {
+
+    .top-navbar {
+        padding: 0 18px;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        padding: 30px 20px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .reminder-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .top-navbar {
+        height: 60px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .top-menu {
+        gap: 12px;
+    }
+
+    .top-menu a {
+        font-size: 11px;
+    }
+
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+
+        display: flex;
+
+        overflow-x: auto;
+
+        padding: 10px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #dadce0;
+    }
+
+    .sidebar-item {
+        min-width: max-content;
+
+        margin: 0 3px;
+
+        padding: 10px 12px;
+
+        font-size: 11px;
+    }
+
+    .main-content {
+        padding: 25px 15px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+    }
+
+    .create-reminder-btn {
+        width: 100%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .reminder-card {
+        align-items: flex-start;
+    }
+
+    .reminder-meta {
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+    .modal {
+        padding: 25px 20px;
+    }
+
+}
+
+@media (max-width: 850px) {
+    body:has(.sidebar-item) .dashboard {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: stretch;
+        min-height: 0;
+    }
+
+    body:has(.sidebar-item) .sidebar {
+        position: relative !important;
+        display: flex !important;
+        flex: 0 0 clamp(112px, 28vw, 145px) !important;
+        flex-direction: column !important;
+        align-items: stretch;
+        gap: 4px;
+        width: clamp(112px, 28vw, 145px) !important;
+        max-width: clamp(112px, 28vw, 145px) !important;
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 6px !important;
+        border-right: 1px solid #dadce0 !important;
+        border-bottom: 0 !important;
+    }
+
+    body:has(.sidebar-item) .sidebar-item {
+        flex: 0 0 auto;
+        min-width: 0;
+        width: 100%;
+        white-space: normal;
+        line-height: 1.2;
+        margin: 0 !important;
+        padding: 10px 7px !important;
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    body:has(.sidebar-item) .main-content {
+        width: auto !important;
+        max-width: none;
+        min-width: 0;
+        flex: 1 1 auto;
+        padding: 18px 12px !important;
+    }
+
+    .page-header {
+        margin-bottom: 24px;
+    }
+
+    .reminder-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .reminder-section {
+        max-width: 100%;
+    }
+}
+</style>
+<body>
+
+    <!-- ==========================================
+         TOP NAVBAR
+    =========================================== -->
+
+    <header class="top-navbar">
+
+        <a href="dashboard.html" class="logo">
+            <span class="logo-icon">K</span>
+            <span>Keep Notes</span>
+        </a>
+
+        <nav class="top-menu">
+
+            <a href="dashboard.html">
+                Home
+            </a>
+
+
+            <a href="/index.html" id="logoutBtn">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==========================================
+         MAIN DASHBOARD
+    =========================================== -->
+
+    <div class="dashboard">
+
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="sidebar-icon">＋</span>
+                <span>Add New Notes</span>
+            </a>
+
+            <a href="reminder.html" class="sidebar-item active">
+                <span class="sidebar-icon">⏰</span>
+                <span>Reminder</span>
+            </a>
+
+            <a href="labels.html" class="sidebar-item">
+                <span class="sidebar-icon">🏷</span>
+                <span>Labels</span>
+            </a>
+
+            <a href="deleted.html" class="sidebar-item">
+                <span class="sidebar-icon">🗑</span>
+                <span>Deleted</span>
+            </a>
+
+            <a href="/user/archive.html" class="sidebar-item">
+                <span class="sidebar-icon">📦</span>
+                <span>Archive</span>
+            </a>
+
+            <a href="setting.html" class="sidebar-item">
+                <span class="sidebar-icon">⚙</span>
+                <span>Setting</span>
+            </a>
+
+            <a href="profile.html" class="sidebar-item">
+                <span class="sidebar-icon">👤</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="help.html" class="sidebar-item">
+                <span class="sidebar-icon">❓</span>
+                <span>Help &amp; Feedback</span>
+            </a>
+
+        </aside>
+
+
+        <!-- ======================================
+             MAIN CONTENT
+        ======================================= -->
+
+        <main class="main-content">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <span class="page-label">
+                        KEEP NOTES
+                    </span>
+
+                    <h1>
+                        Reminders
+                    </h1>
+
+                    <p>
+                        Keep track of important tasks and never
+                        miss something important.
+                    </p>
+                </div>
+
+                <button class="create-reminder-btn" id="createReminderBtn">
+                    ＋ New Reminder
+                </button>
+
+            </div>
+
+
+            <!-- ==================================
+                 REMINDER STATS
+            =================================== -->
+
+            <div class="reminder-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ⏰
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="totalReminders">
+                            0
+                        </span>
+
+                        <span class="stat-title">
+                            Total Reminders
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        📅
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="todayReminders">
+                            0
+                        </span>
+
+                        <span class="stat-title">
+                            Today
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        ✓
+                    </div>
+
+                    <div>
+                        <span class="stat-number" id="completedReminders">
+                            0
+                        </span>
+
+                        <span class="stat-title">
+                            Completed
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 REMINDER LIST
+            =================================== -->
+
+            <section class="reminder-section">
+
+                <div class="section-heading">
+
+                    <h2>
+                        Your Reminders
+                    </h2>
+
+                    <span id="reminderCount">
+                        0 reminders
+                    </span>
+
+                </div>
+
+
+                <!-- Empty State -->
+
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">
+                        ⏰
+                    </div>
+
+                    <h3>
+                        No reminders yet
+                    </h3>
+
+                    <p>
+                        Create a reminder to stay organized
+                        and remember important tasks.
+                    </p>
+
+                    <button id="emptyAddBtn">
+                        ＋ Create Reminder
+                    </button>
+
+                </div>
+
+
+                <!-- Reminder Cards -->
+
+                <div class="reminder-list" id="reminderList">
+
+                    <!-- Reminders will appear here -->
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==========================================
+         NEW REMINDER MODAL
+    =========================================== -->
+
+    <div class="modal-overlay" id="reminderModal">
+
+        <div class="modal">
+
+            <button class="close-modal" id="closeModal">
+                ×
+            </button>
+
+            <div class="modal-header">
+
+                <span class="modal-label">
+                    NEW REMINDER
+                </span>
+
+                <h2>
+                    Create Reminder
+                </h2>
+
+                <p>
+                    Add a reminder for an important task.
+                </p>
+
+            </div>
+
+
+            <form id="reminderForm">
+
+                <div class="form-group">
+
+                    <label for="reminderTitle">
+                        Reminder Title
+                    </label>
+
+                    <textarea
+                        id="reminderTitle"
+                        rows="2"
+                        placeholder="e.g. Complete project documentation"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="reminderDate">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="reminderDate"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reminderTime">
+                            Time
+                        </label>
+
+                        <input
+                            type="time"
+                            id="reminderTime"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="reminderDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="reminderDescription"
+                        rows="4"
+                        placeholder="Add some details..."
+                    ></textarea>
+
+                </div>
+
+                <div class="notification-help">
+                    Browser notification appears on this device after saving. If it is unavailable or denied, choose SMS fallback. SMS sends immediately after saving and requires server-side Twilio setup.
+                    <br>
+                    <button type="button" id="enableNotificationsBtn">Enable notifications</button>
+                    <label class="sms-fallback-option" for="smsFallback">
+                        <input type="checkbox" id="smsFallback">
+                        <span>Send an SMS if browser notifications are off</span>
+                    </label>
+                    <input
+                        class="sms-phone-input"
+                        type="tel"
+                        id="smsPhoneNumber"
+                        placeholder="Phone number, e.g. +14155552671"
+                        autocomplete="tel"
+                        pattern="\+[1-9][0-9]{7,14}"
+                        title="Use international format, for example +14155552671"
+                        disabled
+                    >
+                    <span class="notification-status" id="notificationStatus" role="status" aria-live="polite"></span>
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelBtn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        Save Reminder
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="/js/keep-notes-settings.js"></script>
+    <script>
+
+        // ==========================================
+        // LOGIN CHECK
+        // ==========================================
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+
+            window.location.href = "../login.html";
+
+        }
+
+
+        // ==========================================
+        // ELEMENTS
+        // ==========================================
+
+        const modal =
+            document.getElementById("reminderModal");
+
+        const createReminderBtn =
+            document.getElementById("createReminderBtn");
+
+        const emptyAddBtn =
+            document.getElementById("emptyAddBtn");
+
+        const closeModal =
+            document.getElementById("closeModal");
+
+        const cancelBtn =
+            document.getElementById("cancelBtn");
+
+        const reminderForm =
+            document.getElementById("reminderForm");
+
+        const reminderList =
+            document.getElementById("reminderList");
+
+        const emptyState =
+            document.getElementById("emptyState");
+
+        const reminderCount =
+            document.getElementById("reminderCount");
+
+        const totalReminders =
+            document.getElementById("totalReminders");
+
+        const todayReminders =
+            document.getElementById("todayReminders");
+
+        const completedReminders =
+            document.getElementById("completedReminders");
+
+        const smsFallbackCheckbox = document.getElementById("smsFallback");
+        const smsPhoneNumber = document.getElementById("smsPhoneNumber");
+
+
+        // ==========================================
+        // REMINDER DATA
+        // ==========================================
+
+        let reminders =
+            JSON.parse(
+                localStorage.getItem("keepNotesReminders")
+            ) || [];
+
+
+        // ==========================================
+        // OPEN MODAL
+        // ==========================================
+
+        function openModal() {
+
+            modal.classList.add("show");
+
+            const dateInput = document.getElementById("reminderDate");
+            if (!dateInput.value) {
+                dateInput.value = getLocalDateString();
+            }
+
+        }
+
+
+        function getLocalDateString() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().slice(0, 10);
+        }
+
+
+        async function enableNotifications() {
+            const status = document.getElementById("notificationStatus");
+
+            if (!("Notification" in window)) {
+                status.textContent = " Notifications are not supported in this browser.";
+                return false;
+            }
+
+            if (Notification.permission === "granted") {
+                status.textContent = " Notifications are enabled on this device.";
+                return true;
+            }
+
+            const permission = await Notification.requestPermission();
+            status.textContent = permission === "granted"
+                ? " Notifications are enabled on this device."
+                : " Notifications were not enabled.";
+            return permission === "granted";
+        }
+
+
+        async function notifyReminderSaved(reminder) {
+            if (!window.KeepNotesSettings.load().browserNotifications) return false;
+            if (!("Notification" in window)) return;
+
+            try {
+                let permission = Notification.permission;
+                if (permission === "default") {
+                    permission = await Notification.requestPermission();
+                }
+
+                if (permission !== "granted") return false;
+
+                new Notification("Reminder saved", {
+                    body: reminder.title.replace(/\s+/g, " ")
+                });
+                return true;
+            } catch (error) {
+                return false;
+            }
+        }
+
+
+        async function sendReminderSms(reminder, recipient) {
+            const response = await fetch("/api/reminders/sms", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    recipient,
+                    title: reminder.title,
+                    date: reminder.date,
+                    time: reminder.time
+                })
+            });
+
+            const result = await response.json();
+            return { ok: response.ok, message: result.message };
+        }
+
+
+        createReminderBtn.addEventListener(
+            "click",
+            openModal
+        );
+
+
+        emptyAddBtn.addEventListener(
+            "click",
+            openModal
+        );
+
+
+        document
+            .getElementById("enableNotificationsBtn")
+            .addEventListener("click", enableNotifications);
+
+        smsFallbackCheckbox.addEventListener("change", function () {
+            smsPhoneNumber.disabled = !this.checked;
+            smsPhoneNumber.required = this.checked;
+            if (this.checked) smsPhoneNumber.focus();
+        });
+
+
+        // ==========================================
+        // CLOSE MODAL
+        // ==========================================
+
+        function closeReminderModal() {
+
+            modal.classList.remove("show");
+
+            reminderForm.reset();
+
+        }
+
+
+        closeModal.addEventListener(
+            "click",
+            closeReminderModal
+        );
+
+
+        cancelBtn.addEventListener(
+            "click",
+            closeReminderModal
+        );
+
+
+        // ==========================================
+        // CREATE REMINDER
+        // ==========================================
+
+        reminderForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const title =
+                    document
+                        .getElementById("reminderTitle")
+                        .value
+                        .trim();
+
+                const date =
+                    document
+                        .getElementById("reminderDate")
+                        .value;
+
+                const time =
+                    document
+                        .getElementById("reminderTime")
+                        .value;
+
+                const description =
+                    document
+                        .getElementById("reminderDescription")
+                        .value
+                        .trim();
+
+                const useSmsFallback = smsFallbackCheckbox.checked;
+                const smsRecipient = smsPhoneNumber.value.trim();
+
+
+                const reminder = {
+
+                    id: Date.now(),
+
+                    title: title,
+
+                    date: date,
+
+                    time: time,
+
+                    description: description,
+
+                    completed: false
+
+                };
+
+
+                reminders.push(reminder);
+
+
+                localStorage.setItem(
+                    "keepNotesReminders",
+                    JSON.stringify(reminders)
+                );
+
+
+                closeReminderModal();
+
+                renderReminders();
+
+                const browserNotified = await notifyReminderSaved(reminder);
+
+                if (useSmsFallback && !browserNotified) {
+                    try {
+                        const smsResult = await sendReminderSms(reminder, smsRecipient);
+                        alert(smsResult.message);
+                    } catch (error) {
+                        alert("Reminder saved, but SMS could not be sent. Check the server connection and SMS setup.");
+                    }
+                }
+
+            }
+        );
+
+
+        // ==========================================
+        // DELETE REMINDER
+        // ==========================================
+
+        function deleteReminder(id) {
+
+            reminders =
+                reminders.filter(
+                    reminder => reminder.id !== id
+                );
+
+
+            localStorage.setItem(
+                "keepNotesReminders",
+                JSON.stringify(reminders)
+            );
+
+
+            renderReminders();
+
+        }
+
+
+        // ==========================================
+        // COMPLETE REMINDER
+        // ==========================================
+
+        function completeReminder(id) {
+
+            reminders =
+                reminders.map(function(reminder) {
+
+                    if (reminder.id === id) {
+
+                        reminder.completed =
+                            !reminder.completed;
+
+                    }
+
+                    return reminder;
+
+                });
+
+
+            localStorage.setItem(
+                "keepNotesReminders",
+                JSON.stringify(reminders)
+            );
+
+
+            renderReminders();
+
+        }
+
+
+        // ==========================================
+        // RENDER REMINDERS
+        // ==========================================
+
+        function renderReminders() {
+
+            reminderList.innerHTML = "";
+
+
+            // EMPTY
+
+            if (reminders.length === 0) {
+
+                emptyState.style.display = "flex";
+
+            } else {
+
+                emptyState.style.display = "none";
+
+            }
+
+
+            // COUNT
+
+            reminderCount.textContent =
+                reminders.length +
+                (reminders.length === 1
+                    ? " reminder"
+                    : " reminders");
+
+
+            totalReminders.textContent =
+                reminders.length;
+
+
+            // TODAY
+
+            const today =
+                new Date()
+                    .toISOString()
+                    .split("T")[0];
+
+
+            const todayCount =
+                reminders.filter(
+                    reminder =>
+                        reminder.date === today
+                ).length;
+
+
+            todayReminders.textContent =
+                todayCount;
+
+
+            // COMPLETED
+
+            const completedCount =
+                reminders.filter(
+                    reminder =>
+                        reminder.completed
+                ).length;
+
+
+            completedReminders.textContent =
+                completedCount;
+
+
+            // CARDS
+
+            reminders.forEach(function(reminder) {
+
+                const card =
+                    document.createElement("div");
+
+                card.className =
+                    "reminder-card" +
+                    (reminder.completed
+                        ? " completed"
+                        : "");
+
+
+                card.innerHTML = `
+
+                    <div class="reminder-check"
+                         onclick="completeReminder(${reminder.id})">
+
+                        ${reminder.completed ? "✓" : ""}
+
+                    </div>
+
+
+                    <div class="reminder-content">
+
+                        <h3>
+                            ${escapeHTML(reminder.title)}
+                        </h3>
+
+                        ${
+                            reminder.description
+                                ? `<p>${escapeHTML(reminder.description)}</p>`
+                                : ""
+                        }
+
+                        <div class="reminder-meta">
+
+                            <span>
+                                📅 ${formatDate(reminder.date)}
+                            </span>
+
+                            <span>
+                                ⏰ ${reminder.time}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        class="delete-reminder"
+                        onclick="deleteReminder(${reminder.id})"
+                        title="Delete reminder"
+                    >
+                        🗑
+                    </button>
+
+                `;
+
+
+                reminderList.appendChild(card);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // FORMAT DATE
+        // ==========================================
+
+        function formatDate(dateString) {
+
+            const date =
+                new Date(dateString + "T00:00:00");
+
+
+            return date.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+        // ==========================================
+        // SECURITY
+        // ==========================================
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        function checkDueReminders() {
+            const settings = window.KeepNotesSettings.load();
+            if (!settings.reminderNotifications || !settings.browserNotifications ||
+                !("Notification" in window) || Notification.permission !== "granted") {
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem("user") || "null");
+            const userId = user ? String(user._id || user.id || "guest") : "guest";
+            const notifiedKey = `keepNotesReminderNotified_${userId}`;
+            const notifiedIds = new Set(JSON.parse(localStorage.getItem(notifiedKey) || "[]"));
+            const now = Date.now();
+
+            reminders.forEach(function (reminder) {
+                const dueAt = new Date(`${reminder.date}T${reminder.time}:00`).getTime();
+                if (!reminder.completed && dueAt <= now && !notifiedIds.has(String(reminder.id))) {
+                    new Notification("Reminder due", {
+                        body: reminder.title.replace(/\s+/g, " ")
+                    });
+                    notifiedIds.add(String(reminder.id));
+                }
+            });
+
+            localStorage.setItem(notifiedKey, JSON.stringify([...notifiedIds]));
+        }
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        document
+            .getElementById("logoutBtn")
+            .addEventListener("click", function(event) {
+
+                event.preventDefault();
+
+                localStorage.removeItem("token");
+
+                localStorage.removeItem("user");
+
+                window.location.href =
+                    "../login.html";
+
+            });
+
+
+        // ==========================================
+        // INITIAL LOAD
+        // ==========================================
+
+        renderReminders();
+        checkDueReminders();
+        window.setInterval(checkDueReminders, 15000);
+
+    </script>
+
+</body>
+
+</html>

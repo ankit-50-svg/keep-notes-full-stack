@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Partners - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .education-hero {
+            padding: 95px 20px 85px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.14),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .hero-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 45px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .hero-content {
+            max-width: 760px;
+        }
+
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: #fff3c4;
+            font-size: 34px;
+        }
+
+        .hero-label {
+            margin-bottom: 13px;
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h1 {
+            margin: 0 0 20px;
+            font-size: clamp(42px, 6vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #c58a00;
+        }
+
+        .hero-description {
+            max-width: 690px;
+            margin: 0;
+            color: #666666;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           INTRO
+        ========================= */
+        .intro-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .intro-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-label {
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .intro-section h2 {
+            max-width: 700px;
+            margin: 12px 0 18px;
+            font-size: 34px;
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .intro-section h2 span {
+            color: #c58a00;
+        }
+
+        .intro-section p {
+            max-width: 720px;
+            margin: 0;
+            color: #6b6b6b;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           BENEFITS
+        ========================= */
+        .benefits-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .benefits-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0 10px;
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .benefit-card {
+            min-height: 235px;
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: #f0c44c;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 13px;
+            background: #fff7d9;
+            font-size: 22px;
+        }
+
+        .benefit-card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+
+        .benefit-card p {
+            margin: 0;
+            color: #707070;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        /* =========================
+           WHO CAN PARTNER
+        ========================= */
+        .who-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .who-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .who-content h2 {
+            margin: 10px 0 18px;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .who-content p {
+            color: #707070;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .partner-list {
+            margin: 25px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .partner-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .who-box {
+            padding: 38px;
+            border-radius: 18px;
+            background: #fffdf5;
+            border: 1px solid #f1e3b5;
+        }
+
+        .who-box-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .who-box h3 {
+            margin: 0 0 12px;
+            font-size: 20px;
+        }
+
+        .who-box p {
+            margin: 0;
+            color: #707070;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        /* =========================
+           HOW WE WORK
+        ========================= */
+        .process-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .process-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .process-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .process-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .process-heading p {
+            margin: auto;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .process-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .process-number {
+            color: #c58a00;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .process-card h3 {
+            margin: 17px 0 10px;
+            font-size: 14px;
+        }
+
+        .process-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .cta-section {
+            padding: 90px 20px;
+            text-align: center;
+            background: #202124;
+            color: #ffffff;
+        }
+
+        .cta-section h2 {
+            margin: 0 0 15px;
+            font-size: 38px;
+            letter-spacing: -1.4px;
+        }
+
+        .cta-section h2 span {
+            color: #f4b400;
+        }
+
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 28px;
+            color: #cccccc;
+            font-size: 10px;
+            line-height: 1.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+
+            .benefit-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .who-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                letter-spacing: -2px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .education-hero {
+                padding: 65px 20px;
+            }
+
+            .intro-section,
+            .benefits-section,
+            .who-section,
+            .process-section {
+                padding: 65px 20px;
+            }
+
+            .cta-section {
+                padding: 70px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 30px;
+            }
+
+            .who-box {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+        <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="education-hero">
+        <div class="hero-container">
+            <a href="partner.html" class="back-link">
+                ← Back to Partners
+            </a>
+            <div class="hero-content">
+                <div class="hero-icon">
+                    🎓
+                </div>
+                <div class="hero-label">
+                    KEEP NOTES PARTNERS
+                </div>
+                <h1>
+                    Education
+                    <span>Partners.</span>
+                </h1>
+                <p class="hero-description">
+                    Help students, educators and educational
+                    organizations build better digital learning
+                    habits with a simple and organized place for
+                    notes, ideas, assignments and study materials.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     INTRO
+========================= -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <div class="section-label">
+                WHY EDUCATION PARTNERS?
+            </div>
+            <h2>
+                Make learning more
+                <span>organized.</span>
+            </h2>
+            <p>
+                Education creates a large amount of information
+                every day. Students take notes, teachers prepare
+                materials and institutions manage resources.
+                Keep Notes provides a simple digital space where
+                this information can be captured, organized and
+                accessed more easily.
+            </p>
+        </div>
+    </section>
+    <!-- =========================
+     BENEFITS
+========================= -->
+    <section class="benefits-section">
+        <div class="benefits-container">
+            <div class="section-heading">
+                <div class="section-label">
+                    PARTNERSHIP BENEFITS
+                </div>
+                <h2>
+                    What we can build together
+                </h2>
+                <p>
+                    Practical ways Keep Notes can support education.
+                </p>
+            </div>
+            <div class="benefit-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        📚
+                    </div>
+                    <h3>
+                        Student Productivity
+                    </h3>
+                    <p>
+                        Give students an organized place to
+                        manage class notes, assignments, study
+                        materials and personal ideas.
+                    </p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        💡
+                    </div>
+                    <h3>
+                        Digital Learning
+                    </h3>
+                    <p>
+                        Encourage students to develop better
+                        digital organization and note-taking
+                        habits.
+                    </p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        🏫
+                    </div>
+                    <h3>
+                        Educational Resources
+                    </h3>
+                    <p>
+                        Create useful educational resources,
+                        templates and learning workflows for
+                        students and teachers.
+                    </p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        📝
+                    </div>
+                    <h3>
+                        Assignment Organization
+                    </h3>
+                    <p>
+                        Help learners keep assignments, project
+                        ideas and important academic information
+                        in one place.
+                    </p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        👨‍🏫
+                    </div>
+                    <h3>
+                        Teacher Support
+                    </h3>
+                    <p>
+                        Provide educators with a simple workspace
+                        for lesson ideas, teaching notes and
+                        educational planning.
+                    </p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        🌱
+                    </div>
+                    <h3>
+                        Better Learning Habits
+                    </h3>
+                    <p>
+                        Encourage consistent organization and
+                        help learners build productive digital
+                        habits.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     WHO CAN PARTNER
+========================= -->
+    <section class="who-section">
+        <div class="who-container">
+            <div class="who-grid">
+                <div class="who-content">
+                    <div class="section-label">
+                        WHO CAN PARTNER WITH US?
+                    </div>
+                    <h2>
+                        Built for the
+                        <span>education community.</span>
+                    </h2>
+                    <p>
+                        We welcome partnerships with people and
+                        organizations that want to make digital
+                        learning simpler and more organized.
+                    </p>
+                    <ul class="partner-list">
+                        <li>
+                            <span class="check">✓</span>
+                            Schools and colleges
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Teachers and educators
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Coaching and training centers
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Educational content creators
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            EdTech organizations
+                        </li>
+                    </ul>
+                </div>
+                <div class="who-box">
+                    <div class="who-box-icon">
+                        🎓
+                    </div>
+                    <h3>
+                        Education-first collaboration
+                    </h3>
+                    <p>
+                        Our goal is simple: create useful digital
+                        experiences that help people capture,
+                        organize and use information more effectively.
+                        If your organization shares that goal,
+                        there may be an opportunity to work together.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     PROCESS
+========================= -->
+    <section class="process-section">
+        <div class="process-container">
+            <div class="process-heading">
+                <div class="section-label">
+                    HOW IT WORKS
+                </div>
+                <h2>
+                    Start a partnership in 3 steps
+                </h2>
+                <p>
+                    A simple process from first conversation to collaboration.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">
+                        01
+                    </div>
+                    <h3>
+                        Tell us your idea
+                    </h3>
+                    <p>
+                        Contact our team and tell us about your
+                        educational organization, audience and
+                        partnership idea.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        02
+                    </div>
+                    <h3>
+                        Explore possibilities
+                    </h3>
+                    <p>
+                        We'll discuss your goals and identify
+                        practical ways Keep Notes can support
+                        your students, educators or community.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        03
+                    </div>
+                    <h3>
+                        Build together
+                    </h3>
+                    <p>
+                        Once we agree on the direction, we'll
+                        work together to create a useful
+                        education-focused partnership.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    </footer>
+</body>
+
+</html>

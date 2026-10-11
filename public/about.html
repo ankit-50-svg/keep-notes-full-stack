@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* =========================================================
+   ABOUT PAGE
+   ========================================================= */
+        .about-hero {
+            padding: 110px 20px 100px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 10%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 35%),
+                linear-gradient(180deg,
+                    #fffdf5,
+                    #ffffff);
+        }
+
+        .about-hero-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-hero h1 {
+            margin-bottom: 25px;
+            font-size: clamp(42px, 6vw, 68px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+
+        .about-hero h1 span {
+            color: #c58a00;
+        }
+
+        .about-hero p {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--text-light);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .about-hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* =========================================================
+   INTRODUCTION
+   ========================================================= */
+        .about-introduction {
+            padding: 110px 0;
+        }
+
+        .about-content-container {
+            width: min(92%, 1050px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 0.75fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .about-text h2 {
+            max-width: 550px;
+            margin-bottom: 22px;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+
+        .about-text h2 span {
+            color: #c58a00;
+        }
+
+        .about-text p {
+            max-width: 600px;
+            margin-bottom: 18px;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-highlight {
+            padding: 45px;
+            border-radius: 25px;
+            background: #fff8d7;
+            box-shadow: var(--shadow-md);
+            transform: rotate(2deg);
+        }
+
+        .highlight-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            background: var(--primary);
+            font-size: 25px;
+        }
+
+        .about-highlight h3 {
+            max-width: 250px;
+            margin-bottom: 15px;
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        .about-highlight p {
+            color: #6b5b20;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+   WHY SECTION
+   ========================================================= */
+        .why-section {
+            padding: 110px 0;
+            background: var(--light);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .why-card {
+            padding: 30px 23px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            transition: 0.3s ease;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .why-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            background: #fff8df;
+            font-size: 22px;
+        }
+
+        .why-card h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .why-card p {
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =========================================================
+   VISION
+   ========================================================= */
+        .vision-section {
+            padding: 100px 0;
+            background: #fafafa;
+        }
+
+        .vision-container {
+            width: min(92%, 850px);
+            margin: auto;
+        }
+
+        .vision-card {
+            padding: 65px 50px;
+            border-radius: 25px;
+            text-align: center;
+            background: #202124;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .vision-icon {
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 16px;
+            background: var(--primary);
+            font-size: 27px;
+        }
+
+        .vision-card .section-label {
+            color: #f4c84e;
+        }
+
+        .vision-card h2 {
+            max-width: 650px;
+            margin: 0 auto 20px;
+            font-size: clamp(30px, 4vw, 45px);
+            line-height: 1.15;
+        }
+
+        .vision-card h2 span {
+            color: #f4c84e;
+        }
+
+        .vision-card p {
+            max-width: 600px;
+            margin: auto;
+            color: #bdc1c6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+   ACTIVE NAV LINK
+   ========================================================= */
+        .nav-links a.active {
+            color: #b27b00;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+   ABOUT RESPONSIVE
+   ========================================================= */
+        @media (max-width: 950px) {
+
+            .about-content-container,
+            .technology-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .about-text,
+            .technology-content {
+                text-align: center;
+            }
+
+            .about-text h2,
+            .technology-content h2 {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .about-hero {
+                padding: 75px 20px;
+            }
+
+            .about-hero h1 {
+                font-size: 43px;
+                letter-spacing: -2px;
+            }
+
+            .about-hero p {
+                font-size: 15px;
+            }
+
+            .about-introduction,
+            .why-section,
+            .vision-section {
+                padding: 75px 0;
+            }
+
+            .why-grid,
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-highlight {
+                transform: none;
+            }
+
+            .vision-card {
+                padding: 45px 25px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .about-hero h1 {
+                font-size: 37px;
+            }
+
+            .about-hero-buttons {
+                flex-direction: column;
+            }
+
+            .about-hero-buttons .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- ================= ABOUT HERO ================= -->
+    <main>
+        <section class="about-hero">
+            <div class="about-hero-container">
+                <span class="section-label">ABOUT KEEP NOTES</span>
+                <h1>
+                    A smarter place to
+                    <span>keep your ideas.</span>
+                </h1>
+                <p>
+                    Keep Notes is a simple, modern and organized note-taking
+                    application designed to help you capture ideas, manage
+                    tasks and keep important information in one place.
+                </p>
+                <div class="about-hero-buttons">
+                    <a href="register.html" class="btn btn-primary btn-large">
+                        Start Taking Notes →
+                    </a>
+                    <a href="index.html" class="btn btn-outline btn-large">
+                        Explore Home
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- ================= INTRODUCTION ================= -->
+        <section class="about-introduction">
+            <div class="about-content-container">
+                <div class="about-text">
+                    <span class="section-label">OUR PURPOSE</span>
+                    <h2>
+                        Built for ideas that
+                        <span>shouldn't be forgotten.</span>
+                    </h2>
+                    <p>
+                        In everyday life, we constantly have ideas, reminders,
+                        tasks and information that we need to remember.
+                        Keep Notes provides a clean and convenient digital
+                        space where these thoughts can be captured instantly.
+                    </p>
+                    <p>
+                        Instead of searching through notebooks, messages or
+                        different applications, users can keep everything
+                        organized inside one simple notes workspace.
+                    </p>
+                </div>
+                <div class="about-highlight">
+                    <div class="highlight-icon">✦</div>
+                    <h3>
+                        Capture.
+                        Organize.
+                        Remember.
+                    </h3>
+                    <p>
+                        Your notes, your ideas and your workflow —
+                        all in one place.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- ================= WHY KEEP NOTES ================= -->
+        <section class="why-section">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">WHY KEEP NOTES?</span>
+                    <h2>
+                        Simple tools for
+                        <span>everyday productivity.</span>
+                    </h2>
+                    <p>
+                        We focus on making note-taking simple without
+                        overwhelming users with unnecessary features.
+                    </p>
+                </div>
+                <div class="why-grid">
+                    <article class="why-card">
+                        <div class="why-icon">
+                            📝
+                        </div>
+                        <h3>Simple Note Taking</h3>
+                        <p>
+                            Quickly create notes and record your thoughts
+                            without complicated steps.
+                        </p>
+                    </article>
+                    <article class="why-card">
+                        <div class="why-icon">
+                            🔍
+                        </div>
+                        <h3>Find Notes Easily</h3>
+                        <p>
+                            Search through your notes and quickly find
+                            the information you need.
+                        </p>
+                    </article>
+                    <article class="why-card">
+                        <div class="why-icon">
+                            📌
+                        </div>
+                        <h3>Stay Organized</h3>
+                        <p>
+                            Pin important notes, archive old information
+                            and organize your workspace.
+                        </p>
+                    </article>
+                    <article class="why-card">
+                        <div class="why-icon">
+                            ⚡
+                        </div>
+                        <h3>Fast Experience</h3>
+                        <p>
+                            A lightweight interface designed to make
+                            everyday note management quick and easy.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ================= VISION ================= -->
+        <section class="vision-section">
+            <div class="vision-container">
+                <div class="vision-card">
+                    <div class="vision-icon">
+                        💡
+                    </div>
+                    <span class="section-label">OUR VISION</span>
+                    <h2>
+                        Make organizing ideas
+                        <span>feel effortless.</span>
+                    </h2>
+                    <p>
+                        Our goal is to create a clean and accessible
+                        note-taking experience that helps people focus
+                        on their ideas instead of managing complicated
+                        tools.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!-- ================= MOBILE MENU ================= -->
+    <!-- <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.querySelector(".nav-links");
+        const navButtons = document.querySelector(".nav-buttons");
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            navButtons.classList.toggle("active");
+        });
+    </script> -->
+</body>
+
+</html>

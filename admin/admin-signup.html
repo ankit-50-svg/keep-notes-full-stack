@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Admin | Keep Notes</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f8f9fa;
+        }
+
+        .container {
+            width: 850px;
+            min-height: 520px;
+            display: flex;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .left {
+            width: 42%;
+            background: #f4b400;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: white;
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+            font-weight: bold;
+            color: #f4b400;
+
+            margin-bottom: 25px;
+        }
+
+        .left h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .left p {
+            line-height: 1.6;
+            color: #3c4043;
+        }
+
+        .right {
+            width: 58%;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #f4b400;
+            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.12);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: #f4b400;
+            color: #202124;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #d99d00;
+        }
+
+        .message {
+            display: none;
+            padding: 11px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            display: block;
+            background: #e6f4ea;
+            color: #137333;
+        }
+
+        .error {
+            display: block;
+            background: #fce8e6;
+            color: #c5221f;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #d99d00;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 18px;
+            color: #80868b;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+
+            .container {
+                width: 92%;
+                flex-direction: column;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .left {
+                padding: 30px;
+            }
+
+            .right {
+                padding: 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- LEFT -->
+
+        <div class="left">
+
+            <div class="logo">
+                K
+            </div>
+
+            <h1>Keep Notes</h1>
+
+            <p>
+                Create an administrator account to manage
+                users, feedback, activities and other
+                administrative features.
+            </p>
+
+        </div>
+
+
+        <!-- RIGHT -->
+
+        <div class="right">
+
+            <h2>Create Admin</h2>
+
+            <p class="subtitle">
+                Create your Keep Notes administrator account.
+            </p>
+
+
+            <div id="message" class="message"></div>
+
+
+            <form id="adminSignupForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Admin Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter admin name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Admin Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter admin email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit">
+                    Create Admin Account
+                </button>
+
+            </form>
+
+
+            <div class="login-link">
+
+                Already have an admin account?
+
+                <a href="/admin/admin-login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+            <div class="footer">
+                © 2026 Keep Notes. Admin Panel.
+            </div>
+
+        </div>
+
+    </div>
+
+
+<script>
+
+document.getElementById("adminSignupForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    console.log("Create Admin button clicked");
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const message = document.getElementById("message");
+
+    if (!name || !email || !password) {
+
+        message.textContent = "Please fill all fields.";
+        message.className = "message error";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/admin/create", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password
+            })
+
+        });
+
+        console.log("Response status:", response.status);
+
+        const data = await response.json();
+
+        console.log("Server response:", data);
+
+
+        if (data.success) {
+
+            message.textContent =
+                "Admin account created successfully!";
+
+            message.className = "message success";
+
+            document.getElementById("adminSignupForm").reset();
+
+            setTimeout(function() {
+
+                window.location.href =
+                    "/admin/admin-login.html";
+
+            }, 1500);
+
+        } else {
+
+            message.textContent =
+                data.message || "Admin creation failed.";
+
+            message.className = "message error";
+
+        }
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        message.textContent =
+            "Cannot connect to server.";
+
+        message.className = "message error";
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

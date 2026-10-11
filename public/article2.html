@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Notes vs Paper Notes: Which Is Better? | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+
+        .article-meta strong {
+            color: #444;
+        }
+
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+
+        .article-content {
+            color: #555;
+        }
+
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .article-content h2 span {
+            color: #c58a00;
+        }
+
+        .article-content h3 {
+            margin: 30px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           COMPARISON TABLE
+        ========================= */
+        .comparison-wrapper {
+            width: 100%;
+            margin: 30px 0;
+            overflow-x: auto;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            min-width: 580px;
+            border-collapse: collapse;
+            background: #ffffff;
+        }
+
+        .comparison-table th {
+            padding: 16px;
+            background: #fff8df;
+            color: #8f6900;
+            font-size: 9px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-top: 1px solid #eeeeee;
+            color: #666;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .comparison-table td:first-child {
+            color: #333;
+            font-weight: 700;
+        }
+
+        /* =========================
+           NOTE TYPE CARDS
+        ========================= */
+        .note-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .note-card {
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-4px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .note-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: #fff3c4;
+            font-size: 22px;
+        }
+
+        .note-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+        }
+
+        .note-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           PROS / CONS
+        ========================= */
+        .pros-cons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .pros-card,
+        .cons-card {
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .pros-card {
+            background: #f7fbf7;
+            border: 1px solid #dcebdd;
+        }
+
+        .cons-card {
+            background: #fff9f7;
+            border: 1px solid #f0dfda;
+        }
+
+        .pros-card h3,
+        .cons-card h3 {
+            margin: 0 0 18px;
+            font-size: 14px;
+        }
+
+        .pros-card h3 {
+            color: #39733f;
+        }
+
+        .cons-card h3 {
+            color: #9a5546;
+        }
+
+        .pros-card ul,
+        .cons-card ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .pros-card li,
+        .cons-card li {
+            margin-bottom: 10px;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* =========================
+           DECISION CARDS
+        ========================= */
+        .decision-card {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 17px;
+            margin: 22px 0;
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .decision-number {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .decision-card h3 {
+            margin: 1px 0 8px;
+            font-size: 13px;
+        }
+
+        .decision-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CHECKLIST
+        ========================= */
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .checklist h3 {
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 14px 0;
+        }
+
+        .check-item span {
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .check-item p {
+            margin: 0;
+            padding-top: 2px;
+            font-size: 9px;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .note-grid,
+            .pros-cons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+
+            .article-body {
+                padding: 55px 20px;
+            }
+
+            .article-hero h1 {
+                font-size: 38px;
+            }
+
+            .article-content .lead {
+                font-size: 13px;
+            }
+
+            .decision-card {
+                grid-template-columns: 1fr;
+            }
+
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="article-hero">
+        <div class="article-container">
+            <a href="Blog.html" class="back-link">
+                ← Back to Blog
+            </a>
+            <div class="article-category">
+                PRODUCTIVITY
+            </div>
+            <h1>
+                Digital Notes vs Paper Notes:
+                <span>Which Is Better?</span>
+            </h1>
+            <p class="article-intro">
+                Both digital and paper notes have their advantages.
+                The better choice depends on how you work, what you
+                need to remember and how often you need to access
+                your information.
+            </p>
+            <div class="article-meta">
+                <span>
+                    <strong>By:</strong> Keep Notes Team
+                </span>
+                <span>
+                    <strong>Reading time:</strong> 7 min
+                </span>
+                <span>
+                    <strong>Category:</strong> Productivity
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     ARTICLE BODY
+========================= -->
+    <main class="article-body">
+        <div class="article-layout">
+            <!-- =====================
+             CONTENT
+        ====================== -->
+            <article class="article-content">
+                <p class="lead">
+                    The debate between digital notes and paper notes
+                    isn't really about which technology is superior.
+                    It's about choosing the system that helps you
+                    capture, organize, find and use information most
+                    effectively.
+                </p>
+                <p>
+                    Some people love the feeling of writing with a pen.
+                    Others prefer having thousands of searchable notes
+                    available from a phone or computer. Both approaches
+                    can work extremely well when used intentionally.
+                </p>
+                <h2 id="comparison">
+                    Digital vs Paper:
+                    <span>The quick comparison</span>
+                </h2>
+                <p>
+                    Before looking at the details, here's a quick
+                    comparison of the two approaches.
+                </p>
+                <div class="comparison-wrapper">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Feature
+                                </th>
+                                <th>
+                                    Digital Notes
+                                </th>
+                                <th>
+                                    Paper Notes
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    Search
+                                </td>
+                                <td>
+                                    Fast keyword search
+                                </td>
+                                <td>
+                                    Manual searching
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Organization
+                                </td>
+                                <td>
+                                    Folders, tags and categories
+                                </td>
+                                <td>
+                                    Notebooks and sections
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Accessibility
+                                </td>
+                                <td>
+                                    Phone, tablet and computer
+                                </td>
+                                <td>
+                                    Physical notebook required
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Editing
+                                </td>
+                                <td>
+                                    Easy to update
+                                </td>
+                                <td>
+                                    Cross-outs or rewriting
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Handwriting
+                                </td>
+                                <td>
+                                    Depends on device
+                                </td>
+                                <td>
+                                    Natural handwriting
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Sharing
+                                </td>
+                                <td>
+                                    Easy digital sharing
+                                </td>
+                                <td>
+                                    Usually physical
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h2>
+                    The advantages of
+                    <span>digital notes</span>
+                </h2>
+                <p>
+                    Digital notes are especially useful when you work
+                    with a large amount of information or need access
+                    to your notes from multiple devices.
+                </p>
+                <div class="note-grid">
+                    <div class="note-card">
+                        <div class="note-icon">
+                            🔎
+                        </div>
+                        <h3>
+                            Search Everything
+                        </h3>
+                        <p>
+                            Search through your notes using keywords
+                            instead of manually checking pages and
+                            notebooks.
+                        </p>
+                    </div>
+                    <div class="note-card">
+                        <div class="note-icon">
+                            📂
+                        </div>
+                        <h3>
+                            Better Organization
+                        </h3>
+                        <p>
+                            Categories, folders, tags and digital
+                            collections make large amounts of
+                            information easier to manage.
+                        </p>
+                    </div>
+                    <div class="note-card">
+                        <div class="note-icon">
+                            ☁️
+                        </div>
+                        <h3>
+                            Easy Access
+                        </h3>
+                        <p>
+                            Digital notes can be available across
+                            supported devices, making your information
+                            easier to access wherever you work.
+                        </p>
+                    </div>
+                    <div class="note-card">
+                        <div class="note-icon">
+                            ✏️
+                        </div>
+                        <h3>
+                            Easy Editing
+                        </h3>
+                        <p>
+                            Correct, update and reorganize information
+                            without rewriting an entire page.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    The advantages of
+                    <span>paper notes</span>
+                </h2>
+                <p>
+                    Paper still has a place in a modern note-taking
+                    system. For many people, writing by hand feels
+                    natural and can make brainstorming more enjoyable.
+                </p>
+                <div class="pros-cons-grid">
+                    <div class="pros-card">
+                        <h3>
+                            ✓ Paper Strengths
+                        </h3>
+                        <ul>
+                            <li>
+                                Natural handwriting experience
+                            </li>
+                            <li>
+                                Great for quick sketches
+                            </li>
+                            <li>
+                                No battery required
+                            </li>
+                            <li>
+                                Simple and distraction-free
+                            </li>
+                            <li>
+                                Useful for visual brainstorming
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="cons-card">
+                        <h3>
+                            − Paper Limitations
+                        </h3>
+                        <ul>
+                            <li>
+                                Harder to search
+                            </li>
+                            <li>
+                                Physical storage is required
+                            </li>
+                            <li>
+                                Sharing can be less convenient
+                            </li>
+                            <li>
+                                Editing can become messy
+                            </li>
+                            <li>
+                                Pages can be lost or damaged
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    <strong>
+                        💡 Keep Notes Tip
+                    </strong>
+                    <p>
+                        Don't choose a note-taking method because it
+                        is popular. Choose the method that makes it
+                        easiest for you to capture and use information.
+                    </p>
+                </div>
+                <h2>
+                    When should you choose
+                    <span>digital notes?</span>
+                </h2>
+                <p>
+                    Digital notes are often a strong choice when your
+                    work involves a lot of information, frequent
+                    updates or collaboration.
+                </p>
+                <div class="decision-card">
+                    <div class="decision-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            You manage many notes
+                        </h3>
+                        <p>
+                            If you regularly create dozens or hundreds
+                            of notes, digital search and organization
+                            can save significant time.
+                        </p>
+                    </div>
+                </div>
+                <div class="decision-card">
+                    <div class="decision-number">
+                        02
+                    </div>
+                    <div>
+                        <h3>
+                            You need notes everywhere
+                        </h3>
+                        <p>
+                            Digital notes can be useful when you move
+                            between your computer, phone and other
+                            supported devices.
+                        </p>
+                    </div>
+                </div>
+                <div class="decision-card">
+                    <div class="decision-number">
+                        03
+                    </div>
+                    <div>
+                        <h3>
+                            You frequently update information
+                        </h3>
+                        <p>
+                            Project plans, task lists and technical
+                            notes often change. Digital documents make
+                            those updates much easier.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    When is
+                    <span>paper better?</span>
+                </h2>
+                <p>
+                    Paper can be a great option when your primary goal
+                    is brainstorming, sketching or creating a
+                    distraction-free environment.
+                </p>
+                <ul>
+                    <li>
+                        Sketching diagrams and visual ideas
+                    </li>
+                    <li>
+                        Writing quick personal thoughts
+                    </li>
+                    <li>
+                        Brainstorming without digital distractions
+                    </li>
+                    <li>
+                        Making handwritten study notes
+                    </li>
+                    <li>
+                        Keeping a physical journal
+                    </li>
+                </ul>
+                <h2>
+                    Why not use
+                    <span>both?</span>
+                </h2>
+                <p>
+                    You don't necessarily need to choose only one.
+                    A hybrid note-taking system can combine the
+                    strengths of both approaches.
+                </p>
+                <p>
+                    For example, you might use paper for brainstorming
+                    and rough sketches, then move the important ideas
+                    into your digital notes for long-term organization
+                    and searching.
+                </p>
+                <div class="checklist">
+                    <h3>
+                        A simple hybrid workflow
+                    </h3>
+                    <div class="check-item">
+                        <span>
+                            1
+                        </span>
+                        <p>
+                            Write or sketch the initial idea on paper.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            2
+                        </span>
+                        <p>
+                            Identify the information worth keeping.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            3
+                        </span>
+                        <p>
+                            Add the useful information to your digital notes.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            4
+                        </span>
+                        <p>
+                            Give the digital note a clear title.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            5
+                        </span>
+                        <p>
+                            Review and organize it when necessary.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    So, which one is
+                    <span>better?</span>
+                </h2>
+                <p>
+                    There is no universal winner. Paper notes can be
+                    excellent for handwriting, brainstorming and
+                    distraction-free thinking. Digital notes are
+                    especially powerful for search, organization,
+                    editing, accessibility and managing large amounts
+                    of information.
+                </p>
+                <p>
+                    The best system is the one you will actually use.
+                    If you love writing by hand, keep using paper.
+                    If you need fast search and organization, digital
+                    notes may be a better fit. And if both methods
+                    work for you, combine them.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        ⭐ The real goal
+                    </strong>
+                    <p>
+                        The purpose of note-taking isn't to create more
+                        notes. It's to make important information easier
+                        to remember, understand, find and use.
+                    </p>
+                </div>
+                <h2>
+                    Build a system that
+                    <span>works for you</span>
+                </h2>
+                <p>
+                    Instead of asking whether digital or paper is
+                    objectively better, ask which method fits the
+                    situation you're in.
+                </p>
+                <p>
+                    Your study notes, project plans, meeting notes,
+                    personal ideas and quick sketches may all benefit
+                    from different approaches. The best note-taking
+                    system gives you enough flexibility to handle them.
+                </p>
+            <!-- =====================
+             SIDEBAR
+        ====================== -->
+            <aside class="article-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        In This Article
+                    </h3>
+                    <a href="#comparison">
+                        Quick comparison
+                    </a>
+                    <a href="#">
+                        Digital note advantages
+                    </a>
+                    <a href="#">
+                        Paper note advantages
+                    </a>
+                    <a href="#">
+                        When to choose digital
+                    </a>
+                    <a href="#">
+                        When paper is better
+                    </a>
+                    <a href="#">
+                        Hybrid note-taking
+                    </a>
+                </div>
+                <div class="quick-note">
+                    <strong>
+                        QUICK TAKEAWAY
+                    </strong>
+                    <p>
+                        Digital and paper notes both have strengths.
+                        Choose the method that makes capturing,
+                        organizing and using information easier.
+                    </p>
+                </div>
+                <div class="sidebar-card">
+                    <h3>
+                        More from Keep Notes
+                    </h3>
+                    <a href="Blog.html">
+                        All Articles
+                    </a>
+                    <a href="How to Build a Better Note-Taking Habit (articles).html">
+                        Build a Better Note-Taking Habit
+                    </a>
+                    <a href="how it's work.html">
+                        How It Works
+                    </a>
+                    <a href="about.html">
+                        About Keep Notes
+                    </a>
+                    <a href="contact.html">
+                        Contact Us
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

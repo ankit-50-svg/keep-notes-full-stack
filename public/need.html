@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Need Help? - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* ==========================================
+           HERO
+           ========================================== */
+        .help-hero {
+            padding: 95px 20px 85px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, .15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .help-hero-content {
+            width: min(100%, 750px);
+            margin: auto;
+        }
+
+        .help-icon {
+            width: 64px;
+            height: 64px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 22px;
+            border-radius: 17px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 29px;
+            font-weight: 800;
+            box-shadow:
+                0 15px 35px rgba(244, 180, 0, .22);
+        }
+
+        .help-hero h1 {
+            margin: 13px 0 18px;
+            font-size:
+                clamp(40px, 6vw, 62px);
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+        }
+
+        .help-hero h1 span {
+            color: #c58a00;
+        }
+
+        .help-hero p {
+            max-width: 600px;
+            margin: auto;
+            color: #777;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .help-outline {
+            border: 1px solid #ddd;
+            background: #ffffff;
+            color: #333;
+        }
+
+        .help-outline:hover {
+            border-color: #f4b400;
+            color: #a57400;
+        }
+
+        /* ==========================================
+           SECTION
+           ========================================== */
+        .section-heading {
+            width: min(100%, 700px);
+            margin: 0 auto 50px;
+            text-align: center;
+        }
+
+        .section-heading h2 {
+            margin: 13px 0;
+            font-size:
+                clamp(30px, 4vw, 43px);
+            letter-spacing: -1.5px;
+        }
+
+        .section-heading h2 span {
+            color: #c58a00;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* ==========================================
+           QUICK HELP
+           ========================================== */
+        .quick-help {
+            padding: 100px 20px;
+            background: #ffffff;
+        }
+
+        .help-grid {
+            width: min(100%, 1000px);
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .help-card {
+            padding: 25px 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: .25s ease;
+        }
+
+        .help-card:hover {
+            transform: translateY(-7px);
+            border-color: #ead477;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, .07);
+        }
+
+        .help-card-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            border-radius: 11px;
+            background: #fff8dc;
+            font-size: 21px;
+        }
+
+        .help-card h3 {
+            margin-bottom: 9px;
+            color: #222;
+            font-size: 14px;
+        }
+
+        .help-card p {
+            min-height: 50px;
+            margin-bottom: 18px;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .help-card span {
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        /* ==========================================
+           PROBLEM SECTION
+           ========================================== */
+        .problem-section {
+            padding: 110px 20px;
+            background: #fafafa;
+        }
+
+        .signup-section {
+            background: #ffffff;
+        }
+
+        .problem-container {
+            width: min(100%, 1050px);
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                .8fr 1.2fr;
+            align-items: center;
+            gap: 90px;
+        }
+
+        .problem-container.reverse {
+            grid-template-columns:
+                1.2fr .8fr;
+        }
+
+        .problem-visual {
+            position: relative;
+            min-height: 380px;
+            display: grid;
+            place-items: center;
+        }
+
+        .big-help-icon {
+            width: 210px;
+            height: 210px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle,
+                    #fff8d9,
+                    #fffdf5);
+            border: 1px dashed #e3cf79;
+            font-size: 70px;
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, .06);
+        }
+
+        .signup-icon {
+            background:
+                radial-gradient(circle,
+                    #f1f7ff,
+                    #ffffff);
+            border-color: #b9d5f5;
+        }
+
+        .floating-help-card {
+            position: absolute;
+            right: 0;
+            bottom: 45px;
+            width: 160px;
+            padding: 17px;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .09);
+        }
+
+        .floating-help-card span {
+            color: #b18400;
+            font-size: 7px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .floating-help-card strong {
+            display: block;
+            margin: 7px 0 4px;
+            color: #222;
+            font-size: 10px;
+        }
+
+        .floating-help-card small {
+            color: #888;
+            font-size: 7px;
+        }
+
+        .problem-content h2 {
+            margin: 12px 0 16px;
+            font-size: 40px;
+            letter-spacing: -1.5px;
+        }
+
+        .problem-content h2 span {
+            color: #c58a00;
+        }
+
+        .problem-content>p {
+            margin-bottom: 28px;
+            color: #777;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* ==========================================
+           SOLUTIONS
+           ========================================== */
+        .solution-list {
+            margin-bottom: 27px;
+        }
+
+        .solution {
+            display: flex;
+            gap: 14px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .solution-number {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .solution h3 {
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+
+        .solution p {
+            color: #888;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* ==========================================
+           PASSWORD STEPS
+           ========================================== */
+        .simple-help-section {
+            padding: 105px 20px;
+            background: #fafafa;
+        }
+
+        .steps-grid {
+            width: min(100%, 900px);
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .step-card {
+            padding: 28px 22px;
+            border: 1px solid #e7e7e7;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .step-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .step-card p {
+            margin-bottom: 15px;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        .step-card a {
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        /* ==========================================
+           VERIFICATION
+           ========================================== */
+        .verification-section {
+            padding: 90px 20px;
+            background: #ffffff;
+        }
+
+        .verification-container {
+            width: min(100%, 1000px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .verification-container h2 {
+            margin: 12px 0 16px;
+            font-size: 35px;
+            letter-spacing: -1px;
+        }
+
+        .verification-container h2 span {
+            color: #c58a00;
+        }
+
+        .verification-container>div>p {
+            color: #777;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .verification-list>div {
+            display: flex;
+            gap: 11px;
+            align-items: center;
+            padding: 13px;
+            margin-bottom: 9px;
+            border: 1px solid #eeeeee;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .verification-list span {
+            width: 23px;
+            height: 23px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+        }
+
+        .verification-list p {
+            color: #666;
+            font-size: 8px;
+        }
+
+        /* ==========================================
+           FAQ
+           ========================================== */
+        .faq-section {
+            padding: 100px 20px;
+            background: #fafafa;
+        }
+
+        .faq-container {
+            width: min(100%, 800px);
+            margin: auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e1e1e1;
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border: 0;
+            background: transparent;
+            color: #222;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .faq-question span {
+            font-size: 18px;
+            font-weight: 400;
+            transition: .2s ease;
+        }
+
+        .faq-item.open .faq-question span {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition:
+                grid-template-rows .25s ease;
+        }
+
+        .faq-answer p {
+            overflow: hidden;
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-item.open .faq-answer p {
+            padding-bottom: 18px;
+        }
+
+        /* ==========================================
+           SUPPORT CTA
+           ========================================== */
+        .support-cta {
+            padding: 90px 20px;
+            background:
+                radial-gradient(circle at 50% 15%,
+                    rgba(255, 255, 255, .12),
+                    transparent 35%),
+                #202124;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .support-cta-content {
+            width: min(100%, 650px);
+            margin: auto;
+        }
+
+        .cta-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            background: #f4b400;
+            font-size: 24px;
+        }
+
+        .support-cta h2 {
+            margin: 13px 0;
+            font-size:
+                clamp(30px, 5vw, 45px);
+            letter-spacing: -1.5px;
+        }
+
+        .support-cta h2 span {
+            color: #f4b400;
+        }
+
+        .support-cta p {
+            margin-bottom: 25px;
+            color: #c8c8c8;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .btn-white {
+            background: #ffffff;
+            color: #202124;
+        }
+
+        .btn-white:hover {
+            background: #f4b400;
+        }
+
+        /* ==========================================
+           RESPONSIVE
+           ========================================== */
+        @media (max-width: 950px) {
+            .help-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .problem-container,
+            .problem-container.reverse {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .problem-content {
+                max-width: 700px;
+                margin: auto;
+            }
+
+            .problem-visual {
+                min-height: 300px;
+                max-width: 500px;
+                width: 100%;
+                margin: auto;
+            }
+
+            .verification-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .help-hero {
+                padding: 70px 20px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .btn {
+                width: 100%;
+            }
+
+            .help-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .problem-content h2 {
+                font-size: 31px;
+            }
+
+            .verification-container h2 {
+                font-size: 29px;
+            }
+
+            .big-help-icon {
+                width: 170px;
+                height: 170px;
+                font-size: 55px;
+            }
+
+            .floating-help-card {
+                right: 5%;
+                bottom: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==========================================
+         NAVBAR
+         ========================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- ==========================================
+         HERO
+         ========================================== -->
+    <section class="help-hero">
+        <div class="help-hero-content">
+            <div class="help-icon">
+                ?
+            </div>
+            <span class="section-label">
+                ACCOUNT SUPPORT
+            </span>
+            <h1>
+                Need help with
+                <span>your account?</span>
+            </h1>
+            <p>
+                Having trouble logging in or creating your
+                Keep Notes account? Find a quick solution
+                below.
+            </p>
+            <div class="hero-actions">
+                <a href="#login-help" class="btn btn-primary">
+                    Login Problems
+                </a>
+                <a href="#signup-help" class="btn help-outline">
+                    Sign Up Problems
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         QUICK HELP
+         ========================================== -->
+    <section class="quick-help">
+        <div class="section-heading">
+            <span class="section-label">
+                QUICK HELP
+            </span>
+            <h2>
+                What are you
+                <span>having trouble with?</span>
+            </h2>
+            <p>
+                Choose the problem that matches your situation.
+            </p>
+        </div>
+        <div class="help-grid">
+            <a href="#login-help" class="help-card">
+                <div class="help-card-icon">
+                    🔐
+                </div>
+                <h3>
+                    Can't Login?
+                </h3>
+                <p>
+                    Having trouble signing in to your
+                    Keep Notes account?
+                </p>
+                <span>
+                    Get Login Help →
+                </span>
+            </a>
+            <a href="#signup-help" class="help-card">
+                <div class="help-card-icon">
+                    👤
+                </div>
+                <h3>
+                    Can't Sign Up?
+                </h3>
+                <p>
+                    Having problems creating a new
+                    Keep Notes account?
+                </p>
+                <span>
+                    Get Sign Up Help →
+                </span>
+            </a>
+            <a href="#password-help" class="help-card">
+                <div class="help-card-icon">
+                    🔑
+                </div>
+                <h3>
+                    Forgot Password?
+                </h3>
+                <p>
+                    Can't remember your password or
+                    need to reset it?
+                </p>
+                <span>
+                    Password Help →
+                </span>
+            </a>
+            <a href="#verification-help" class="help-card">
+                <div class="help-card-icon">
+                    ✉️
+                </div>
+                <h3>
+                    Verification Problem?
+                </h3>
+                <p>
+                    Didn't receive a verification email
+                    or code?
+                </p>
+                <span>
+                    Verification Help →
+                </span>
+            </a>
+        </div>
+    </section>
+    <!-- ==========================================
+         LOGIN HELP
+         ========================================== -->
+    <section class="problem-section" id="login-help">
+        <div class="problem-container">
+            <div class="problem-visual">
+                <div class="big-help-icon">
+                    🔐
+                </div>
+                <div class="floating-help-card">
+                    <span>
+                        LOGIN
+                    </span>
+                    <strong>
+                        Account Access
+                    </strong>
+                    <small>
+                        Let's get you back in.
+                    </small>
+                </div>
+            </div>
+            <div class="problem-content">
+                <span class="section-label">
+                    LOGIN HELP
+                </span>
+                <h2>
+                    Having trouble
+                    <span>logging in?</span>
+                </h2>
+                <p>
+                    Try these solutions if you cannot access
+                    your Keep Notes account.
+                </p>
+                <div class="solution-list">
+                    <div class="solution">
+                        <div class="solution-number">
+                            01
+                        </div>
+                        <div>
+                            <h3>
+                                Check your email
+                            </h3>
+                            <p>
+                                Make sure the email address
+                                you entered is the same one
+                                used when registering.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            02
+                        </div>
+                        <div>
+                            <h3>
+                                Check your password
+                            </h3>
+                            <p>
+                                Passwords are case-sensitive.
+                                Check your spelling, spaces
+                                and uppercase letters.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            03
+                        </div>
+                        <div>
+                            <h3>
+                                Try again
+                            </h3>
+                            <p>
+                                Refresh the page and try
+                                signing in again.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            04
+                        </div>
+                        <div>
+                            <h3>
+                                Still can't login?
+                            </h3>
+                            <p>
+                                If the problem continues,
+                                contact the Keep Notes support
+                                team.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <a href="login.html" class="btn btn-primary">
+                    Go to Login →
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         SIGN UP HELP
+         ========================================== -->
+    <section class="problem-section signup-section" id="signup-help">
+        <div class="problem-container reverse">
+            <div class="problem-content">
+                <span class="section-label">
+                    SIGN UP HELP
+                </span>
+                <h2>
+                    Can't create your
+                    <span>account?</span>
+                </h2>
+                <p>
+                    If registration isn't working,
+                    check these common problems.
+                </p>
+                <div class="solution-list">
+                    <div class="solution">
+                        <div class="solution-number">
+                            01
+                        </div>
+                        <div>
+                            <h3>
+                                Check required fields
+                            </h3>
+                            <p>
+                                Make sure your name, email and
+                                password fields are completed.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            02
+                        </div>
+                        <div>
+                            <h3>
+                                Check your email
+                            </h3>
+                            <p>
+                                Enter a valid email address
+                                such as you@example.com.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            03
+                        </div>
+                        <div>
+                            <h3>
+                                Password requirements
+                            </h3>
+                            <p>
+                                Make sure your password meets
+                                the requirements shown on the
+                                registration page.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="solution">
+                        <div class="solution-number">
+                            04
+                        </div>
+                        <div>
+                            <h3>
+                                Email already registered
+                            </h3>
+                            <p>
+                                If your email is already connected
+                                to an account, try logging in
+                                instead.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <a href="register.html" class="btn btn-primary">
+                    Create Account →
+                </a>
+            </div>
+            <div class="problem-visual">
+                <div class="big-help-icon signup-icon">
+                    👤
+                </div>
+                <div class="floating-help-card">
+                    <span>
+                        SIGN UP
+                    </span>
+                    <strong>
+                        Create Account
+                    </strong>
+                    <small>
+                        Start organizing your notes.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         PASSWORD HELP
+         ========================================== -->
+    <section class="simple-help-section" id="password-help">
+        <div class="section-heading">
+            <span class="section-label">
+                PASSWORD
+            </span>
+            <h2>
+                Forgot your
+                <span>password?</span>
+            </h2>
+            <p>
+                If you cannot remember your password,
+                follow these steps.
+            </p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-icon">
+                    01
+                </span>
+                <h3>
+                    Open Login
+                </h3>
+                <p>
+                    Go to the Keep Notes login page.
+                </p>
+                <a href="login.html">
+                    Open Login →
+                </a>
+            </div>
+            <div class="step-card">
+                <span class="step-icon">
+                    02
+                </span>
+                <h3>
+                    Select Password Help
+                </h3>
+                <p>
+                    Use the password recovery option
+                    available on the login page.
+                </p>
+            </div>
+            <div class="step-card">
+                <span class="step-icon">
+                    03
+                </span>
+                <h3>
+                    Follow Instructions
+                </h3>
+                <p>
+                    Follow the recovery instructions
+                    provided by Keep Notes.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         VERIFICATION HELP
+         ========================================== -->
+    <section class="verification-section" id="verification-help">
+        <div class="verification-container">
+            <div>
+                <span class="section-label">
+                    EMAIL VERIFICATION
+                </span>
+                <h2>
+                    Didn't receive your
+                    <span>verification email?</span>
+                </h2>
+                <p>
+                    Sometimes verification messages can take
+                    a few minutes to arrive. Try the following:
+                </p>
+            </div>
+            <div class="verification-list">
+                <div>
+                    <span>✓</span>
+                    <p>
+                        Check your spam or junk folder.
+                    </p>
+                </div>
+                <div>
+                    <span>✓</span>
+                    <p>
+                        Make sure your email address is correct.
+                    </p>
+                </div>
+                <div>
+                    <span>✓</span>
+                    <p>
+                        Wait a few minutes and check again.
+                    </p>
+                </div>
+                <div>
+                    <span>✓</span>
+                    <p>
+                        Try requesting another verification email
+                        if the option is available.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         FAQ
+         ========================================== -->
+    <section class="faq-section">
+        <div class="section-heading">
+            <span class="section-label">
+                FREQUENTLY ASKED QUESTIONS
+            </span>
+            <h2>
+                Common account
+                <span>questions.</span>
+            </h2>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question">
+                    Why can't I log in?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>
+                        Check that your email and password are
+                        correct. Make sure there are no extra
+                        spaces and that your Caps Lock setting
+                        is correct.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    Why can't I register?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>
+                        Make sure all required fields are filled
+                        correctly. If the email is already registered,
+                        use the Login page instead.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    What if I forgot my password?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>
+                        Use the password recovery option provided
+                        on the Login page. If recovery is not
+                        available, contact support.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    What if I entered the wrong email?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>
+                        If you have not completed registration,
+                        create the account again using the
+                        correct email address. For an existing
+                        account, contact support for assistance.
+                    </p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    How can I contact Keep Notes?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>
+                        Visit our Contact page and send us your
+                        problem with enough information for us
+                        to understand the issue.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+    <script>
+        /* ==========================
+           MOBILE MENU
+           ========================== */
+        const menuBtn =
+            document.getElementById("menuBtn");
+        const navLinks =
+            document.querySelector(".nav-links");
+        const navButtons =
+            document.querySelector(".nav-buttons");
+        if (menuBtn) {
+            menuBtn.addEventListener(
+                "click",
+                function () {
+                    navLinks.classList.toggle("active");
+                    navButtons.classList.toggle("active");
+                }
+            );
+        }
+        /* ==========================
+           FAQ
+           ========================== */
+        const faqQuestions =
+            document.querySelectorAll(".faq-question");
+        faqQuestions.forEach(function (question) {
+            question.addEventListener(
+                "click",
+                function () {
+                    const item =
+                        this.parentElement;
+                    const isOpen =
+                        item.classList.contains("open");
+                    document
+                        .querySelectorAll(".faq-item")
+                        .forEach(function (faq) {
+                            faq.classList.remove("open");
+                        });
+                    if (!isOpen) {
+                        item.classList.add("open");
+                    }
+                }
+            );
+        });
+        /* ==========================
+           SMOOTH SCROLL
+           ========================== */
+        document
+            .querySelectorAll('a[href^="#"]')
+            .forEach(function (link) {
+                link.addEventListener(
+                    "click",
+                    function (event) {
+                        const target =
+                            document.querySelector(
+                                this.getAttribute("href")
+                            );
+                        if (target) {
+                            event.preventDefault();
+                            target.scrollIntoView({
+                                behavior: "smooth",
+                                block: "start"
+                            });
+                        }
+                    }
+                );
+            });
+    </script>
+</body>
+
+</html>

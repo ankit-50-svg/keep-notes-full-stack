@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Labels - Keep Notes</title>
+
+    <link rel="stylesheet" href="../assets/css/labels.css">
+</head>
+<style> 
+    :root {
+    --yellow: #f4b400;
+    --yellow-dark: #d99d00;
+    --dark: #202124;
+    --text: #303134;
+    --muted: #5f6368;
+    --background: #f8f9fa;
+    --white: #ffffff;
+    --border: #dadce0;
+    --danger: #d93025;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* =====================================================
+           LAYOUT
+        ===================================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.top-navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #202124;
+
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4b400;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+.top-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.top-menu a {
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.top-menu a:hover {
+    color: #b27b00;
+}
+
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dadce0;
+
+    padding: 25px 15px;
+
+    flex-shrink: 0;
+}
+
+
+/* SIDEBAR ITEM */
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #fff8d7;
+
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background: #fff3b0;
+
+    color: #202124;
+
+    font-weight: 700;
+}
+
+
+/* ICON */
+
+.sidebar-icon {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+
+
+/* =====================================================
+           BODY
+        ===================================================== */
+
+.content-area {
+    flex: 1;
+    display: flex;
+}
+
+/* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+.sidebar {
+    width: 280px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+
+    padding: 30px 18px;
+
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar-title {
+    padding: 0 15px 20px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #fff8d8;
+}
+
+.menu-item.active {
+    background: #fff3c4;
+    color: #8a6500;
+    font-weight: 700;
+}
+
+.menu-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* =====================================================
+           MAIN
+        ===================================================== */
+
+.main {
+    flex: 1;
+    padding: 35px 45px;
+}
+
+.main-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.page-label {
+    color: #9b7100;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.main-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.main-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================================
+           ADD LABEL BUTTON
+        ===================================================== */
+
+.new-label-btn {
+    border: none;
+
+    background: var(--yellow);
+    color: var(--dark);
+
+    padding: 13px 20px;
+
+    border-radius: 9px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.new-label-btn:hover {
+    background: var(--yellow-dark);
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+           CREATE LABEL BOX
+        ===================================================== */
+
+.create-label-box {
+    display: none;
+
+    background: linear-gradient(180deg, #2d3f48 0%, #21343d 100%);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 18px 22px 16px 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.create-label-box.show {
+    display: block;
+}
+
+.label-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.label-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+}
+
+.label-title-input,
+.label-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #edf2f5;
+    padding: 0;
+    outline: none;
+    line-height: 1.4;
+}
+
+.label-title-input {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.label-input {
+    font-size: 20px;
+    resize: none;
+    min-height: 70px;
+}
+
+.label-title-input::placeholder,
+.label-input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.label-title-input:focus,
+.label-input:focus {
+    border: none;
+    box-shadow: none;
+}
+
+.label-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.color-picker {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.9);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    background: #fff;
+}
+
+.color-dot.selected {
+    transform: scale(1.12);
+    border-color: #dff7ff;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.2);
+}
+
+.color-dot.white { background: #f1f4f8; }
+.color-dot.blue { background: #7bb4ff; }
+.color-dot.navy { background: #3a4d7a; }
+.color-dot.green { background: #6cc67d; }
+.color-dot.red { background: #f07d7d; }
+.color-dot.gold { background: #e6d977; }
+
+.label-actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.cancel-label {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-label {
+    border: none;
+    background: #9ad9d7;
+    color: #1a2e35;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(154, 217, 215, 0.35);
+}
+
+/* =====================================================
+           LABELS CARD
+        ===================================================== */
+
+.labels-container {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.labels-header {
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.labels-header h2 {
+    font-size: 17px;
+}
+
+.label-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+           LABEL ITEM
+        ===================================================== */
+
+.labels-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.label-item {
+    min-height: 65px;
+    padding: 12px 22px;
+    border-bottom: 1px solid #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.2s ease;
+}
+
+.label-item:last-child {
+    border-bottom: none;
+}
+
+.label-item:hover {
+    opacity: 0.98;
+}
+
+.label-card {
+    width: 100%;
+    border-radius: 16px;
+    padding: 18px 18px 14px 18px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.label-card.theme-white {
+    background: #f1f3f4;
+    color: #1f2937;
+}
+
+.label-card.theme-blue {
+    background: #dfeeff;
+    color: #0f172a;
+}
+
+.label-card.theme-navy {
+    background: #24344d;
+    color: #f4f7fb;
+}
+
+.label-card.theme-green {
+    background: #2e4d45;
+    color: #f4f7f4;
+}
+
+.label-card.theme-red {
+    background: #f6d9d9;
+    color: #3b1e1e;
+}
+
+.label-card.theme-gold {
+    background: #f5ebbf;
+    color: #2d2a1f;
+}
+
+.note-editor-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 16, 18, 0.26);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 24px;
+}
+
+.note-editor-backdrop.show {
+    display: flex;
+}
+
+.note-editor {
+    width: min(100%, 1100px);
+    min-height: 420px;
+    border-radius: 12px;
+    padding: 26px 28px 18px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.note-editor.theme-white { background: #f1f3f4; color: #1f2937; }
+.note-editor.theme-blue { background: #dfeeff; color: #0f172a; }
+.note-editor.theme-navy { background: #24344d; color: #f4f7fb; }
+.note-editor.theme-green { background: #2e4d45; color: #f4f7f4; }
+.note-editor.theme-red { background: #f6d9d9; color: #3b1e1e; }
+.note-editor.theme-gold { background: #f5ebbf; color: #2d2a1f; }
+
+.note-editor-title {
+    font-size: 26px;
+    font-weight: 800;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    width: 100%;
+    line-height: 1.25;
+    margin-bottom: 14px;
+}
+
+.note-editor-title::placeholder,
+.note-editor-body::placeholder {
+    color: rgba(0,0,0,0.45);
+}
+
+.note-editor.theme-navy .note-editor-title::placeholder,
+.note-editor.theme-navy .note-editor-body::placeholder,
+.note-editor.theme-green .note-editor-title::placeholder,
+.note-editor.theme-green .note-editor-body::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.note-editor-body {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: inherit;
+    resize: none;
+    outline: none;
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 180px;
+}
+
+.note-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.note-editor-palette {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.note-editor-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.18);
+    cursor: pointer;
+    display: inline-block;
+}
+
+.note-editor-dot.selected {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.35);
+}
+
+.note-editor-dot.white { background: #f1f4f8; }
+.note-editor-dot.blue { background: #7bb4ff; }
+.note-editor-dot.navy { background: #3a4d7a; }
+.note-editor-dot.green { background: #6cc67d; }
+.note-editor-dot.red { background: #f07d7d; }
+.note-editor-dot.gold { background: #e6d977; }
+
+.note-editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.note-editor-cancel,
+.note-editor-save {
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(0,0,0,0.2);
+    padding: 12px 22px;
+}
+
+.note-editor-cancel {
+    background: transparent;
+    color: inherit;
+}
+
+.note-editor-save {
+    background: #9ad9d7;
+    color: #1a2e35;
+    border-color: transparent;
+}
+
+.label-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.label-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.label-card-body {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label-card-line {
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.95;
+}
+
+.label-card-line.empty {
+    opacity: 0.7;
+}
+
+.label-card-footer {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.label-card-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label-card-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.12);
+    background: #fff;
+    display: inline-block;
+}
+
+.label-card-dot.white { background: #f1f4f8; }
+.label-card-dot.blue { background: #7bb4ff; }
+.label-card-dot.navy { background: #3a4d7a; }
+.label-card-dot.green { background: #6cc67d; }
+.label-card-dot.red { background: #f07d7d; }
+.label-card-dot.gold { background: #e6d977; }
+
+.label-delete-btn {
+    border: 1px solid rgba(32, 33, 36, 0.18);
+    background: rgba(255, 255, 255, 0.72);
+    color: #202124;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 7px 10px;
+}
+
+.label-card-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.label-archive-btn {
+    border: 1px solid rgba(32, 33, 36, 0.18);
+    background: rgba(255, 255, 255, 0.72);
+    color: #202124;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.label-delete-btn:hover,
+.label-archive-btn:hover {
+    background: #ffffff;
+}
+
+.label-card.theme-navy .label-card-line,
+.label-card.theme-navy .label-card-title {
+    color: #f4f7fb;
+}
+
+.label-card.theme-green .label-card-line,
+.label-card.theme-green .label-card-title {
+    color: #f4f7f4;
+}
+
+.label-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid var(--border);
+
+    background: white;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+.action-btn:hover {
+    background: #f8f9fa;
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+    border-color: #f5c2c0;
+    background: #fff5f5;
+}
+
+/* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 70px 20px;
+
+    display: none;
+}
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    background: #fff3b0;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================================
+           FOOTER
+        ===================================================== */
+
+.footer {
+    margin-top: 35px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: #80868b;
+
+    font-size: 11px;
+}
+
+/* =====================================================
+           MOBILE
+        ===================================================== */
+
+@media (max-width: 800px) {
+
+    .top-header {
+        padding: 0 18px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .sidebar {
+        width: 75px;
+        padding: 25px 8px;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .menu-text {
+        display: none;
+    }
+
+    .main {
+        padding: 25px 18px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .logo span:last-child {
+        display: none;
+    }
+
+    .logout {
+        font-size: 12px;
+    }
+
+    .add-top {
+        font-size: 12px;
+    }
+
+    .main-header h1 {
+        font-size: 27px;
+    }
+
+    .label-form {
+        flex-direction: column;
+    }
+
+    .label-input {
+        height: 45px;
+    }
+
+    .save-label,
+    .cancel-label {
+        height: 42px;
+    }
+
+    .label-item {
+        padding: 12px 15px;
+    }
+}
+</style>
+<body>
+
+    <div class="app">
+        <!-- ==========================================
+         TOP NAVBAR
+    =========================================== -->
+
+        <header class="top-navbar">
+
+            <a href="dashboard.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span>Keep Notes</span>
+            </a>
+
+            <nav class="top-menu">
+
+                <a href="dashboard.html">
+                    Home
+                </a>
+
+                <a href="/index.html" id="logoutBtn" onclick="logoutUser()">
+    Logout
+</a>
+
+            </nav>
+
+        </header>
+
+
+
+        <!-- =================================================
+             CONTENT AREA
+        ================================================= -->
+
+        <div class="content-area">
+
+            <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="sidebar">
+
+            <a href="/user/dashboard.html" class="sidebar-item">
+                <span class="sidebar-icon">＋</span>
+                <span>Add New Notes</span>
+            </a>
+
+            <a href="/user/reminder.html" class="sidebar-item">
+                <span class="sidebar-icon">⏰</span>
+                <span>Reminder</span>
+            </a>
+
+            <a href="/user/labels.html" class="sidebar-item active" id="newNotesBtn"x>
+                <span class="sidebar-icon">🏷</span>
+                <span>Labels</span>
+            </a>
+
+            <a href="/user/deleted.html" class="sidebar-item">
+                <span class="sidebar-icon">🗑</span>
+                <span>Deleted</span>
+            </a>
+
+            <a href="/user/archive.html" class="sidebar-item">
+                <span class="sidebar-icon">📦</span>
+                <span>Archive</span>
+            </a>
+
+            <a href="/user/setting.html" class="sidebar-item">
+                <span class="sidebar-icon">⚙</span>
+                <span>Setting</span>
+            </a>
+
+            <a href="/user/profile.html" class="sidebar-item">
+                <span class="sidebar-icon">👤</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="/user/help.html" class="sidebar-item">
+                <span class="sidebar-icon">❓</span>
+                <span>Help &amp; Feedback</span>
+            </a>
+
+        </aside>
+
+
+            <!-- =================================================
+                 MAIN CONTENT
+            ================================================= -->
+
+            <main class="main">
+
+                <div class="main-header">
+
+                    <div>
+
+                        <div class="page-label">
+                            ORGANIZE YOUR NOTES
+                        </div>
+
+                        <h1>
+                            Labels
+                        </h1>
+
+                        <p>
+                            Create labels to organize your notes easily.
+                        </p>
+
+                    </div>
+
+                    <button class="new-label-btn" onclick="openCreateLabel()">
+
+                        + New Label
+
+                    </button>
+
+                </div>
+
+
+                <!-- =================================================
+                     CREATE LABEL
+                ================================================= -->
+
+                <div class="create-label-box" id="createLabelBox">
+
+                    <form class="label-form" id="labelForm">
+
+                        <div class="label-title">Title</div>
+                        <input type="text" id="labelTitleInput" class="label-title-input" placeholder="Title" maxlength="60">
+
+                        <textarea id="labelInput" class="label-input" placeholder="Take a note..." rows="3"></textarea>
+
+                        <div class="label-toolbar">
+                            <div class="color-picker" aria-label="Color picker">
+                                <span class="color-dot white selected" data-color="white" title="White"></span>
+                                <span class="color-dot blue" data-color="blue" title="Blue"></span>
+                                <span class="color-dot navy" data-color="navy" title="Navy"></span>
+                                <span class="color-dot green" data-color="green" title="Green"></span>
+                                <span class="color-dot red" data-color="red" title="Red"></span>
+                                <span class="color-dot gold" data-color="gold" title="Gold"></span>
+                            </div>
+
+                            <div class="label-actions-row">
+                                <button type="button" class="cancel-label" onclick="closeCreateLabel()">
+                                    Discard
+                                </button>
+
+                                <button type="submit" class="save-label">
+                                    Save note
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="note-editor-backdrop" id="noteEditorBackdrop">
+                    <div class="note-editor theme-white" id="noteEditor">
+                        <div>
+                            <input type="text" class="note-editor-title" id="noteEditorTitle" placeholder="Welcome to Keep Notes" />
+                            <textarea class="note-editor-body" id="noteEditorBody" placeholder="Write a note above, pick a color, and pin the ones you need close."></textarea>
+                        </div>
+
+                        <div class="note-editor-footer">
+                            <div class="note-editor-palette" id="noteEditorPalette">
+                                <span class="note-editor-dot white selected" data-color="white" title="White"></span>
+                                <span class="note-editor-dot blue" data-color="blue" title="Blue"></span>
+                                <span class="note-editor-dot navy" data-color="navy" title="Navy"></span>
+                                <span class="note-editor-dot green" data-color="green" title="Green"></span>
+                                <span class="note-editor-dot red" data-color="red" title="Red"></span>
+                                <span class="note-editor-dot gold" data-color="gold" title="Gold"></span>
+                            </div>
+
+                            <div class="note-editor-actions">
+                                <button type="button" class="note-editor-cancel" id="noteEditorCancel">Cancel</button>
+                                <button type="button" class="note-editor-save" id="noteEditorSave">Save changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     LABELS
+                ================================================= -->
+
+                <section class="labels-container">
+
+                    <div class="labels-header">
+
+                        <h2>
+                            My Labels
+                        </h2>
+
+                        <span class="label-count" id="labelCount">
+
+                            0 labels
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="labels-list" id="labelsList">
+                    </div>
+
+
+                    <!-- EMPTY -->
+
+                    <div class="empty-state" id="emptyState">
+
+                        <div class="empty-icon">
+                            🏷️
+                        </div>
+
+                        <h3>
+                            No labels yet
+                        </h3>
+
+                        <p>
+                            Create your first label to organize your notes.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <div class="footer">
+                    © 2026 Keep Notes — All rights reserved.
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script src="/js/keep-notes-settings.js"></script>
+    <script>
+
+        /* ================================================
+           USER-SCOPED LABEL STORAGE
+        ================================================= */
+
+        function getCurrentUser() {
+            try {
+                return JSON.parse(localStorage.getItem("user") || "null");
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function getCurrentUserId() {
+            const user = getCurrentUser();
+            if (!user) return null;
+            return String(user._id || user.id || "");
+        }
+
+        function getLabelsStorageKey() {
+            const userId = getCurrentUserId();
+            return userId ? `keepNotesLabels_${userId}` : "keepNotesLabels_guest";
+        }
+
+        function loadLabelsForCurrentUser() {
+            const key = getLabelsStorageKey();
+            const saved = localStorage.getItem(key);
+            return saved ? JSON.parse(saved) : [];
+        }
+
+        function saveLabelsForCurrentUser(list) {
+            localStorage.setItem(getLabelsStorageKey(), JSON.stringify(list));
+        }
+
+        let labels = loadLabelsForCurrentUser();
+        let activeEditingLabelId = null;
+        let activeEditorColor = "white";
+
+
+        /* ================================================
+           OPEN CREATE LABEL
+        ================================================= */
+
+        let selectedLabelColor = "white";
+
+        function openCreateLabel() {
+
+            const box =
+                document.getElementById("createLabelBox");
+
+            const titleInput =
+                document.getElementById("labelTitleInput");
+
+            const input =
+                document.getElementById("labelInput");
+
+            box.classList.add("show");
+
+            titleInput.focus();
+            titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
+            input.style.height = "auto";
+        }
+
+
+        /* ================================================
+           CLOSE CREATE LABEL
+        ================================================= */
+
+        function closeCreateLabel() {
+
+            const box =
+                document.getElementById("createLabelBox");
+
+            const titleInput =
+                document.getElementById("labelTitleInput");
+
+            const input =
+                document.getElementById("labelInput");
+
+            box.classList.remove("show");
+
+            titleInput.value = "";
+            input.value = "";
+            input.style.height = "auto";
+            selectedLabelColor = "white";
+
+            document.querySelectorAll(".color-dot").forEach(dot => {
+                dot.classList.toggle("selected", dot.dataset.color === selectedLabelColor);
+            });
+        }
+
+
+        /* ================================================
+           CREATE LABEL
+        ================================================= */
+
+        document
+            .getElementById("labelForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const titleInput =
+                    document.getElementById("labelTitleInput");
+
+                const input =
+                    document.getElementById("labelInput");
+
+                const title =
+                    (titleInput.value || "").trim();
+
+                const content =
+                    (input.value || "").trim();
+
+                const name = title || content;
+
+                if (!name) {
+                    return;
+                }
+
+
+                /* Check duplicate */
+
+                const exists = labels.some(
+                    label =>
+                        label.name.toLowerCase() ===
+                        name.toLowerCase()
+                );
+
+                if (exists) {
+
+                    alert("This label already exists.");
+
+                    return;
+                }
+
+
+                /* Create label */
+
+                labels.push({
+                    id: Date.now(),
+                    name: name,
+                    color: selectedLabelColor,
+                    note: content || ""
+                });
+
+
+                /* Save */
+
+                saveLabelsForCurrentUser(labels);
+
+
+                closeCreateLabel();
+
+                renderLabels();
+
+            });
+
+
+        /* ================================================
+           DELETE LABEL
+        ================================================= */
+
+        function deleteLabel(id) {
+
+            const label =
+                labels.find(item => item.id === id);
+
+            if (!label) {
+                return;
+            }
+
+
+            if (window.KeepNotesSettings.load().confirmDelete &&
+                !confirm(`Delete "${label.name}" label?`)) {
+                return;
+            }
+
+
+            const userId = getCurrentUserId() || "guest";
+            const deletedKey = `keepNotesDeleted_${userId}`;
+            let deletedItems = [];
+
+            try {
+                deletedItems = JSON.parse(localStorage.getItem(deletedKey) || "[]");
+            } catch (error) {
+                deletedItems = [];
+            }
+
+            deletedItems.unshift({
+                id: Date.now(),
+                title: label.name,
+                content: label.note || "",
+                color: label.color || "white",
+                deletedAt: new Date().toISOString(),
+                source: "label",
+                labelData: label
+            });
+
+            localStorage.setItem(deletedKey, JSON.stringify(deletedItems));
+
+            labels =
+                labels.filter(
+                    item => item.id !== id
+                );
+
+
+            saveLabelsForCurrentUser(labels);
+
+
+            renderLabels();
+        }
+
+
+        function archiveLabel(id) {
+            const label = labels.find(item => Number(item.id) === Number(id));
+            if (!label) return;
+
+            const userId = getCurrentUserId() || "guest";
+            const archiveKey = `keepNotesArchived_${userId}`;
+            let archivedItems = [];
+
+            try {
+                archivedItems = JSON.parse(localStorage.getItem(archiveKey) || "[]");
+            } catch (error) {
+                archivedItems = [];
+            }
+
+            archivedItems.unshift({
+                id: Date.now(),
+                title: label.name,
+                text: label.note || "",
+                color: label.color || "white",
+                date: new Date().toLocaleDateString("en-IN"),
+                source: "label",
+                labelData: label
+            });
+
+            localStorage.setItem(archiveKey, JSON.stringify(archivedItems));
+            labels = labels.filter(item => Number(item.id) !== Number(id));
+            saveLabelsForCurrentUser(labels);
+            window.location.href = "/user/archive.html";
+        }
+
+
+        /* ================================================
+           RENAME LABEL
+        ================================================= */
+
+        function renameLabel(id) {
+
+            const label =
+                labels.find(item => item.id === id);
+
+            if (!label) {
+                return;
+            }
+
+
+            const newName =
+                prompt(
+                    "Enter new label name:",
+                    label.name
+                );
+
+
+            if (!newName) {
+                return;
+            }
+
+
+            const trimmedName =
+                newName.trim();
+
+
+            if (!trimmedName) {
+                return;
+            }
+
+
+            label.name = trimmedName;
+
+
+            saveLabelsForCurrentUser(labels);
+
+
+            renderLabels();
+        }
+
+
+        /* ================================================
+           DISPLAY LABELS
+        ================================================= */
+
+        function openNoteEditor(labelId) {
+            const label = labels.find(item => item.id === labelId);
+            if (!label) return;
+
+            activeEditingLabelId = labelId;
+            activeEditorColor = label.color || "white";
+
+            const editor = document.getElementById("noteEditor");
+            const titleInput = document.getElementById("noteEditorTitle");
+            const bodyInput = document.getElementById("noteEditorBody");
+
+            editor.className = `note-editor theme-${activeEditorColor}`;
+            titleInput.value = label.name || "";
+            bodyInput.value = label.note || "";
+
+            document.querySelectorAll(".note-editor-dot").forEach(dot => {
+                dot.classList.toggle("selected", dot.dataset.color === activeEditorColor);
+            });
+
+            document.getElementById("noteEditorBackdrop").classList.add("show");
+            titleInput.focus();
+            titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
+        }
+
+        function closeNoteEditor() {
+            activeEditingLabelId = null;
+            document.getElementById("noteEditorBackdrop").classList.remove("show");
+        }
+
+        function saveNoteEditor() {
+            if (!activeEditingLabelId) return;
+
+            const label = labels.find(item => item.id === activeEditingLabelId);
+            if (!label) return;
+
+            const title = document.getElementById("noteEditorTitle").value.trim();
+            const body = document.getElementById("noteEditorBody").value.trim();
+
+            label.name = title || label.name || "Untitled";
+            label.note = body;
+            label.color = activeEditorColor;
+
+            saveLabelsForCurrentUser(labels);
+            renderLabels();
+            closeNoteEditor();
+        }
+
+        function renderLabels() {
+            labels = loadLabelsForCurrentUser();
+
+            const list =
+                document.getElementById("labelsList");
+
+            const empty =
+                document.getElementById("emptyState");
+
+            const count =
+                document.getElementById("labelCount");
+
+
+            list.innerHTML = "";
+
+
+            /* Count */
+
+            count.textContent =
+                `${labels.length} ${labels.length === 1
+                    ? "label"
+                    : "labels"
+                }`;
+
+
+            /* Empty */
+
+            if (labels.length === 0) {
+
+                empty.style.display = "block";
+
+                return;
+            }
+
+
+            empty.style.display = "none";
+
+
+            /* Labels */
+
+            labels.forEach(function (label) {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = "label-item";
+
+                const noteLines = (label.note || "").split(/\n/).map(line => line.trim()).filter(Boolean);
+                const linesHtml = noteLines.length
+                    ? noteLines.map(line => `<div class="label-card-line">${escapeHTML(line)}</div>`).join("")
+                    : `<div class="label-card-line empty">No items</div>`;
+
+                item.innerHTML = `
+
+                    <div class="label-card theme-${label.color || "white"}" data-label-id="${label.id}" style="cursor:pointer;">
+                        <div class="label-card-header">
+                            <div class="label-card-title">${escapeHTML(label.name)}</div>
+                            <div class="label-card-actions">
+                                <button class="label-delete-btn" onclick="event.stopPropagation(); deleteLabel(${label.id})" title="Delete">Delete</button>
+                                <button class="label-archive-btn" onclick="event.stopPropagation(); archiveLabel(${label.id})" title="Archive label">Archive</button>
+                            </div>
+                        </div>
+
+                        <div class="label-card-body">
+                            ${linesHtml}
+                        </div>
+
+                        <div class="label-card-footer">
+                            <div class="label-card-dots">
+                                <span class="label-card-dot white"></span>
+                                <span class="label-card-dot blue"></span>
+                                <span class="label-card-dot green"></span>
+                                <span class="label-card-dot red"></span>
+                                <span class="label-card-dot gold"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                `;
+
+                item.querySelector(".label-card").addEventListener("click", function () {
+                    openNoteEditor(Number(this.dataset.labelId));
+                });
+
+                list.appendChild(item);
+
+            });
+
+        }
+
+
+        /* ================================================
+           HTML ESCAPE
+        ================================================= */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+        }
+
+
+        /* ================================================
+           LOGOUT
+        ================================================= */
+
+        function logoutUser() {
+
+            localStorage.removeItem("token");
+
+            localStorage.removeItem("user");
+
+        }
+
+
+        /* ================================================
+           LOAD
+        ================================================= */
+
+        const labelInput = document.getElementById("labelInput");
+        const labelTitleInput = document.getElementById("labelTitleInput");
+
+        labelTitleInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                labelInput.focus();
+                const end = labelInput.value.length;
+                labelInput.setSelectionRange(end, end);
+            }
+        });
+
+        labelInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                const cursorPos = this.selectionStart;
+                const value = this.value;
+                this.value = value.slice(0, cursorPos) + "\n" + value.slice(cursorPos);
+                this.setSelectionRange(cursorPos + 1, cursorPos + 1);
+            }
+        });
+
+        document.querySelectorAll(".color-dot").forEach(dot => {
+            dot.addEventListener("click", function () {
+                selectedLabelColor = dot.dataset.color;
+                document.querySelectorAll(".color-dot").forEach(item => {
+                    item.classList.toggle("selected", item === dot);
+                });
+            });
+        });
+
+        document.querySelectorAll(".note-editor-dot").forEach(dot => {
+            dot.addEventListener("click", function () {
+                activeEditorColor = dot.dataset.color;
+                document.getElementById("noteEditor").className = `note-editor theme-${activeEditorColor}`;
+                document.querySelectorAll(".note-editor-dot").forEach(item => {
+                    item.classList.toggle("selected", item === dot);
+                });
+            });
+        });
+
+        document.getElementById("noteEditorCancel").addEventListener("click", closeNoteEditor);
+        document.getElementById("noteEditorSave").addEventListener("click", saveNoteEditor);
+
+        renderLabels();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,515 @@
+@import url("/css/mobile-responsive.css");
+
+/* ==========================================
+   KEEP NOTES - DASHBOARD
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #202124;
+}
+
+
+/* ==========================================
+   TOP NAVBAR
+========================================== */
+
+.top-navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dadce0;
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4b400;
+
+    color: #202124;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+
+/* TOP MENU */
+
+.top-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.top-menu a {
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+.top-menu a:hover {
+    color: #202124;
+}
+
+.top-menu a:first-child {
+    color: #b27b00;
+}
+
+
+/* ==========================================
+   DASHBOARD LAYOUT
+========================================== */
+
+.dashboard {
+    min-height: calc(100vh - 125px);
+
+    display: flex;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dadce0;
+
+    padding: 25px 15px;
+
+    flex-shrink: 0;
+}
+
+
+/* SIDEBAR ITEM */
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #fff8d7;
+
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background: #fff3b0;
+
+    color: #202124;
+
+    font-weight: 700;
+}
+
+
+/* ICON */
+
+.sidebar-icon {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    flex: 1;
+
+    padding: 45px;
+
+    background: #f8f9fa;
+}
+
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.search-container {
+    max-width: 850px;
+
+    height: 52px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    border: 1px solid #dadce0;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.search-icon {
+    padding-left: 18px;
+
+    font-size: 16px;
+}
+
+.search-container input {
+    flex: 1;
+
+    height: 100%;
+
+    padding: 0 15px;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+}
+
+.search-container input::placeholder {
+    color: #9aa0a6;
+}
+
+.search-container button {
+    height: 100%;
+
+    padding: 0 25px;
+
+    border: none;
+
+    background: #f4b400;
+
+    color: #202124;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.search-container button:hover {
+    background: #d99d00;
+}
+
+
+/* ==========================================
+   ADD NOTE AREA
+========================================== */
+
+.add-note-area {
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 55px;
+}
+
+
+/* ADD NOTE CARD */
+
+.add-note-card {
+    width: 300px;
+    height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    background: #ffffff;
+
+    border: 2px dashed #dadce0;
+
+    border-radius: 15px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+.add-note-card:hover {
+    border-color: #f4b400;
+
+    background: #fffdf5;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* PLUS */
+
+.plus-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f4b400;
+
+    color: #202124;
+
+    font-size: 30px;
+
+    font-weight: 400;
+}
+
+
+/* TEXT */
+
+.add-note-text {
+    color: #5f6368;
+
+    font-size: 15px;
+
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   NOTES
+========================================== */
+
+.notes-section {
+    max-width: 1100px;
+
+    margin: 50px auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(230px, 1fr));
+
+    gap: 20px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    min-height: 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    border-top: 1px solid #dadce0;
+
+    background: #ffffff;
+
+    color: #80868b;
+
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .main-content {
+        padding: 30px 20px;
+    }
+
+    .top-navbar {
+        padding: 0 20px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 650px) {
+
+    .top-navbar {
+        height: 60px;
+
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .top-menu {
+        gap: 15px;
+    }
+
+    .top-menu a {
+        font-size: 12px;
+    }
+
+
+    .dashboard {
+        display: block;
+    }
+
+
+    .sidebar {
+        width: 100%;
+
+        display: flex;
+
+        overflow-x: auto;
+
+        padding: 10px;
+
+        border-right: none;
+
+        border-bottom: 1px solid #dadce0;
+    }
+
+
+    .sidebar-item {
+        min-width: max-content;
+
+        margin: 0 3px;
+
+        padding: 10px 12px;
+
+        font-size: 12px;
+    }
+
+
+    .sidebar-icon {
+        font-size: 15px;
+    }
+
+
+    .main-content {
+        padding: 25px 15px;
+
+        min-height: calc(100vh - 180px);
+    }
+
+
+    .search-container {
+        height: 48px;
+    }
+
+
+    .search-container button {
+        padding: 0 15px;
+    }
+
+
+    .add-note-card {
+        width: 270px;
+
+        height: 170px;
+    }
+
+
+    .footer {
+        padding: 15px;
+
+        font-size: 10px;
+    }
+
+}

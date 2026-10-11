@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7 Simple Ways to Organize Your Notes | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+
+        .article-meta strong {
+            color: #444;
+        }
+
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+
+        .article-content {
+            color: #555;
+        }
+
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .article-content h2 span {
+            color: #c58a00;
+        }
+
+        .article-content h3 {
+            margin: 30px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           INTRO CARDS
+        ========================= */
+        .organization-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .organization-card {
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .organization-card:hover {
+            transform: translateY(-4px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .organization-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: #fff3c4;
+            font-size: 21px;
+        }
+
+        .organization-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+        }
+
+        .organization-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           NUMBERED STEPS
+        ========================= */
+        .step-card {
+            display: grid;
+            grid-template-columns: 50px 1fr;
+            gap: 17px;
+            margin: 25px 0;
+            padding: 24px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .step-card:hover {
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            margin: 1px 0 8px;
+            font-size: 14px;
+        }
+
+        .step-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* =========================
+           EXAMPLE BOX
+        ========================= */
+        .example-box {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .example-label {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .example-box h3 {
+            margin: 0 0 15px;
+            font-size: 15px;
+        }
+
+        .folder-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eeeeee;
+            color: #666;
+            font-size: 9px;
+        }
+
+        .folder-item:last-child {
+            border-bottom: none;
+        }
+
+        /* =========================
+           BEFORE / AFTER
+        ========================= */
+        .before-after {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .before-box,
+        .after-box {
+            padding: 24px;
+            border-radius: 14px;
+        }
+
+        .before-box {
+            background: #fff8f7;
+            border: 1px solid #f0dddd;
+        }
+
+        .after-box {
+            background: #f7fbf7;
+            border: 1px solid #dcebdd;
+        }
+
+        .before-box h3,
+        .after-box h3 {
+            margin: 0 0 15px;
+            font-size: 13px;
+        }
+
+        .before-box h3 {
+            color: #a15b4e;
+        }
+
+        .after-box h3 {
+            color: #39733f;
+        }
+
+        .before-box p,
+        .after-box p {
+            margin: 0;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CHECKLIST
+        ========================= */
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .checklist h3 {
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 14px 0;
+        }
+
+        .check-item span {
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .check-item p {
+            margin: 0;
+            padding-top: 2px;
+            font-size: 9px;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .organization-grid,
+            .before-after {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+
+            .article-body {
+                padding: 55px 20px;
+            }
+
+            .article-hero h1 {
+                font-size: 38px;
+            }
+
+            .article-content .lead {
+                font-size: 13px;
+            }
+
+            .step-card {
+                grid-template-columns: 1fr;
+            }
+
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="article-hero">
+        <div class="article-container">
+            <a href="Blog.html" class="back-link">
+                ← Back to Blog
+            </a>
+            <div class="article-category">
+                ORGANIZATION
+            </div>
+            <h1>
+                7 Simple Ways to
+                <span>Organize Your Notes.</span>
+            </h1>
+            <p class="article-intro">
+                Stop searching through random notebooks, files and
+                scattered ideas. Learn seven simple ways to organize
+                your notes so the information you need is easier to
+                find, understand and use.
+            </p>
+            <div class="article-meta">
+                <span>
+                    <strong>By:</strong> Keep Notes Team
+                </span>
+                <span>
+                    <strong>Reading time:</strong> 7 min
+                </span>
+                <span>
+                    <strong>Category:</strong> Organization
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     ARTICLE BODY
+========================= -->
+    <main class="article-body">
+        <div class="article-layout">
+            <!-- =====================
+             CONTENT
+        ====================== -->
+            <article class="article-content">
+                <p class="lead">
+                    Creating notes is only half the job. If your notes
+                    are difficult to find, understand or update, they
+                    won't be very useful when you actually need them.
+                </p>
+                <p>
+                    A good organization system doesn't have to be
+                    complicated. A few simple rules can turn a messy
+                    collection of notes into a system that is easy to
+                    maintain.
+                </p>
+                <h2 id="why">
+                    Why organizing notes
+                    <span>matters</span>
+                </h2>
+                <p>
+                    Imagine remembering that you wrote down an important
+                    idea several months ago but having no idea where it
+                    is. You might have to search through notebooks,
+                    screenshots, documents and messages just to find it.
+                </p>
+                <p>
+                    Organization solves this problem by giving every note
+                    a predictable place and making important information
+                    easier to retrieve.
+                </p>
+                <div class="organization-grid">
+                    <div class="organization-card">
+                        <div class="organization-icon">
+                            🔎
+                        </div>
+                        <h3>
+                            Find Information Faster
+                        </h3>
+                        <p>
+                            A clear structure makes it easier to locate
+                            the information you need without wasting time.
+                        </p>
+                    </div>
+                    <div class="organization-card">
+                        <div class="organization-icon">
+                            🧠
+                        </div>
+                        <h3>
+                            Think More Clearly
+                        </h3>
+                        <p>
+                            Organized information reduces mental clutter
+                            and makes important ideas easier to understand.
+                        </p>
+                    </div>
+                    <div class="organization-card">
+                        <div class="organization-icon">
+                            🔄
+                        </div>
+                        <h3>
+                            Keep Notes Updated
+                        </h3>
+                        <p>
+                            A structured system makes it easier to update
+                            old information instead of creating duplicates.
+                        </p>
+                    </div>
+                    <div class="organization-card">
+                        <div class="organization-icon">
+                            ⚡
+                        </div>
+                        <h3>
+                            Save Time
+                        </h3>
+                        <p>
+                            Less time searching for information means more
+                            time using it.
+                        </p>
+                    </div>
+                </div>
+                <!-- STEP 1 -->
+                <h2 id="folders">
+                    1. Create a few
+                    <span>main categories</span>
+                </h2>
+                <p>
+                    Start by grouping similar notes together. Avoid
+                    creating dozens of categories because too many
+                    categories can make your system harder to maintain.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            Keep categories broad
+                        </h3>
+                        <p>
+                            Examples include Study, Work, Projects,
+                            Personal, Ideas and Important. You can
+                            create more specific groups later if needed.
+                        </p>
+                    </div>
+                </div>
+                <div class="example-box">
+                    <div class="example-label">
+                        SIMPLE ORGANIZATION
+                    </div>
+                    <h3>
+                        Example Categories
+                    </h3>
+                    <div class="folder-item">
+                        📚 Study
+                    </div>
+                    <div class="folder-item">
+                        💼 Work
+                    </div>
+                    <div class="folder-item">
+                        🚀 Projects
+                    </div>
+                    <div class="folder-item">
+                        💡 Ideas
+                    </div>
+                    <div class="folder-item">
+                        👤 Personal
+                    </div>
+                    <div class="folder-item">
+                        ⭐ Important
+                    </div>
+                </div>
+                <!-- STEP 2 -->
+                <h2 id="titles">
+                    2. Give every note a
+                    <span>clear title</span>
+                </h2>
+                <p>
+                    A good title can make a huge difference when you
+                    search through your notes later.
+                </p>
+                <div class="before-after">
+                    <div class="before-box">
+                        <h3>
+                            ❌ Not Helpful
+                        </h3>
+                        <p>
+                            Meeting<br>
+                            Notes<br>
+                            Important<br>
+                            Project<br>
+                            Things to do
+                        </p>
+                    </div>
+                    <div class="after-box">
+                        <h3>
+                            ✓ Better
+                        </h3>
+                        <p>
+                            Client Meeting - August 2026<br>
+                            JavaScript Functions - Study<br>
+                            Home Page Improvements<br>
+                            MongoDB Project Requirements<br>
+                            Weekly Tasks - August 19
+                        </p>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    <strong>
+                        💡 Keep Notes Tip
+                    </strong>
+                    <p>
+                        Imagine searching for your note six months from
+                        now. Use a title that would immediately tell you
+                        what the note contains.
+                    </p>
+                </div>
+                <!-- STEP 3 -->
+                <h2 id="tags">
+                    3. Use
+                    <span>tags and keywords</span>
+                </h2>
+                <p>
+                    Categories provide broad organization, while tags
+                    can help you describe a note in more detail.
+                </p>
+                <p>
+                    For example, a note about a MongoDB project could
+                    belong to the "Projects" category and have tags such
+                    as MongoDB, Backend, Database and College.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        03
+                    </div>
+                    <div>
+                        <h3>
+                            Don't overuse tags
+                        </h3>
+                        <p>
+                            Use a small number of meaningful keywords.
+                            Too many tags can make organization confusing
+                            instead of helpful.
+                        </p>
+                    </div>
+                </div>
+                <!-- STEP 4 -->
+                <h2 id="important">
+                    4. Separate
+                    <span>important notes</span>
+                </h2>
+                <p>
+                    Some information deserves faster access than
+                    everything else. Identify notes that you frequently
+                    reference or that are currently important.
+                </p>
+                <ul>
+                    <li>
+                        Current project information
+                    </li>
+                    <li>
+                        Important study material
+                    </li>
+                    <li>
+                        Frequently used references
+                    </li>
+                    <li>
+                        Important deadlines
+                    </li>
+                    <li>
+                        Useful ideas you want to develop
+                    </li>
+                </ul>
+                <!-- STEP 5 -->
+                <h2 id="archive">
+                    5. Archive
+                    <span>old information</span>
+                </h2>
+                <p>
+                    Not every old note needs to remain in your main
+                    workspace. Instead of deleting useful information,
+                    move completed or inactive notes into an archive.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        05
+                    </div>
+                    <div>
+                        <h3>
+                            Keep your active workspace clean
+                        </h3>
+                        <p>
+                            Move completed projects, old study material
+                            and inactive ideas away from your active
+                            notes while keeping them available for later.
+                        </p>
+                    </div>
+                </div>
+                <!-- STEP 6 -->
+                <h2 id="search">
+                    6. Make your notes
+                    <span>easy to search</span>
+                </h2>
+                <p>
+                    Search becomes much more powerful when your notes
+                    contain predictable words and phrases.
+                </p>
+                <p>
+                    Use specific titles and include important keywords
+                    naturally inside the note. This gives you more ways
+                    to find the information later.
+                </p>
+                <div class="example-box">
+                    <div class="example-label">
+                        SEARCH-FRIENDLY NOTE
+                    </div>
+                    <h3>
+                        MongoDB User Authentication
+                    </h3>
+                    <div class="folder-item">
+                        Category: Projects
+                    </div>
+                    <div class="folder-item">
+                        Keywords: MongoDB, Node.js, Authentication
+                    </div>
+                    <div class="folder-item">
+                        Topic: User Login & Registration
+                    </div>
+                    <div class="folder-item">
+                        Status: In Progress
+                    </div>
+                </div>
+                <!-- STEP 7 -->
+                <h2 id="review">
+                    7. Review and clean your notes
+                    <span>regularly</span>
+                </h2>
+                <p>
+                    Even the best organization system becomes messy if
+                    you never maintain it. Set aside a few minutes each
+                    week to review your notes.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        07
+                    </div>
+                    <div>
+                        <h3>
+                            A simple weekly cleanup
+                        </h3>
+                        <p>
+                            Rename unclear notes, combine duplicates,
+                            update useful information, archive completed
+                            items and remove notes you no longer need.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    Don't make organization
+                    <span>too complicated</span>
+                </h2>
+                <p>
+                    A common mistake is building a note-taking system
+                    with too many folders, tags, colors and rules.
+                    Eventually the system becomes harder to use than
+                    the original mess.
+                </p>
+                <p>
+                    Start with a small number of categories and simple
+                    naming rules. Add complexity only when you actually
+                    need it.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        ⚡ Simple rule
+                    </strong>
+                    <p>
+                        If organizing a note takes longer than creating
+                        the note, your system may be too complicated.
+                    </p>
+                </div>
+                <h2>
+                    A simple organization system
+                    <span>you can start today</span>
+                </h2>
+                <p>
+                    If you're starting from scratch, you don't need to
+                    organize every note immediately. Start with this
+                    simple structure.
+                </p>
+                <div class="example-box">
+                    <div class="example-label">
+                        KEEP NOTES SYSTEM
+                    </div>
+                    <h3>
+                        Your Main Workspace
+                    </h3>
+                    <div class="folder-item">
+                        📚 Study
+                    </div>
+                    <div class="folder-item">
+                        💼 Work
+                    </div>
+                    <div class="folder-item">
+                        🚀 Projects
+                    </div>
+                    <div class="folder-item">
+                        💡 Ideas
+                    </div>
+                    <div class="folder-item">
+                        ⭐ Important
+                    </div>
+                    <div class="folder-item">
+                        📦 Archive
+                    </div>
+                </div>
+                <h2>
+                    Your
+                    <span>organization checklist</span>
+                </h2>
+                <div class="checklist">
+                    <h3>
+                        Quick Note Cleanup
+                    </h3>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Every important note has a clear title.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Similar notes are grouped together.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Important notes are easy to access.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Old information is archived.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Duplicate notes have been removed.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Your notes contain useful search keywords.
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            You regularly review and clean your notes.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    The goal isn't
+                    <span>perfect organization</span>
+                </h2>
+                <p>
+                    Your notes don't need to look perfect. The purpose
+                    of organization is to make information easier to
+                    find and use.
+                </p>
+                <p>
+                    Start small, use simple categories, give your notes
+                    useful titles and review your system regularly.
+                    Those few habits can make a surprisingly large
+                    difference.
+                </p>
+            </article>
+            <!-- =====================
+             SIDEBAR
+        ====================== -->
+            <aside class="article-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        In This Article
+                    </h3>
+                    <a href="#why">
+                        Why organization matters
+                    </a>
+                    <a href="#folders">
+                        Create categories
+                    </a>
+                    <a href="#titles">
+                        Clear note titles
+                    </a>
+                    <a href="#tags">
+                        Tags and keywords
+                    </a>
+                    <a href="#important">
+                        Important notes
+                    </a>
+                    <a href="#archive">
+                        Archive old notes
+                    </a>
+                    <a href="#search">
+                        Search-friendly notes
+                    </a>
+                    <a href="#review">
+                        Review regularly
+                    </a>
+                </div>
+                <div class="quick-note">
+                    <strong>
+                        QUICK TAKEAWAY
+                    </strong>
+                    <p>
+                        Keep your organization simple: use categories,
+                        clear titles, useful keywords and regular
+                        reviews.
+                    </p>
+                </div>
+                <div class="sidebar-card">
+                    <h3>
+                        More from Keep Notes
+                    </h3>
+                    <a href="Blog.html">
+                        All Articles
+                    </a>
+                    <a href="How to Build a Better Note-Taking Habit (articles).html">
+                        Better Note-Taking Habit
+                    </a>
+                    <a href="Digital Notes vs Paper Notes: Which Is Better? (articles).html">
+                        Digital vs Paper Notes
+                    </a>
+                    <a href="How to Take Better Study Notes (articles).html">
+                        Better Study Notes
+                    </a>
+                    <a href="how it's work.html">
+                        How It Works
+                    </a>
+                    <a href="contact.html">
+                        Contact Us
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

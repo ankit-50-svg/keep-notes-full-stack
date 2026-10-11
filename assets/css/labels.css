@@ -1,0 +1,667 @@
+@import url("/css/mobile-responsive.css");
+
+:root {
+    --yellow: #f4b400;
+    --yellow-dark: #d99d00;
+    --dark: #202124;
+    --text: #303134;
+    --muted: #5f6368;
+    --background: #f8f9fa;
+    --white: #ffffff;
+    --border: #dadce0;
+    --danger: #d93025;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+/* =====================================================
+           LAYOUT
+        ===================================================== */
+
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.top-navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #202124;
+
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4b400;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+.top-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.top-menu a {
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.top-menu a:hover {
+    color: #b27b00;
+}
+
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dadce0;
+
+    padding: 25px 15px;
+
+    flex-shrink: 0;
+}
+
+
+/* SIDEBAR ITEM */
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #fff8d7;
+
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background: #fff3b0;
+
+    color: #202124;
+
+    font-weight: 700;
+}
+
+
+/* ICON */
+
+.sidebar-icon {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+
+
+
+/* =====================================================
+           BODY
+        ===================================================== */
+
+.content-area {
+    flex: 1;
+    display: flex;
+}
+
+/* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+.sidebar {
+    width: 280px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+
+    padding: 30px 18px;
+
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar-title {
+    padding: 0 15px 20px;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 13px 15px;
+
+    border-radius: 10px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.menu-item:hover {
+    background: #fff8d8;
+}
+
+.menu-item.active {
+    background: #fff3c4;
+    color: #8a6500;
+    font-weight: 700;
+}
+
+.menu-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 17px;
+}
+
+/* =====================================================
+           MAIN
+        ===================================================== */
+
+.main {
+    flex: 1;
+    padding: 35px 45px;
+}
+
+.main-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 30px;
+}
+
+.page-label {
+    color: #9b7100;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.main-header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.main-header p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =====================================================
+           ADD LABEL BUTTON
+        ===================================================== */
+
+.new-label-btn {
+    border: none;
+
+    background: var(--yellow);
+    color: var(--dark);
+
+    padding: 13px 20px;
+
+    border-radius: 9px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.new-label-btn:hover {
+    background: var(--yellow-dark);
+    transform: translateY(-1px);
+}
+
+/* =====================================================
+           CREATE LABEL BOX
+        ===================================================== */
+
+.create-label-box {
+    display: none;
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+.create-label-box.show {
+    display: block;
+}
+
+.create-label-box h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.label-form {
+    display: flex;
+    gap: 10px;
+}
+
+.label-input {
+    flex: 1;
+
+    height: 45px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    padding: 0 14px;
+
+    outline: none;
+
+    font-size: 14px;
+}
+
+.label-input:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.12);
+}
+
+.save-label {
+    border: none;
+
+    background: var(--yellow);
+
+    padding: 0 22px;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.cancel-label {
+    border: 1px solid var(--border);
+
+    background: white;
+
+    padding: 0 18px;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+/* =====================================================
+           LABELS CARD
+        ===================================================== */
+
+.labels-container {
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.labels-header {
+    padding: 18px 22px;
+
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.labels-header h2 {
+    font-size: 17px;
+}
+
+.label-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+           LABEL ITEM
+        ===================================================== */
+
+.labels-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.label-item {
+    min-height: 65px;
+
+    padding: 12px 22px;
+
+    border-bottom: 1px solid #eeeeee;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    transition: 0.2s ease;
+}
+
+.label-item:last-child {
+    border-bottom: none;
+}
+
+.label-item:hover {
+    background: #fffdf5;
+}
+
+.label-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.label-symbol {
+    width: 35px;
+    height: 35px;
+
+    background: #fff3b0;
+
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+}
+
+.label-name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.label-notes {
+    color: var(--muted);
+    font-size: 11px;
+
+    margin-top: 3px;
+}
+
+.label-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid var(--border);
+
+    background: white;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+.action-btn:hover {
+    background: #f8f9fa;
+}
+
+.delete-btn:hover {
+    color: var(--danger);
+    border-color: #f5c2c0;
+    background: #fff5f5;
+}
+
+/* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+.empty-state {
+    text-align: center;
+
+    padding: 70px 20px;
+
+    display: none;
+}
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 18px;
+
+    background: #fff3b0;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================================
+           FOOTER
+        ===================================================== */
+
+.footer {
+    margin-top: 35px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: #80868b;
+
+    font-size: 11px;
+}
+
+/* =====================================================
+           MOBILE
+        ===================================================== */
+
+@media (max-width: 800px) {
+
+    .top-header {
+        padding: 0 18px;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .sidebar {
+        width: 75px;
+        padding: 25px 8px;
+    }
+
+    .sidebar-title {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .menu-text {
+        display: none;
+    }
+
+    .main {
+        padding: 25px 18px;
+    }
+
+    .main-header {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+
+    .logo span:last-child {
+        display: none;
+    }
+
+    .logout {
+        font-size: 12px;
+    }
+
+    .add-top {
+        font-size: 12px;
+    }
+
+    .main-header h1 {
+        font-size: 27px;
+    }
+
+    .label-form {
+        flex-direction: column;
+    }
+
+    .label-input {
+        height: 45px;
+    }
+
+    .save-label,
+    .cancel-label {
+        height: 42px;
+    }
+
+    .label-item {
+        padding: 12px 15px;
+    }
+}

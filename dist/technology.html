@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology Partners - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .technology-hero {
+            padding: 95px 20px 85px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.14),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .hero-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 45px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: #fff3c4;
+            font-size: 34px;
+        }
+
+        .hero-label {
+            margin-bottom: 13px;
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h1 {
+            margin: 0 0 20px;
+            font-size: clamp(42px, 6vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #c58a00;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0;
+            color: #666666;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           INTRO
+        ========================= */
+        .intro-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .intro-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-label {
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .intro-section h2 {
+            max-width: 750px;
+            margin: 12px 0 18px;
+            font-size: 34px;
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .intro-section h2 span {
+            color: #c58a00;
+        }
+
+        .intro-section p {
+            max-width: 740px;
+            margin: 0;
+            color: #6b6b6b;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           TECHNOLOGY AREAS
+        ========================= */
+        .technology-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .technology-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0;
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .technology-card {
+            min-height: 270px;
+            padding: 30px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .technology-card:hover {
+            transform: translateY(-6px);
+            border-color: #f0c44c;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .technology-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: #fff7d9;
+            font-size: 24px;
+        }
+
+        .technology-card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+
+        .technology-card p {
+            margin: 0;
+            color: #707070;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        /* =========================
+           INTEGRATIONS
+        ========================= */
+        .integration-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .integration-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .integration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .integration-content h2 {
+            margin: 10px 0 18px;
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .integration-content h2 span {
+            color: #c58a00;
+        }
+
+        .integration-content p {
+            color: #707070;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .integration-list {
+            margin: 25px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .integration-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .code-box {
+            padding: 30px;
+            border-radius: 17px;
+            background: #202124;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.10);
+        }
+
+        .code-header {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 22px;
+        }
+
+        .code-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #777;
+        }
+
+        .code-content {
+            overflow-x: auto;
+            color: #d9d9d9;
+            font-family: Consolas, monospace;
+            font-size: 9px;
+            line-height: 1.9;
+        }
+
+        .code-highlight {
+            color: #f4b400;
+        }
+
+        /* =========================
+           WHO CAN PARTNER
+        ========================= */
+        .who-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .who-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .who-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .who-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .who-heading p {
+            margin: auto;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .who-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .who-card span {
+            font-size: 25px;
+        }
+
+        .who-card h3 {
+            margin: 17px 0 9px;
+            font-size: 14px;
+        }
+
+        .who-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           PROCESS
+        ========================= */
+        .process-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .process-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .process-heading {
+            margin-bottom: 45px;
+        }
+
+        .process-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .process-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .process-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .process-number {
+            color: #c58a00;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .process-card h3 {
+            margin: 17px 0 10px;
+            font-size: 14px;
+        }
+
+        .process-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .cta-section {
+            padding: 90px 20px;
+            text-align: center;
+            background: #202124;
+            color: #ffffff;
+        }
+
+        .cta-section h2 {
+            max-width: 750px;
+            margin: 0 auto 15px;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.4px;
+        }
+
+        .cta-section h2 span {
+            color: #f4b400;
+        }
+
+        .cta-section p {
+            max-width: 620px;
+            margin: 0 auto 28px;
+            color: #cccccc;
+            font-size: 10px;
+            line-height: 1.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+
+            .technology-grid,
+            .who-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .technology-hero {
+                padding: 65px 20px;
+            }
+
+            .intro-section,
+            .technology-section,
+            .integration-section,
+            .who-section,
+            .process-section {
+                padding: 65px 20px;
+            }
+
+            .cta-section {
+                padding: 70px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 30px;
+            }
+
+            .code-box {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="technology-hero">
+        <div class="hero-container">
+            <a href="partner.html" class="back-link">
+                ← Back to Partners
+            </a>
+            <div class="hero-content">
+                <div class="hero-icon">
+                    💻
+                </div>
+                <div class="hero-label">
+                    KEEP NOTES PARTNERS
+                </div>
+                <h1>
+                    Technology
+                    <span>Partners.</span>
+                </h1>
+                <p class="hero-description">
+                    Build integrations, developer experiences and
+                    technology solutions that make capturing,
+                    organizing and managing information easier
+                    for everyone.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     INTRO
+========================= -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <div class="section-label">
+                WHY TECHNOLOGY PARTNERS?
+            </div>
+            <h2>
+                Connect technology with
+                <span>better organization.</span>
+            </h2>
+            <p>
+                Modern users work across many different tools
+                and platforms. Technology partnerships can make
+                those experiences more connected by helping
+                information move between services and making
+                everyday workflows simpler.
+            </p>
+        </div>
+    </section>
+    <!-- =========================
+     TECHNOLOGY AREAS
+========================= -->
+    <section class="technology-section">
+        <div class="technology-container">
+            <div class="section-heading">
+                <div class="section-label">
+                    PARTNERSHIP OPPORTUNITIES
+                </div>
+                <h2>
+                    What we can build together
+                </h2>
+                <p>
+                    Explore different ways to collaborate with Keep Notes.
+                </p>
+            </div>
+            <div class="technology-grid">
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        🔗
+                    </div>
+                    <h3>
+                        API Integrations
+                    </h3>
+                    <p>
+                        Connect Keep Notes with useful applications,
+                        platforms and services to create smoother
+                        information workflows.
+                    </p>
+                </div>
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        👨‍💻
+                    </div>
+                    <h3>
+                        Developer Collaboration
+                    </h3>
+                    <p>
+                        Work with developers and technical teams
+                        to explore ideas, integrations and useful
+                        digital experiences.
+                    </p>
+                </div>
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        ⚙️
+                    </div>
+                    <h3>
+                        Technology Solutions
+                    </h3>
+                    <p>
+                        Build practical technology solutions that
+                        improve how people capture, organize and
+                        access important information.
+                    </p>
+                </div>
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        ☁️
+                    </div>
+                    <h3>
+                        Cloud Collaboration
+                    </h3>
+                    <p>
+                        Explore connected cloud-based workflows
+                        that make information available across
+                        different environments.
+                    </p>
+                </div>
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        🔐
+                    </div>
+                    <h3>
+                        Secure Experiences
+                    </h3>
+                    <p>
+                        Focus on reliable and responsible technology
+                        experiences for users managing important
+                        notes and information.
+                    </p>
+                </div>
+                <div class="technology-card">
+                    <div class="technology-icon">
+                        🚀
+                    </div>
+                    <h3>
+                        Innovation Projects
+                    </h3>
+                    <p>
+                        Collaborate on new ideas that improve
+                        productivity, digital organization and
+                        note-taking experiences.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     API / DEVELOPER SECTION
+========================= -->
+    <section class="integration-section">
+        <div class="integration-container">
+            <div class="integration-grid">
+                <div class="integration-content">
+                    <div class="section-label">
+                        BUILD WITH US
+                    </div>
+                    <h2>
+                        Create a more
+                        <span>connected experience.</span>
+                    </h2>
+                    <p>
+                        Technology partners can help expand the
+                        Keep Notes ecosystem by connecting tools,
+                        services and workflows that users already
+                        rely on.
+                    </p>
+                    <ul class="integration-list">
+                        <li>
+                            <span class="check">✓</span>
+                            Application integrations
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Developer collaboration
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            API-based workflows
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Productivity solutions
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Future technology projects
+                        </li>
+                    </ul>
+                </div>
+                <div class="code-box">
+                    <div class="code-header">
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                        <span class="code-dot"></span>
+                    </div>
+                    <div class="code-content">
+                        <div>
+                            <span class="code-highlight">const</span>
+                            partner = {
+                        </div>
+                        <div>
+                            &nbsp;&nbsp;type:
+                            "technology",
+                        </div>
+                        <div>
+                            &nbsp;&nbsp;integration:
+                            "Keep Notes",
+                        </div>
+                        <div>
+                            &nbsp;&nbsp;goal:
+                            "better productivity"
+                        </div>
+                        <div>
+                            };
+                        </div>
+                        <br>
+                        <div>
+                            partner.connect();
+                        </div>
+                        <div>
+                            // Build something useful.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     WHO CAN PARTNER
+========================= -->
+    <section class="who-section">
+        <div class="who-container">
+            <div class="who-heading">
+                <div class="section-label">
+                    WHO CAN PARTNER WITH US?
+                </div>
+                <h2>
+                    Built for technology
+                    <span>teams.</span>
+                </h2>
+                <p>
+                    We welcome collaboration across different technology areas.
+                </p>
+            </div>
+            <div class="who-grid">
+                <div class="who-card">
+                    <span>
+                        💻
+                    </span>
+                    <h3>
+                        Software Companies
+                    </h3>
+                    <p>
+                        Explore integrations and technology
+                        partnerships between software platforms.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🧑‍💻
+                    </span>
+                    <h3>
+                        Developers
+                    </h3>
+                    <p>
+                        Build useful projects and experiences
+                        around digital organization and productivity.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🚀
+                    </span>
+                    <h3>
+                        Startups
+                    </h3>
+                    <p>
+                        Work together on innovative ideas that
+                        solve real information-management problems.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        ☁️
+                    </span>
+                    <h3>
+                        Cloud Platforms
+                    </h3>
+                    <p>
+                        Explore connected workflows between
+                        cloud services and Keep Notes.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🔧
+                    </span>
+                    <h3>
+                        Tool Builders
+                    </h3>
+                    <p>
+                        Create complementary tools that make
+                        note-taking and organization easier.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        💡
+                    </span>
+                    <h3>
+                        Innovation Teams
+                    </h3>
+                    <p>
+                        Collaborate on new concepts and technology
+                        experiences for the future.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     PROCESS
+========================= -->
+    <section class="process-section">
+        <div class="process-container">
+            <div class="process-heading">
+                <div class="section-label">
+                    HOW IT WORKS
+                </div>
+                <h2>
+                    Start a technology partnership
+                </h2>
+                <p>
+                    From your first idea to a useful collaboration.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">
+                        01
+                    </div>
+                    <h3>
+                        Share your idea
+                    </h3>
+                    <p>
+                        Tell us about your technology, product,
+                        platform or integration idea.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        02
+                    </div>
+                    <h3>
+                        Explore the opportunity
+                    </h3>
+                    <p>
+                        We'll discuss your goals and identify
+                        practical ways our technologies can work
+                        together.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        03
+                    </div>
+                    <h3>
+                        Build together
+                    </h3>
+                    <p>
+                        Once the direction is clear, we'll work
+                        together to create a useful technology
+                        partnership.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

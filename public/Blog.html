@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* =====================================================
+           HERO
+           ===================================================== */
+        .blog-hero {
+            padding: 110px 20px 75px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 5%,
+                    rgba(244, 180, 0, 0.17),
+                    transparent 35%),
+                linear-gradient(180deg,
+                    #fffdf5,
+                    #ffffff);
+        }
+
+        .blog-hero-container {
+            width: min(100%, 850px);
+            margin: auto;
+        }
+
+        .blog-hero h1 {
+            margin: 15px 0 20px;
+            font-size:
+                clamp(43px, 7vw, 68px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .blog-hero h1 span {
+            color: #c58a00;
+        }
+
+        .blog-hero p {
+            width: min(100%, 650px);
+            margin: auto;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* =====================================================
+           FEATURED
+           ===================================================== */
+        .featured-section {
+            padding: 90px 20px 70px;
+            background: #ffffff;
+        }
+
+        .featured-container {
+            width: min(100%, 1050px);
+            min-height: 390px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid #eeeeee;
+            border-radius: 18px;
+            background: #fafafa;
+        }
+
+        .featured-visual {
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background:
+                radial-gradient(circle at 30% 30%,
+                    #fff3bf,
+                    transparent 55%),
+                #f7f7f7;
+        }
+
+        .featured-window {
+            width: min(100%, 360px);
+            overflow: hidden;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow:
+                0 25px 55px rgba(0, 0, 0, 0.13);
+            transform: rotate(-2deg);
+        }
+
+        .featured-window-top {
+            display: flex;
+            gap: 5px;
+            padding: 10px;
+            background: #f1f3f4;
+        }
+
+        .featured-window-top span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #bdc1c6;
+        }
+
+        .featured-note {
+            padding: 30px;
+            background: #fff3a8;
+        }
+
+        .featured-note-label {
+            margin-bottom: 14px;
+            color: #9b7100;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .featured-note h3 {
+            margin-bottom: 14px;
+            font-size: 21px;
+            line-height: 1.25;
+        }
+
+        .featured-note p {
+            color: #5f5a39;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .featured-lines {
+            margin-top: 22px;
+        }
+
+        .featured-lines span {
+            display: block;
+            width: 100%;
+            height: 5px;
+            margin-top: 8px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        .featured-lines span:nth-child(2) {
+            width: 75%;
+        }
+
+        .featured-lines span:nth-child(3) {
+            width: 45%;
+        }
+
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px;
+        }
+
+        .featured-badge {
+            width: fit-content;
+            margin-bottom: 15px;
+            padding: 7px 10px;
+            border-radius: 5px;
+            background: #fff3c4;
+            color: #9b7100;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .featured-content h2 {
+            margin-bottom: 17px;
+            font-size: 34px;
+            line-height: 1.12;
+            letter-spacing: -1px;
+        }
+
+        .featured-content>p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            color: #8a8a8a;
+            font-size: 9px;
+        }
+
+        .read-featured {
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           ARTICLES
+           ===================================================== */
+        .articles-section {
+            padding: 80px 20px 110px;
+            background: #fafafa;
+        }
+
+        .articles-grid {
+            width: min(100%, 1050px);
+            margin: auto;
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .article-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid #e9e9e9;
+            border-radius: 13px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .article-image {
+            height: 205px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .productivity-image {
+            background:
+                linear-gradient(135deg,
+                    #fff3a8,
+                    #fffdf5);
+        }
+
+        .notes-image {
+            background:
+                linear-gradient(135deg,
+                    #e8f0fe,
+                    #f7f9ff);
+        }
+
+        .study-image {
+            background:
+                linear-gradient(135deg,
+                    #e6f4ea,
+                    #f8fff9);
+        }
+
+        .organization-image {
+            background:
+                linear-gradient(135deg,
+                    #f3e8fd,
+                    #fcf8ff);
+        }
+
+        .technology-image {
+            background:
+                linear-gradient(135deg,
+                    #e8eaed,
+                    #f8f9fa);
+        }
+
+        .day-image {
+            background:
+                linear-gradient(135deg,
+                    #ffe9e9,
+                    #fffafa);
+        }
+
+        /* =====================================================
+           ARTICLE VISUALS
+           ===================================================== */
+        .article-image-content {
+            text-align: center;
+        }
+
+        .article-image-content span {
+            display: block;
+            margin-bottom: 5px;
+            color: #a57400;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .article-image-content strong {
+            display: block;
+            font-size: 36px;
+            letter-spacing: 3px;
+        }
+
+        .article-image-content small {
+            color: #777;
+            font-size: 7px;
+            letter-spacing: 1px;
+        }
+
+        .paper-note {
+            width: 190px;
+            height: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 5px;
+            background: #ffffff;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.1);
+            transform: rotate(3deg);
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .paper-note span {
+            color: #8b8b8b;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .study-visual {
+            width: 180px;
+            padding: 22px;
+            border-radius: 9px;
+            background: #ffffff;
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.09);
+        }
+
+        .study-book {
+            margin-bottom: 17px;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .study-lines span {
+            display: block;
+            width: 100%;
+            height: 5px;
+            margin-top: 8px;
+            border-radius: 5px;
+            background: #d8e9dc;
+        }
+
+        .study-lines span:nth-child(2) {
+            width: 80%;
+        }
+
+        .study-lines span:nth-child(3) {
+            width: 92%;
+        }
+
+        .study-lines span:nth-child(4) {
+            width: 55%;
+        }
+
+        .folder-visual {
+            width: 190px;
+            transform: rotate(-3deg);
+        }
+
+        .folder-tab {
+            width: 80px;
+            padding: 8px;
+            border-radius: 6px 6px 0 0;
+            background: #d9b7ee;
+            text-align: center;
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+        .folder-body {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 20px;
+            border-radius: 0 10px 10px 10px;
+            background: #ead9f7;
+            box-shadow:
+                0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .folder-body span {
+            padding: 9px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.65);
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .code-visual {
+            width: 190px;
+            padding: 20px;
+            border-radius: 9px;
+            background: #202124;
+            color: #ffffff;
+            box-shadow:
+                0 18px 35px rgba(0, 0, 0, 0.16);
+            font-family: monospace;
+        }
+
+        .code-visual>span {
+            display: block;
+            margin-bottom: 18px;
+            color: #f4b400;
+            font-size: 22px;
+        }
+
+        .code-visual div {
+            margin: 8px 0;
+            color: #d9dce0;
+            font-size: 8px;
+        }
+
+        .day-visual {
+            width: 190px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.09);
+        }
+
+        .day-title {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .task {
+            margin-bottom: 8px;
+            padding: 8px;
+            border-radius: 5px;
+            background: #f7f7f7;
+            color: #555;
+            font-size: 8px;
+        }
+
+        .task.done {
+            background: #e6f4ea;
+            color: #267a3b;
+        }
+
+        /* =====================================================
+           ARTICLE CONTENT
+           ===================================================== */
+        .article-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 23px;
+        }
+
+        .article-category {
+            margin-bottom: 10px;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article-content h3 {
+            margin-bottom: 11px;
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        .article-content p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+            font-size: 10px;
+            line-height: 1.75;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        .article-footer span {
+            color: #999;
+            font-size: 8px;
+        }
+
+        .article-footer a {
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+           NO RESULTS
+           ===================================================== */
+        .no-results {
+            display: none;
+            width: min(100%, 500px);
+            margin: 40px auto 0;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .no-results>div {
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
+
+        .no-results h3 {
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .no-results p {
+            color: #777;
+            font-size: 10px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 950px) {
+            .articles-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .featured-container {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-visual {
+                min-height: 320px;
+            }
+
+            .newsletter-container {
+                grid-template-columns: auto 1fr;
+            }
+
+            .newsletter-form {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .blog-hero {
+                padding: 80px 18px 60px;
+            }
+
+            .blog-hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .blog-search {
+                flex-wrap: wrap;
+                padding: 7px;
+            }
+
+            .blog-search input {
+                width: calc(100% - 50px);
+                flex: none;
+            }
+
+            .blog-search button {
+                width: 100%;
+            }
+
+            .articles-section,
+            .featured-section {
+                padding: 65px 18px;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-content {
+                padding: 35px 25px;
+            }
+
+            .featured-content h2 {
+                font-size: 28px;
+            }
+
+            .newsletter-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .newsletter-icon {
+                margin: auto;
+            }
+
+            .newsletter-form {
+                grid-column: auto;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .category-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 5px;
+            }
+
+            .category-btn {
+                flex-shrink: 0;
+            }
+
+            .featured-visual {
+                padding: 25px;
+            }
+
+            .featured-note {
+                padding: 23px;
+            }
+
+            .featured-note h3 {
+                font-size: 18px;
+            }
+
+            .newsletter-container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+    <main>
+        <!-- =================================================
+             HERO
+             ================================================= -->
+        <section class="blog-hero">
+            <div class="blog-hero-container">
+                <span class="section-label">
+                    KEEP NOTES BLOG
+                </span>
+                <h1>
+                    Ideas to help you
+                    <span>think better.</span>
+                </h1>
+                <p>
+                    Discover practical tips about note-taking,
+                    productivity, organization, studying and
+                    managing your ideas.
+                </p>
+            </div>
+        </section>
+
+        <!-- =================================================
+             FEATURED ARTICLE
+             ================================================= -->
+        <section class="featured-section">
+            <div class="featured-container">
+                <div class="featured-visual">
+                    <div class="featured-window">
+                        <div class="featured-window-top">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="featured-note">
+                            <div class="featured-note-label">
+                                PRODUCTIVITY
+                            </div>
+                            <h3>
+                                The simple note-taking
+                                system that actually works
+                            </h3>
+                            <p>
+                                Learn how to turn scattered ideas
+                                into a simple system that keeps
+                                your work and thoughts organized.
+                            </p>
+                            <div class="featured-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-content">
+                    <span class="featured-badge">
+                        FEATURED ARTICLE
+                    </span>
+                    <h2>
+                        How to build a
+                        better note-taking habit
+                    </h2>
+                    <p>
+                        Good notes are more than words on a screen.
+                        Learn how to capture important information,
+                        organize your thoughts and create a note
+                        system that works for you.
+                    </p>
+                    <div class="article-meta">
+                        <span>
+                            📅 8 min read
+                        </span>
+                        <span>
+                            •
+                        </span>
+                        <span>
+                            Productivity
+                        </span>
+                    </div>
+                    <a href="article1.html" class="read-featured">
+                        Read Article →
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- =================================================
+             BLOG ARTICLES
+             ================================================= -->
+        <section class="articles-section">
+            <div class="section-heading">
+                <span class="section-label">
+                    LATEST ARTICLES
+                </span>
+                <h2>
+                    Learn.
+                    <span>Organize.</span>
+                    Grow.
+                </h2>
+                <p>
+                    Practical ideas to help you get more from
+                    your notes and your time.
+                </p>
+            </div>
+            <div class="articles-grid" id="articlesGrid">
+                <!-- ARTICLE 1 -->
+                <article class="article-card" id="article-1" data-category="productivity"
+                    data-title="How to build a better note taking habit">
+                    <div class="article-image productivity-image">
+                        <div class="article-image-content">
+                            <span>01</span>
+                            <strong>
+                                THINK
+                            </strong>
+                            <small>
+                                CAPTURE • ORGANIZE • REVIEW
+                            </small>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Productivity
+                        </span>
+                        <h3>
+                            How to Build a Better
+                            Note-Taking Habit
+                        </h3>
+                        <p>
+                            Simple techniques for capturing
+                            ideas before they disappear and
+                            turning them into useful information.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                6 min read
+                            </span>
+                            <a href="article1.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- ARTICLE 2 -->
+                <article class="article-card" data-category="notes" data-title="Digital notes vs paper notes">
+                    <div class="article-image notes-image">
+                        <div class="paper-note">
+                            <div>
+                                DIGITAL
+                            </div>
+                            <span>
+                                vs
+                            </span>
+                            <div>
+                                PAPER
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Note Taking
+                        </span>
+                        <h3>
+                            Digital Notes vs Paper Notes:
+                            Which Is Better?
+                        </h3>
+                        <p>
+                            Explore the advantages and disadvantages
+                            of both methods and find the approach
+                            that fits your workflow.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                5 min read
+                            </span>
+                            <a href="article2.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- ARTICLE 3 -->
+                <article class="article-card" data-category="study" data-title="How to take better study notes">
+                    <div class="article-image study-image">
+                        <div class="study-visual">
+                            <div class="study-book">
+                                A+
+                            </div>
+                            <div class="study-lines">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Study
+                        </span>
+                        <h3>
+                            How to Take Better
+                            Study Notes
+                        </h3>
+                        <p>
+                            Learn how to summarize lessons,
+                            identify important information and
+                            create notes that make revision easier.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                7 min read
+                            </span>
+                            <a href="article3.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- ARTICLE 4 -->
+                <article class="article-card" data-category="organization" data-title="organize your notes">
+                    <div class="article-image organization-image">
+                        <div class="folder-visual">
+                            <div class="folder-tab">
+                                NOTES
+                            </div>
+                            <div class="folder-body">
+                                <span>Work</span>
+                                <span>Study</span>
+                                <span>Ideas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Organization
+                        </span>
+                        <h3>
+                            7 Simple Ways to
+                            Organize Your Notes
+                        </h3>
+                        <p>
+                            Build a clean note structure using
+                            categories, titles, tags and a simple
+                            naming system.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                6 min read
+                            </span>
+                            <a href="article4.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- ARTICLE 5 -->
+                <article class="article-card" data-category="technology" data-title="how modern note apps work">
+                    <div class="article-image technology-image">
+                        <div class="code-visual">
+                            <span>
+                                &lt;/&gt;
+                            </span>
+                            <div>
+                                HTML
+                            </div>
+                            <div>
+                                NODE.JS
+                            </div>
+                            <div>
+                                MONGODB
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Technology
+                        </span>
+                        <h3>
+                            How Modern Note Apps
+                            Work Behind the Scenes
+                        </h3>
+                        <p>
+                            A beginner-friendly look at how a web
+                            note-taking application connects the
+                            frontend, backend and database.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                8 min read
+                            </span>
+                            <a href="article5.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                <!-- ARTICLE 6 -->
+                <article class="article-card" data-category="productivity" data-title="organize your day with notes">
+                    <div class="article-image day-image">
+                        <div class="day-visual">
+                            <div class="day-title">
+                                TODAY
+                            </div>
+                            <div class="task done">
+                                ✓ Plan the day
+                            </div>
+                            <div class="task">
+                                ○ Complete project
+                            </div>
+                            <div class="task">
+                                ○ Review notes
+                            </div>
+                            <div class="task">
+                                ○ Plan tomorrow
+                            </div>
+                        </div>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-category">
+                            Productivity
+                        </span>
+                        <h3>
+                            Use Notes to Organize
+                            Your Day
+                        </h3>
+                        <p>
+                            Turn your notes into a lightweight daily
+                            planning system for tasks, ideas and
+                            important reminders.
+                        </p>
+                        <div class="article-footer">
+                            <span>
+                                5 min read
+                            </span>
+                            <a href="article6.html">
+                                Read →
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <!-- NO RESULTS -->
+            <div class="no-results" id="noResults">
+                <div>
+                    🔎
+                </div>
+                <h3>
+                    No articles found
+                </h3>
+                <p>
+                    Try another search term or category.
+                </p>
+            </div>
+        </section>
+    </main>
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+        /* =====================================================
+           MOBILE MENU
+           ===================================================== */
+        const menuBtn =
+            document.getElementById("menuBtn");
+        const navLinks =
+            document.querySelector(".nav-links");
+        const navButtons =
+            document.querySelector(".nav-buttons");
+        if (menuBtn) {
+            menuBtn.addEventListener("click", function () {
+                navLinks.classList.toggle("active");
+                navButtons.classList.toggle("active");
+            });
+        }
+        /* =====================================================
+           BLOG SEARCH + CATEGORY FILTER
+           ===================================================== */
+        const searchInput =
+            document.getElementById("blogSearch");
+        const searchBtn =
+            document.getElementById("searchBtn");
+        const articles =
+            document.querySelectorAll(".article-card");
+        const noResults =
+            document.getElementById("noResults");
+        const categoryButtons =
+            document.querySelectorAll(".category-btn");
+        let selectedCategory = "all";
+        function filterArticles() {
+            const searchValue =
+                searchInput.value
+                    .trim()
+                    .toLowerCase();
+            let visibleCount = 0;
+            articles.forEach(function (article) {
+                const category =
+                    article.dataset.category;
+                const title =
+                    article.dataset.title
+                        .toLowerCase();
+                const content =
+                    article.textContent
+                        .toLowerCase();
+                const categoryMatch =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+                const searchMatch =
+                    searchValue === "" ||
+                    title.includes(searchValue) ||
+                    content.includes(searchValue);
+                if (
+                    categoryMatch &&
+                    searchMatch
+                ) {
+                    article.style.display = "flex";
+                    visibleCount++;
+                } else {
+                    article.style.display = "none";
+                }
+            });
+            if (visibleCount === 0) {
+                noResults.style.display = "block";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+        categoryButtons.forEach(function (button) {
+            button.addEventListener(
+                "click",
+                function () {
+                    categoryButtons.forEach(
+                        function (btn) {
+                            btn.classList.remove("active");
+                        }
+                    );
+                    this.classList.add("active");
+                    selectedCategory =
+                        this.dataset.category;
+                    filterArticles();
+                }
+            );
+        });
+        searchInput.addEventListener(
+            "input",
+            filterArticles
+        );
+        searchBtn.addEventListener(
+            "click",
+            filterArticles
+        );
+        /* =====================================================
+           NEWSLETTER
+           ===================================================== */
+        const newsletterForm =
+            document.getElementById("newsletterForm");
+        const newsletterMessage =
+            document.getElementById(
+                "newsletterMessage"
+            );
+        newsletterForm.addEventListener(
+            "submit",
+            function (event) {
+                event.preventDefault();
+                const email =
+                    document.getElementById(
+                        "newsletterEmail"
+                    ).value.trim();
+                if (!email) {
+                    return;
+                }
+                newsletterMessage.textContent =
+                    "Thanks! You're subscribed.";
+                newsletterMessage.style.display =
+                    "block";
+                newsletterForm.reset();
+            }
+        );
+    </script>
+
+</body>
+
+</html>

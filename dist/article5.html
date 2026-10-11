@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Modern Note Apps Work Behind the Scenes | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+
+        .article-meta strong {
+            color: #444;
+        }
+
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+
+        .article-content {
+            color: #555;
+        }
+
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .article-content h2 span {
+            color: #c58a00;
+        }
+
+        .article-content h3 {
+            margin: 30px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           TECH STACK
+        ========================= */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .tech-card {
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-4px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .tech-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: #fff3c4;
+            font-size: 21px;
+        }
+
+        .tech-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+        }
+
+        .tech-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           ARCHITECTURE FLOW
+        ========================= */
+        .architecture {
+            margin: 30px 0;
+            padding: 28px;
+            border: 1px solid #eeeeee;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+
+        .architecture-title {
+            margin-bottom: 22px;
+            color: #202124;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .flow-box {
+            padding: 12px 15px;
+            border: 1px solid #eeeeee;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #555;
+            font-size: 8px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            color: #c58a00;
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           STEP CARDS
+        ========================= */
+        .step-card {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 17px;
+            margin: 22px 0;
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            margin: 1px 0 8px;
+            font-size: 13px;
+        }
+
+        .step-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CODE BLOCK
+        ========================= */
+        .code-box {
+            margin: 30px 0;
+            padding: 22px;
+            border-radius: 13px;
+            background: #202124;
+            overflow-x: auto;
+        }
+
+        .code-box .code-title {
+            margin-bottom: 13px;
+            color: #f4b400;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .code-box pre {
+            margin: 0;
+            color: #eeeeee;
+            font-family: Consolas, monospace;
+            font-size: 9px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* =========================
+           DATABASE EXAMPLE
+        ========================= */
+        .database-box {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .database-label {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .database-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 11px 0;
+            border-bottom: 1px solid #eeeeee;
+            font-size: 9px;
+        }
+
+        .database-row:last-child {
+            border-bottom: none;
+        }
+
+        .database-key {
+            color: #777;
+        }
+
+        .database-value {
+            color: #333;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* =========================
+           SECURITY CARDS
+        ========================= */
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .security-card {
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .security-card h3 {
+            margin: 0 0 10px;
+            font-size: 13px;
+        }
+
+        .security-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .tech-grid,
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+
+            .article-body {
+                padding: 55px 20px;
+            }
+
+            .article-hero h1 {
+                font-size: 38px;
+            }
+
+            .article-content .lead {
+                font-size: 13px;
+            }
+
+            .step-card {
+                grid-template-columns: 1fr;
+            }
+
+            .flow {
+                flex-direction: column;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="article-hero">
+        <div class="article-container">
+            <a href="Blog.html" class="back-link">
+                ← Back to Blog
+            </a>
+            <div class="article-category">
+                TECHNOLOGY
+            </div>
+            <h1>
+                How Modern Note Apps
+                <span>Work Behind the Scenes.</span>
+            </h1>
+            <p class="article-intro">
+                When you type a note and instantly see it appear on your
+                phone or computer, a lot is happening behind the scenes.
+                Explore the basic technologies that power modern note-taking
+                applications.
+            </p>
+            <div class="article-meta">
+                <span>
+                    <strong>By:</strong> Keep Notes Team
+                </span>
+                <span>
+                    <strong>Reading time:</strong> 9 min
+                </span>
+                <span>
+                    <strong>Category:</strong> Technology
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     ARTICLE BODY
+========================= -->
+    <main class="article-body">
+        <div class="article-layout">
+            <!-- =====================
+             CONTENT
+        ====================== -->
+            <article class="article-content">
+                <p class="lead">
+                    A modern note application may look simple: open the
+                    app, type something, press save and come back later.
+                    Underneath that simple interface, however, multiple
+                    software components work together to store, process,
+                    protect and deliver your notes.
+                </p>
+                <p>
+                    Understanding these components is especially useful
+                    for students and developers who want to build their
+                    own applications. A project like Keep Notes can use
+                    the same basic architecture found in many modern web
+                    applications.
+                </p>
+                <h2 id="architecture">
+                    The basic
+                    <span>architecture</span>
+                </h2>
+                <p>
+                    Most modern note applications can be divided into
+                    several major parts: the user interface, frontend
+                    logic, backend server, API, database and authentication
+                    system.
+                </p>
+                <div class="architecture">
+                    <div class="architecture-title">
+                        A SIMPLE NOTE APP REQUEST
+                    </div>
+                    <div class="flow">
+                        <div class="flow-box">
+                            User
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Frontend
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            API
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Backend
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            MongoDB
+                        </div>
+                    </div>
+                </div>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            🖥️
+                        </div>
+                        <h3>
+                            Frontend
+                        </h3>
+                        <p>
+                            The part users interact with. HTML, CSS and
+                            JavaScript can create the interface and handle
+                            actions such as creating and searching notes.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            ⚙️
+                        </div>
+                        <h3>
+                            Backend
+                        </h3>
+                        <p>
+                            The server receives requests, validates data,
+                            performs business logic and communicates with
+                            the database.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            🔌
+                        </div>
+                        <h3>
+                            API
+                        </h3>
+                        <p>
+                            APIs provide a structured way for the frontend
+                            and backend to communicate with each other.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            🗄️
+                        </div>
+                        <h3>
+                            Database
+                        </h3>
+                        <p>
+                            The database stores user accounts, notes,
+                            timestamps, categories and other application
+                            information.
+                        </p>
+                    </div>
+                </div>
+                <!-- =====================
+                 STEP 1
+            ====================== -->
+                <h2 id="frontend">
+                    1. The
+                    <span>frontend</span>
+                </h2>
+                <p>
+                    The frontend is what the user sees and interacts
+                    with. In a web-based note application, it can be
+                    built using HTML, CSS and JavaScript.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            User interface
+                        </h3>
+                        <p>
+                            Pages such as Login, Register, Dashboard,
+                            Notes and Search provide the visible
+                            interface for the application.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        02
+                    </div>
+                    <div>
+                        <h3>
+                            User actions
+                        </h3>
+                        <p>
+                            JavaScript can detect actions such as clicking
+                            Save, editing a note, deleting a note or
+                            searching for a keyword.
+                        </p>
+                    </div>
+                </div>
+                <!-- =====================
+                 STEP 2
+            ====================== -->
+                <h2 id="api">
+                    2. The frontend talks to the backend
+                    <span>through APIs</span>
+                </h2>
+                <p>
+                    The browser should not normally communicate directly
+                    with the database. Instead, the frontend sends an
+                    HTTP request to a backend API.
+                </p>
+                <div class="architecture">
+                    <div class="architecture-title">
+                        CREATING A NOTE
+                    </div>
+                    <div class="flow">
+                        <div class="flow-box">
+                            Type Note
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            JavaScript
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            POST /notes
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Server
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    The API endpoint receives the request and can check
+                    whether the user is authenticated and whether the
+                    submitted data is valid.
+                </p>
+                <div class="code-box">
+                    <div class="code-title">
+                        SIMPLE API REQUEST
+                    </div>
+                    <pre>
+POST /api/notes
+{
+    "title": "MongoDB Notes",
+    "content": "Learn CRUD operations",
+    "category": "Study"
+}
+</pre>
+                </div>
+                <!-- =====================
+                 STEP 3
+            ====================== -->
+                <h2 id="backend">
+                    3. The
+                    <span>backend server</span>
+                </h2>
+                <p>
+                    The backend acts as the application's central
+                    processing layer. A Node.js server, for example,
+                    can receive requests and decide what should happen
+                    next.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            Receive request
+                        </h3>
+                        <p>
+                            The server receives the HTTP request from
+                            the browser.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        02
+                    </div>
+                    <div>
+                        <h3>
+                            Validate information
+                        </h3>
+                        <p>
+                            The server checks the submitted information
+                            and confirms that required fields are valid.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        03
+                    </div>
+                    <div>
+                        <h3>
+                            Perform the operation
+                        </h3>
+                        <p>
+                            The backend can create, read, update or delete
+                            a note depending on the request.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        04
+                    </div>
+                    <div>
+                        <h3>
+                            Return a response
+                        </h3>
+                        <p>
+                            The server sends a response back to the
+                            frontend so the interface can update.
+                        </p>
+                    </div>
+                </div>
+                <!-- =====================
+                 STEP 4
+            ====================== -->
+                <h2 id="database">
+                    4. The
+                    <span>database</span>
+                </h2>
+                <p>
+                    Notes need to survive after the browser is closed.
+                    That's where persistent storage comes in.
+                </p>
+                <p>
+                    In a MongoDB-based application, notes can be stored
+                    as documents. Each document can contain information
+                    about the note and the user who created it.
+                </p>
+                <div class="database-box">
+                    <div class="database-label">
+                        EXAMPLE MONGODB NOTE DOCUMENT
+                    </div>
+                    <div class="database-row">
+                        <span class="database-key">
+                            title
+                        </span>
+                        <span class="database-value">
+                            "MongoDB Notes"
+                        </span>
+                    </div>
+                    <div class="database-row">
+                        <span class="database-key">
+                            content
+                        </span>
+                        <span class="database-value">
+                            "Learn CRUD operations"
+                        </span>
+                    </div>
+                    <div class="database-row">
+                        <span class="database-key">
+                            category
+                        </span>
+                        <span class="database-value">
+                            "Study"
+                        </span>
+                    </div>
+                    <div class="database-row">
+                        <span class="database-key">
+                            userId
+                        </span>
+                        <span class="database-value">
+                            User reference
+                        </span>
+                    </div>
+                    <div class="database-row">
+                        <span class="database-key">
+                            createdAt
+                        </span>
+                        <span class="database-value">
+                            Date & Time
+                        </span>
+                    </div>
+                </div>
+                <div class="tip-box">
+                    <strong>
+                        💡 Why MongoDB?
+                    </strong>
+                    <p>
+                        MongoDB stores data in flexible document structures,
+                        which can be convenient for applications where
+                        notes may contain different types of information.
+                    </p>
+                </div>
+                <!-- =====================
+                 STEP 5
+            ====================== -->
+                <h2 id="authentication">
+                    5. User
+                    <span>authentication</span>
+                </h2>
+                <p>
+                    A note application usually needs to know which notes
+                    belong to which user. Authentication provides a way
+                    to verify a user's identity before allowing access
+                    to protected resources.
+                </p>
+                <div class="architecture">
+                    <div class="architecture-title">
+                        LOGIN FLOW
+                    </div>
+                    <div class="flow">
+                        <div class="flow-box">
+                            Email + Password
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Login API
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Verify User
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Authenticated
+                        </div>
+                    </div>
+                </div>
+                <p>
+                    Modern applications should never store user passwords
+                    as plain text. Passwords should be securely hashed
+                    before being stored.
+                </p>
+                <!-- =====================
+                 STEP 6
+            ====================== -->
+                <h2 id="crud">
+                    6. Notes use
+                    <span>CRUD operations</span>
+                </h2>
+                <p>
+                    Most note applications need four basic operations:
+                    Create, Read, Update and Delete. These are commonly
+                    called CRUD operations.
+                </p>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            ➕
+                        </div>
+                        <h3>
+                            Create
+                        </h3>
+                        <p>
+                            Add a new note to the database.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            👁️
+                        </div>
+                        <h3>
+                            Read
+                        </h3>
+                        <p>
+                            Retrieve and display existing notes.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            ✏️
+                        </div>
+                        <h3>
+                            Update
+                        </h3>
+                        <p>
+                            Change the title, content or other note data.
+                        </p>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-icon">
+                            🗑️
+                        </div>
+                        <h3>
+                            Delete
+                        </h3>
+                        <p>
+                            Remove a note that the user no longer needs.
+                        </p>
+                    </div>
+                </div>
+                <!-- =====================
+                 SEARCH
+            ====================== -->
+                <h2 id="search">
+                    7. How
+                    <span>search</span> works
+                </h2>
+                <p>
+                    A search feature allows users to find relevant notes
+                    without manually browsing every document.
+                </p>
+                <p>
+                    A simple implementation can send the user's search
+                    text to the backend. The backend then queries the
+                    database and returns matching documents.
+                </p>
+                <div class="architecture">
+                    <div class="architecture-title">
+                        SEARCH REQUEST
+                    </div>
+                    <div class="flow">
+                        <div class="flow-box">
+                            "MongoDB"
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Search API
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Database Query
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Results
+                        </div>
+                    </div>
+                </div>
+                <!-- =====================
+                 SECURITY
+            ====================== -->
+                <h2 id="security">
+                    8. Security happens
+                    <span>behind the scenes</span>
+                </h2>
+                <p>
+                    A production note application needs to protect both
+                    user accounts and their notes. Security is not just
+                    a single feature; it is a combination of practices
+                    throughout the application.
+                </p>
+                <div class="security-grid">
+                    <div class="security-card">
+                        <h3>
+                            🔐 Password Protection
+                        </h3>
+                        <p>
+                            Passwords should be securely hashed rather
+                            than stored as plain text.
+                        </p>
+                    </div>
+                    <div class="security-card">
+                        <h3>
+                            🛡️ Authorization
+                        </h3>
+                        <p>
+                            Users should only be able to access resources
+                            they are authorized to use.
+                        </p>
+                    </div>
+                    <div class="security-card">
+                        <h3>
+                            ✅ Input Validation
+                        </h3>
+                        <p>
+                            User input should be checked before it is
+                            processed or stored.
+                        </p>
+                    </div>
+                    <div class="security-card">
+                        <h3>
+                            🔒 HTTPS
+                        </h3>
+                        <p>
+                            Production applications should use secure
+                            connections when transmitting sensitive data.
+                        </p>
+                    </div>
+                </div>
+                <!-- =====================
+                 SAVING NOTE
+            ====================== -->
+                <h2 id="save">
+                    What happens when you press
+                    <span>"Save"?</span>
+                </h2>
+                <p>
+                    Let's put everything together. Imagine that you
+                    create a note titled "MongoDB Revision".
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            You type the note
+                        </h3>
+                        <p>
+                            The frontend displays the editor and collects
+                            the title and content.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        02
+                    </div>
+                    <div>
+                        <h3>
+                            JavaScript sends a request
+                        </h3>
+                        <p>
+                            The browser sends the note data to the
+                            appropriate backend API endpoint.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        03
+                    </div>
+                    <div>
+                        <h3>
+                            The backend validates it
+                        </h3>
+                        <p>
+                            The server checks the request and confirms
+                            that the user is allowed to create the note.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        04
+                    </div>
+                    <div>
+                        <h3>
+                            MongoDB stores it
+                        </h3>
+                        <p>
+                            The backend creates a document containing
+                            the note information and stores it in MongoDB.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        05
+                    </div>
+                    <div>
+                        <h3>
+                            The interface updates
+                        </h3>
+                        <p>
+                            The server sends a response and the frontend
+                            can show the newly created note in the
+                            dashboard.
+                        </p>
+                    </div>
+                </div>
+                <div class="architecture">
+                    <div class="architecture-title">
+                        THE COMPLETE FLOW
+                    </div>
+                    <div class="flow">
+                        <div class="flow-box">
+                            User
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            HTML / CSS / JS
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            Node.js
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            API
+                        </div>
+                        <div class="flow-arrow">
+                            →
+                        </div>
+                        <div class="flow-box">
+                            MongoDB
+                        </div>
+                    </div>
+                </div>
+                <!-- =====================
+                 REAL PROJECT
+            ====================== -->
+                <h2>
+                    How this connects to
+                    <span>Keep Notes</span>
+                </h2>
+                <p>
+                    The Keep Notes project follows this same general
+                    architecture. The public pages provide the user
+                    interface, JavaScript handles browser-side
+                    interactions, Node.js can provide backend services,
+                    and MongoDB stores application data.
+                </p>
+                <div class="code-box">
+                    <div class="code-title">
+                        KEEP NOTES PROJECT STRUCTURE
+                    </div>
+                    <pre>
+public/
+    index.html
+    login.html
+    register.html
+    dashboard.html
+    note.html
+models/
+    User.js
+    Note.js
+routes/
+    authRoutes.js
+    noteRoutes.js
+controllers/
+    authController.js
+    noteController.js
+middleware/
+    authMiddleware.js
+config/
+    db.js
+server.js
+.env
+package.json
+</pre>
+                </div>
+                <p>
+                    Separating the project into models, routes,
+                    controllers, middleware and configuration files makes
+                    the application easier to understand and maintain as
+                    it grows.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        🚀 Developer Tip
+                    </strong>
+                    <p>
+                        Start with a simple architecture. Once the basic
+                        note creation, reading, editing and deletion flow
+                        works correctly, you can add advanced features
+                        such as search, tags, sharing and synchronization.
+                    </p>
+                </div>
+                <!-- =====================
+                 CONCLUSION
+            ====================== -->
+                <h2>
+                    Simple interface,
+                    <span>complex system</span>
+                </h2>
+                <p>
+                    A note application may look like a simple text box,
+                    but a complete application involves several layers
+                    working together.
+                </p>
+                <ul>
+                    <li>
+                        The frontend creates the user experience.
+                    </li>
+                    <li>
+                        JavaScript handles interactions.
+                    </li>
+                    <li>
+                        APIs connect the frontend and backend.
+                    </li>
+                    <li>
+                        Node.js can handle server-side logic.
+                    </li>
+                    <li>
+                        Authentication protects user accounts.
+                    </li>
+                    <li>
+                        MongoDB stores notes and other application data.
+                    </li>
+                    <li>
+                        Security practices protect the entire system.
+                    </li>
+                </ul>
+                <p>
+                    Once you understand how these pieces communicate,
+                    building your own note-taking application becomes
+                    much easier to understand.
+                </p>
+            </article>
+            <!-- =====================
+             SIDEBAR
+        ====================== -->
+            <aside class="article-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        In This Article
+                    </h3>
+                    <a href="#architecture">
+                        Application Architecture
+                    </a>
+                    <a href="#frontend">
+                        Frontend
+                    </a>
+                    <a href="#api">
+                        APIs
+                    </a>
+                    <a href="#backend">
+                        Backend Server
+                    </a>
+                    <a href="#database">
+                        Database
+                    </a>
+                    <a href="#authentication">
+                        Authentication
+                    </a>
+                    <a href="#crud">
+                        CRUD Operations
+                    </a>
+                    <a href="#search">
+                        Search
+                    </a>
+                    <a href="#security">
+                        Security
+                    </a>
+                    <a href="#save">
+                        Saving a Note
+                    </a>
+                </div>
+                <div class="quick-note">
+                    <strong>
+                        QUICK TAKEAWAY
+                    </strong>
+                    <p>
+                        Modern note apps combine frontend interfaces,
+                        APIs, backend logic, authentication and databases
+                        to make note-taking simple for the user.
+                    </p>
+                </div>
+                <div class="sidebar-card">
+                    <h3>
+                        More from Keep Notes
+                    </h3>
+                    <a href="Blog.html">
+                        All Articles
+                    </a>
+                    <a href="How to Build a Better Note-Taking Habit (articles).html">
+                        Better Note-Taking Habit
+                    </a>
+                    <a href="Digital Notes vs Paper Notes: Which Is Better? (articles).html">
+                        Digital vs Paper Notes
+                    </a>
+                    <a href="How to Take Better Study Notes (articles).html">
+                        Better Study Notes
+                    </a>
+                    <a href="7 Simple Ways to Organize Your Notes (articles).html">
+                        Organize Your Notes
+                    </a>
+                    <a href="how it's work.html">
+                        How It Works
+                    </a>
+                    <a href="contact.html">
+                        Contact Us
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Build a Better Note-Taking Habit | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+        /* =========================
+           ARTICLE HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%
+                ),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            color: #765500;
+        }
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+        .article-meta strong {
+            color: #444;
+        }
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+        .article-content {
+            color: #555;
+        }
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+        .article-content h2 span {
+            color: #c58a00;
+        }
+        .article-content h3 {
+            margin: 32px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+        /* =========================
+           HABIT STEPS
+        ========================= */
+        .habit-card {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 17px;
+            margin: 25px 0;
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+        .habit-card:hover {
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+        .habit-number {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .habit-card h3 {
+            margin: 1px 0 8px;
+            font-size: 13px;
+        }
+        .habit-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+        /* =========================
+           CHECKLIST
+        ========================= */
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+        .checklist h3 {
+            margin-top: 0;
+            font-size: 14px;
+        }
+        .check-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 14px 0;
+        }
+        .check-item span {
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+        .check-item p {
+            margin: 0;
+            padding-top: 2px;
+            font-size: 9px;
+        }
+        /* =========================
+           FINAL CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .article-sidebar {
+                position: static;
+            }
+            .article-content h2 {
+                margin-top: 38px;
+            }
+        }
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+            .article-body {
+                padding: 55px 20px;
+            }
+            .article-hero h1 {
+                font-size: 38px;
+            }
+            .article-content .lead {
+                font-size: 13px;
+            }
+            .habit-card {
+                grid-template-columns: 1fr;
+            }
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     ARTICLE HERO
+========================= -->
+<section class="article-hero">
+    <div class="article-container">
+        <a href="Blog.html" class="back-link">
+            ← Back to Blog
+        </a>
+        <div class="article-category">
+            PRODUCTIVITY
+        </div>
+        <h1>
+            How to Build a Better
+            <span>Note-Taking Habit.</span>
+        </h1>
+        <p class="article-intro">
+            Good notes are not about writing everything down.
+            They're about capturing the right information,
+            organizing it clearly and making it easy to find
+            when you need it.
+        </p>
+        <div class="article-meta">
+            <span>
+                <strong>By:</strong> Keep Notes Team
+            </span>
+            <span>
+                <strong>Reading time:</strong> 6 min
+            </span>
+            <span>
+                <strong>Category:</strong> Productivity
+            </span>
+        </div>
+    </div>
+</section>
+<!-- =========================
+     ARTICLE
+========================= -->
+<main class="article-body">
+    <div class="article-layout">
+        <!-- =====================
+             ARTICLE CONTENT
+        ====================== -->
+        <article class="article-content">
+            <p class="lead">
+                Taking notes is easy. Building a note-taking
+                habit that actually helps you remember,
+                understand and use information is much harder.
+                The key is to create a simple system that you
+                can follow consistently.
+            </p>
+            <p>
+                Whether you're a student, developer, professional,
+                creator or someone who simply has a lot of ideas,
+                a reliable note-taking habit can help reduce
+                mental clutter and make important information
+                easier to manage.
+            </p>
+            <h2>
+                Why a good
+                <span>note-taking habit</span>
+                matters
+            </h2>
+            <p>
+                Your brain is designed to process information,
+                not act as a permanent storage system. Writing
+                important information down gives you a reliable
+                place to return to later.
+            </p>
+            <p>
+                More importantly, the act of organizing an idea
+                can help you understand it better. Instead of
+                simply trying to remember information, you create
+                a system that lets you review and use it.
+            </p>
+            <div class="tip-box">
+                <strong>
+                    💡 Keep Notes Tip
+                </strong>
+                <p>
+                    Don't try to create the perfect note-taking
+                    system on day one. Start with something simple
+                    that you can actually maintain.
+                </p>
+            </div>
+            <h2>
+                7 steps to build a
+                <span>better habit</span>
+            </h2>
+            <!-- STEP 01 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    01
+                </div>
+                <div>
+                    <h3>
+                        Choose one place for your notes
+                    </h3>
+                    <p>
+                        Avoid keeping important information
+                        scattered across random apps, notebooks,
+                        screenshots and messages. Choose one
+                        primary place where your important notes
+                        can live.
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 02 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    02
+                </div>
+                <div>
+                    <h3>
+                        Capture ideas immediately
+                    </h3>
+                    <p>
+                        When an important idea comes to mind,
+                        write it down before you forget it.
+                        A quick note is better than relying on
+                        memory and hoping you remember later.
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 03 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    03
+                </div>
+                <div>
+                    <h3>
+                        Give every note a clear title
+                    </h3>
+                    <p>
+                        A descriptive title makes notes much
+                        easier to find later. Instead of writing
+                        "Meeting", try something like
+                        "Marketing Meeting - August 2026".
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 04 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    04
+                </div>
+                <div>
+                    <h3>
+                        Keep notes short and focused
+                    </h3>
+                    <p>
+                        A note doesn't need to contain every
+                        detail. Focus on the information that
+                        matters: important ideas, decisions,
+                        actions, questions and useful references.
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 05 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    05
+                </div>
+                <div>
+                    <h3>
+                        Organize notes with categories
+                    </h3>
+                    <p>
+                        Use simple categories to separate
+                        different types of information. For
+                        example: Study, Work, Projects, Ideas,
+                        Personal and Important.
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 06 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    06
+                </div>
+                <div>
+                    <h3>
+                        Review your notes regularly
+                    </h3>
+                    <p>
+                        A note becomes much more valuable when
+                        you return to it. Spend a few minutes
+                        reviewing important notes each week.
+                        Delete outdated information and update
+                        notes that are still useful.
+                    </p>
+                </div>
+            </div>
+            <!-- STEP 07 -->
+            <div class="habit-card">
+                <div class="habit-number">
+                    07
+                </div>
+                <div>
+                    <h3>
+                        Turn notes into action
+                    </h3>
+                    <p>
+                        The best notes are useful notes. Whenever
+                        possible, turn information into a task,
+                        decision, reminder, project idea or next
+                        step.
+                    </p>
+                </div>
+            </div>
+            <h2>
+                What should you
+                <span>write down?</span>
+            </h2>
+            <p>
+                Not everything deserves a permanent note.
+                Focus on information that you expect to use,
+                remember or build on later.
+            </p>
+            <ul>
+                <li>
+                    Important ideas and observations
+                </li>
+                <li>
+                    Meeting decisions and action items
+                </li>
+                <li>
+                    Study concepts and questions
+                </li>
+                <li>
+                    Project plans and requirements
+                </li>
+                <li>
+                    Useful resources and references
+                </li>
+                <li>
+                    Personal goals and ideas
+                </li>
+                <li>
+                    Lessons learned from mistakes or experiences
+                </li>
+            </ul>
+            <h2>
+                Avoid the
+                <span>over-noting trap</span>
+            </h2>
+            <p>
+                One of the biggest mistakes people make is
+                trying to write down everything. More notes do
+                not automatically mean better notes.
+            </p>
+            <p>
+                If your notes become too long, too complicated
+                or too difficult to review, you may eventually
+                stop using them. Keep your system lightweight
+                enough that you can maintain it every day.
+            </p>
+            <div class="tip-box">
+                <strong>
+                    ⚡ Simple rule
+                </strong>
+                <p>
+                    Capture → Organize → Review → Use.
+                    This four-step cycle is enough to build a
+                    strong note-taking habit.
+                </p>
+            </div>
+            <h2>
+                Create a
+                <span>weekly review</span>
+            </h2>
+            <p>
+                A weekly review can take only 10 to 15 minutes.
+                Look through the notes you've created during
+                the week and decide what still matters.
+            </p>
+            <p>
+                Update important notes, remove information you
+                no longer need and turn useful ideas into tasks
+                or future projects.
+            </p>
+            <!-- CHECKLIST -->
+            <div class="checklist">
+                <h3>
+                    Your weekly note review
+                </h3>
+                <div class="check-item">
+                    <span>✓</span>
+                    <p>
+                        Review new notes from the week.
+                    </p>
+                </div>
+                <div class="check-item">
+                    <span>✓</span>
+                    <p>
+                        Give unclear notes better titles.
+                    </p>
+                </div>
+                <div class="check-item">
+                    <span>✓</span>
+                    <p>
+                        Organize notes into useful categories.
+                    </p>
+                </div>
+                <div class="check-item">
+                    <span>✓</span>
+                    <p>
+                        Convert important ideas into actions.
+                    </p>
+                </div>
+                <div class="check-item">
+                    <span>✓</span>
+                    <p>
+                        Remove outdated or unnecessary notes.
+                    </p>
+                </div>
+            </div>
+            <h2>
+                Start
+                <span>small.</span>
+            </h2>
+            <p>
+                You don't need hundreds of notes to become
+                organized. Start by capturing a few useful
+                ideas every day and reviewing them regularly.
+            </p>
+            <p>
+                Over time, those small actions become a habit.
+                Your notes become easier to search, easier to
+                understand and much more valuable.
+            </p>
+        </article>
+        <!-- =====================
+             SIDEBAR
+        ====================== -->
+        <aside class="article-sidebar">
+            <div class="sidebar-card">
+                <h3>
+                    In This Article
+                </h3>
+                <a href="#habit">
+                    Why note-taking matters
+                </a>
+                <a href="#steps">
+                    7 steps to build the habit
+                </a>
+                <a href="#what">
+                    What should you write down?
+                </a>
+                <a href="#trap">
+                    Avoid the over-noting trap
+                </a>
+                <a href="#review">
+                    Weekly note review
+                </a>
+            </div>
+            <div class="quick-note">
+                <strong>
+                    QUICK TAKEAWAY
+                </strong>
+                <p>
+                    Keep your notes simple, organized and
+                    useful. The goal isn't to write more.
+                    The goal is to remember and use what matters.
+                </p>
+            </div>
+            <div class="sidebar-card">
+                <h3>
+                    More from Keep Notes
+                </h3>
+                <a href="Blog.html">
+                    All Articles
+                </a>
+                <a href="how it's work.html">
+                    How It Works
+                </a>
+                <a href="about.html">
+                    About Keep Notes
+                </a>
+                <a href="contact.html">
+                    Contact Us
+                </a>
+            </div>
+        </aside>
+    </div>
+</main>
+<!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

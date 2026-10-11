@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Keep Notes</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================
+           LAYOUT
+        ========================= */
+
+        .app {
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 245px;
+
+            background: #ffffff;
+            border-right: 1px solid #e7e7e7;
+
+            padding: 22px 15px;
+
+            z-index: 100;
+        }
+
+
+        /* LOGO */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 5px 10px 28px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: #f4b400;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            box-shadow: 0 5px 15px rgba(244, 180, 0, 0.25);
+        }
+
+        .brand-text {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+
+        /* ADMIN LABEL */
+
+        .admin-label {
+            font-size: 10px;
+            font-weight: 700;
+
+            background: #202124;
+            color: white;
+
+            padding: 4px 7px;
+
+            border-radius: 6px;
+
+            margin-left: auto;
+        }
+
+
+        /* SIDEBAR SECTION */
+
+        .sidebar-title {
+            font-size: 10px;
+            font-weight: 700;
+
+            color: #9aa0a6;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            padding: 0 12px;
+
+            margin: 12px 0 9px;
+        }
+
+
+        /* MENU */
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+
+            gap: 4px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            border-radius: 10px;
+
+            color: #5f6368;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #fff8df;
+            color: #202124;
+        }
+
+        .menu-item.active {
+            background: #fff4cc;
+            color: #202124;
+
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 23px;
+
+            text-align: center;
+
+            font-size: 17px;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            position: absolute;
+
+            left: 15px;
+            right: 15px;
+            bottom: 18px;
+
+            border-top: 1px solid #eeeeee;
+
+            padding-top: 15px;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .main {
+            margin-left: 245px;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           TOPBAR
+        ========================= */
+
+        .topbar {
+            height: 72px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            border-bottom: 1px solid #e7e7e7;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 32px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 50;
+        }
+
+
+        /* SEARCH */
+
+        .search-box {
+            width: 330px;
+
+            height: 40px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 13px;
+
+            gap: 9px;
+        }
+
+        .search-icon {
+            font-size: 15px;
+            color: #80868b;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            width: 100%;
+
+            font-size: 13px;
+        }
+
+
+        /* TOP RIGHT */
+
+        .top-right {
+            display: flex;
+            align-items: center;
+
+            gap: 17px;
+        }
+
+        .notification {
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            background: white;
+
+            cursor: pointer;
+
+            position: relative;
+        }
+
+        .notification::after {
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            background: #f4b400;
+
+            border-radius: 50%;
+
+            top: 7px;
+            right: 7px;
+
+            border: 2px solid white;
+        }
+
+
+        /* ADMIN PROFILE */
+
+        .profile {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding-left: 15px;
+
+            border-left: 1px solid #eeeeee;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #202124;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 700;
+        }
+
+        .profile-info strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .profile-info span {
+            display: block;
+
+            font-size: 11px;
+
+            color: #80868b;
+
+            margin-top: 2px;
+        }
+
+
+        /* =========================
+           CONTENT
+        ========================= */
+
+        .content {
+            padding: 30px 32px 45px;
+        }
+
+
+        /* HEADER */
+
+        .welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            margin-bottom: 27px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+
+            letter-spacing: -0.5px;
+        }
+
+        .welcome p {
+            margin-top: 7px;
+
+            color: #80868b;
+
+            font-size: 13px;
+        }
+
+        .date {
+            color: #80868b;
+
+            font-size: 12px;
+
+            background: white;
+
+            border: 1px solid #eeeeee;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+        }
+
+
+        /* =========================
+           STAT CARDS
+        ========================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 17px;
+
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            min-height: 125px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.25s;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 9px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+            height: 70px;
+
+            background: #fff7d6;
+
+            border-radius: 50%;
+
+            right: -25px;
+            bottom: -25px;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #fff4cc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+
+            margin-top: 13px;
+        }
+
+        .stat-card p {
+            color: #80868b;
+
+            font-size: 12px;
+
+            margin-top: 3px;
+        }
+
+        .growth {
+            font-size: 11px;
+
+            color: #188038;
+
+            margin-top: 8px;
+        }
+
+
+        /* =========================
+           GRID
+        ========================= */
+
+        .grid {
+            display: grid;
+
+            grid-template-columns: 1.65fr 1fr;
+
+            gap: 20px;
+
+            margin-bottom: 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 19px 20px;
+
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+        }
+
+        .card-header span {
+            color: #9aa0a6;
+
+            font-size: 11px;
+        }
+
+        .view-link {
+            color: #c58f00;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           USER ACTIVITY CHART
+        ========================= */
+
+        .chart {
+            padding: 20px;
+        }
+
+        .chart-summary {
+            display: flex;
+            align-items: center;
+
+            gap: 20px;
+
+            margin-bottom: 20px;
+        }
+
+        .chart-number {
+            font-size: 27px;
+
+            font-weight: 700;
+        }
+
+        .chart-label {
+            color: #80868b;
+
+            font-size: 11px;
+        }
+
+        .chart-line {
+            height: 150px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: flex-end;
+
+            gap: 10px;
+
+            padding: 0 5px 22px;
+        }
+
+        .chart-line::before,
+        .chart-line::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            right: 0;
+
+            border-top: 1px dashed #eeeeee;
+        }
+
+        .chart-line::before {
+            top: 25%;
+        }
+
+        .chart-line::after {
+            top: 55%;
+        }
+
+        .bar {
+            flex: 1;
+
+            background: #f4b400;
+
+            border-radius: 6px 6px 2px 2px;
+
+            min-width: 15px;
+
+            position: relative;
+
+            z-index: 2;
+
+            opacity: 0.82;
+
+            transition: 0.2s;
+        }
+
+        .bar:hover {
+            opacity: 1;
+
+            transform: scaleY(1.03);
+        }
+
+        .chart-days {
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #9aa0a6;
+
+            font-size: 10px;
+
+            margin-top: -12px;
+        }
+
+
+        /* =========================
+           LOGIN ACTIVITY
+        ========================= */
+
+        .activity {
+            padding: 10px 20px 15px;
+        }
+
+        .activity-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 31px;
+            height: 31px;
+
+            border-radius: 9px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #fff4cc;
+
+            font-size: 14px;
+        }
+
+        .activity-details {
+            flex: 1;
+        }
+
+        .activity-details strong {
+            font-size: 12px;
+
+            display: block;
+        }
+
+        .activity-details span {
+            font-size: 10px;
+
+            color: #9aa0a6;
+
+            display: block;
+
+            margin-top: 3px;
+        }
+
+        .activity-time {
+            color: #80868b;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           USERS TABLE
+        ========================= */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #fafafa;
+
+            color: #9aa0a6;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            text-align: left;
+
+            padding: 12px 18px;
+        }
+
+        td {
+            padding: 14px 18px;
+
+            border-top: 1px solid #f1f1f1;
+
+            font-size: 12px;
+        }
+
+        .user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 33px;
+            height: 33px;
+
+            border-radius: 50%;
+
+            background: #fff4cc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 700;
+
+            font-size: 11px;
+        }
+
+        .user-name {
+            font-weight: 700;
+
+            display: block;
+        }
+
+        .user-email {
+            font-size: 10px;
+
+            color: #9aa0a6;
+
+            margin-top: 3px;
+
+            display: block;
+        }
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .status::before {
+            content: "";
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+        }
+
+        .status.active {
+            background: #e8f5e9;
+
+            color: #137333;
+        }
+
+        .status.active::before {
+            background: #34a853;
+        }
+
+        .status.disabled {
+            background: #fce8e6;
+
+            color: #c5221f;
+        }
+
+        .status.disabled::before {
+            background: #ea4335;
+        }
+
+        .manage-btn {
+            border: none;
+
+            background: #fff4cc;
+
+            color: #8a6500;
+
+            padding: 7px 10px;
+
+            border-radius: 7px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .manage-btn:hover {
+            background: #f4b400;
+
+            color: #202124;
+        }
+
+
+        /* =========================
+           FEEDBACK
+        ========================= */
+
+        .feedback {
+            padding: 5px 20px 15px;
+        }
+
+        .feedback-item {
+            padding: 15px 0;
+
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 7px;
+        }
+
+        .feedback-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .feedback-avatar {
+            width: 28px;
+            height: 28px;
+
+            border-radius: 50%;
+
+            background: #202124;
+
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+        .feedback-user strong {
+            font-size: 11px;
+        }
+
+        .stars {
+            color: #f4b400;
+
+            font-size: 11px;
+
+            letter-spacing: 1px;
+        }
+
+        .feedback-item p {
+            color: #6f7377;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            padding-left: 36px;
+        }
+
+
+        /* =========================
+           QUICK ACTIONS
+        ========================= */
+
+        .quick-actions {
+            padding: 17px 20px 20px;
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 10px;
+        }
+
+        .quick-action {
+            border: 1px solid #eeeeee;
+
+            background: #ffffff;
+
+            border-radius: 10px;
+
+            padding: 14px;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition: 0.2s;
+        }
+
+        .quick-action:hover {
+            border-color: #f4b400;
+
+            background: #fffdf5;
+
+            transform: translateY(-2px);
+        }
+
+        .quick-action-icon {
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+        .quick-action strong {
+            display: block;
+
+            font-size: 11px;
+        }
+
+        .quick-action span {
+            display: block;
+
+            color: #9aa0a6;
+
+            font-size: 9px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 1150px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 18px 8px;
+            }
+
+            .brand {
+                justify-content: center;
+
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .brand-text,
+            .admin-label,
+            .sidebar-title,
+            .menu-text {
+                display: none;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .menu-item {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .search-box {
+                width: 220px;
+            }
+
+            .content {
+                padding: 25px 18px;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .welcome {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 12px;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="app">
+
+
+        <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+        <aside class="sidebar">
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    K
+                </div>
+
+                <div class="brand-text">
+                    Keep Notes
+                </div>
+
+                <span class="admin-label">
+                    ADMIN
+                </span>
+
+            </div>
+
+
+            <!-- MAIN MENU -->
+
+            <div class="sidebar-title">
+                Overview
+            </div>
+
+            <nav class="menu">
+
+                <a href="/admin/dashboard.html" class="menu-item active">
+
+                    <span class="menu-icon">▦</span>
+
+                    <span class="menu-text">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/manage.html" class="menu-item">
+
+                    <span class="menu-icon">👥</span>
+
+                    <span class="menu-text">
+                        Manage Users
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/loginactivity.html" class="menu-item">
+
+                    <span class="menu-icon">◷</span>
+
+                    <span class="menu-text">
+                        Login Activity
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/feedback.html" class="menu-item">
+
+                    <span class="menu-icon">💬</span>
+
+                    <span class="menu-text">
+                        Feedback
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- MANAGEMENT -->
+
+            <div class="sidebar-title">
+                Management
+            </div>
+
+            <nav class="menu">
+
+                <a href="/admin/deleted-users.html" class="menu-item">
+
+                    <span class="menu-icon">🗑</span>
+
+                    <span class="menu-text">
+                        Deleted Users
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/settings.html" class="menu-item">
+
+                    <span class="menu-icon">⚙</span>
+
+                    <span class="menu-text">
+                        Settings
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item">
+
+                    <span class="menu-icon">↗</span>
+
+                    <span class="menu-text">
+                        View Website
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+         MAIN AREA
+    ====================================================== -->
+
+        <main class="main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+                    <input type="text" placeholder="Search users, activity...">
+
+                </div>
+
+
+                <div class="top-right">
+
+                    <button class="notification">
+                        🔔
+                    </button>
+
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            A
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong>
+                                Administrator
+                            </strong>
+
+                            <span>
+                                Super Admin
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- CONTENT -->
+
+            <div class="content">
+
+
+                <!-- WELCOME -->
+
+                <section class="welcome">
+
+                    <div>
+
+                        <h1>
+                            Good Evening, Admin 👋
+                        </h1>
+
+                        <p>
+                            Here's what's happening with your
+                            Keep Notes platform today.
+                        </p>
+
+                    </div>
+
+
+                    <div class="date" id="currentDate">
+                        Loading...
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                 STATISTICS
+            ================================================== -->
+
+                <section class="stats">
+
+
+                    <!-- TOTAL USERS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+                                <p>
+                                    Total Users
+                                </p>
+
+                                <h3 id="totalUsers">
+                                    0
+                                </h3>
+
+                                <div class="growth">
+                                    ↑ Registered users
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                👥
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVE USERS -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+                                <p>
+                                    Active Users
+                                </p>
+
+                                <h3 id="activeUsers">
+                                    0
+                                </h3>
+
+                                <div class="growth">
+                                    ● Currently active
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                🟢
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+                                <p>
+                                    Today's Logins
+                                </p>
+
+                                <h3 id="dashboardTodayLogins">0</h3>
+
+                                <div class="growth">
+                                    ↑ Login activity
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                🔐
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEEDBACK -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+                                <p>
+                                    Feedback
+                                </p>
+
+                                <h3 id="totalFeedback">
+                                    0
+                                </h3>
+
+                                <div class="growth">
+                                    ★ User responses
+                                </div>
+                            </div>
+
+                            <div class="stat-icon">
+                                💬
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                 CHART + LOGIN ACTIVITY
+            ================================================== -->
+
+                <section class="grid">
+
+
+                    <!-- USER ACTIVITY -->
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+                                <h2>
+                                    User Activity
+                                </h2>
+
+                                <span>
+                                    Last 7 days
+                                </span>
+                            </div>
+
+                            <span>
+                                Weekly
+                            </span>
+
+                        </div>
+
+
+                        <div class="chart">
+
+                            <div class="chart-summary">
+
+                                <div>
+                                    <div class="chart-number">
+                                        0
+                                    </div>
+
+                                    <div class="chart-label">
+                                        Total activities
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-line">
+
+                                <div class="bar" style="height:35%"></div>
+                                <div class="bar" style="height:50%"></div>
+                                <div class="bar" style="height:42%"></div>
+                                <div class="bar" style="height:72%"></div>
+                                <div class="bar" style="height:58%"></div>
+                                <div class="bar" style="height:85%"></div>
+                                <div class="bar" style="height:68%"></div>
+
+                            </div>
+
+
+                            <div class="chart-days">
+
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LOGIN ACTIVITY -->
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <h2>
+                                Recent Activity
+                            </h2>
+
+                            <a href="/admin/loginactivity.html" class="view-link">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="activity" id="loginActivity">
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot">
+                                    🔐
+                                </div>
+
+                                <div class="activity-details">
+
+                                    <strong>
+                                        User Login
+                                    </strong>
+
+                                    <span>
+                                        No activity yet
+                                    </span>
+
+                                </div>
+
+                                <div class="activity-time">
+                                    --
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot">
+                                    🚪
+                                </div>
+
+                                <div class="activity-details">
+
+                                    <strong>
+                                        User Logout
+                                    </strong>
+
+                                    <span>
+                                        No activity yet
+                                    </span>
+
+                                </div>
+
+                                <div class="activity-time">
+                                    --
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot">
+                                    👤
+                                </div>
+
+                                <div class="activity-details">
+
+                                    <strong>
+                                        New User
+                                    </strong>
+
+                                    <span>
+                                        No new registration
+                                    </span>
+
+                                </div>
+
+                                <div class="activity-time">
+                                    --
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                 USERS
+            ================================================== -->
+
+                <section class="card" style="margin-bottom:20px;">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Recent Users
+                            </h2>
+
+                            <span>
+                                User management overview
+                            </span>
+
+                        </div>
+
+                        <a href="/admin/manage.html" class="view-link">
+                            Manage Users →
+                        </a>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        User
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        Last Login
+                                    </th>
+
+                                    <th>
+                                        Last Logout
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="usersTable">
+
+
+                                <!-- USER 1 -->
+
+                                <tr>
+
+                                    <td>
+
+                                        <div class="user">
+
+                                            <div class="user-avatar">
+                                                U
+                                            </div>
+
+                                            <div>
+
+                                                <span class="user-name">
+                                                    No users
+                                                </span>
+
+                                                <span class="user-email">
+                                                    User data will appear here
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="status active">
+                                            Active
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+                                        --
+                                    </td>
+
+
+                                    <td>
+                                        --
+                                    </td>
+
+
+                                    <td>
+
+                                        <button class="manage-btn" onclick="manageUser('${user._id}')">
+
+                                            Manage
+
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+                 FEEDBACK + QUICK ACTIONS
+            ================================================== -->
+
+                <section class="grid">
+
+
+                    <!-- FEEDBACK -->
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2>
+                                    Recent Feedback
+                                </h2>
+
+                                <span>
+                                    What users are saying
+                                </span>
+
+                            </div>
+
+                            <a href="/admin/feedback.html" class="view-link">
+                                View All
+                            </a>
+
+                        </div>
+
+
+                        <div class="feedback" id="feedbackList">
+
+
+                            <div class="feedback-item">
+
+                                <div class="feedback-top">
+
+                                    <div class="feedback-user">
+
+                                        <div class="feedback-avatar">
+                                            U
+                                        </div>
+
+                                        <strong>
+                                            No feedback yet
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="stars">
+                                        ★★★★★
+                                    </div>
+
+                                </div>
+
+                                <p>
+                                    User feedback will appear here
+                                    after users submit their feedback.
+                                </p>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <div>
+
+                                <h2>
+                                    Quick Actions
+                                </h2>
+
+                                <span>
+                                    Common admin tasks
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="quick-actions">
+
+
+                            <button class="quick-action" onclick="goTo('/admin/users.html')">
+
+                                <div class="quick-action-icon">
+                                    👥
+                                </div>
+
+                                <strong>
+                                    Manage Users
+                                </strong>
+
+                                <span>
+                                    View & control users
+                                </span>
+
+                            </button>
+
+
+                            <button class="quick-action" onclick="goTo('/admin/login-activity.html')">
+
+                                <div class="quick-action-icon">
+                                    🕒
+                                </div>
+
+                                <strong>
+                                    Login Activity
+                                </strong>
+
+                                <span>
+                                    Login & logout records
+                                </span>
+
+                            </button>
+
+
+                            <button class="quick-action" onclick="goTo('/admin/feedback.html')">
+
+                                <div class="quick-action-icon">
+                                    💬
+                                </div>
+
+                                <strong>
+                                    Feedback
+                                </strong>
+
+                                <span>
+                                    Review user feedback
+                                </span>
+
+                            </button>
+
+
+                            <button class="quick-action" onclick="goTo('/admin/deleted-users.html')">
+
+                                <div class="quick-action-icon">
+                                    🗑
+                                </div>
+
+                                <strong>
+                                    Deleted Users
+                                </strong>
+
+                                <span>
+                                    View deleted accounts
+                                </span>
+
+                            </button>
+
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        /* ==========================================
+           CURRENT DATE
+        ========================================== */
+
+        const dateElement =
+            document.getElementById("currentDate");
+
+        if (dateElement) {
+
+            const today = new Date();
+
+            dateElement.textContent =
+                today.toLocaleDateString("en-IN", {
+                    weekday: "short",
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+        }
+
+
+
+        /* ==========================================
+           NAVIGATION
+        ========================================== */
+
+        function goTo(page) {
+
+            window.location.href = page;
+
+        }
+
+
+
+        /* ==========================================
+           MANAGE USER
+        ========================================== */
+
+        function manageUser(userId) {
+
+            window.location.href =
+                "/admin/manage.html?id=" + userId;
+
+        }
+
+        async function loadDashboardTodayLogins() {
+
+            try {
+
+                const response =
+                    await fetch("/admin/login-activities");
+
+                if (!response.ok) {
+                    throw new Error("API Error: " + response.status);
+                }
+
+                const data =
+                    await response.json();
+
+                if (data.success) {
+
+                    const element =
+                        document.getElementById(
+                            "dashboardTodayLogins"
+                        );
+
+                    if (element) {
+                        element.textContent =
+                            data.todayLoginCount;
+                    }
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Dashboard Today's Login Error:",
+                    error
+                );
+
+            }
+        }
+        loadDashboardTodayLogins();
+        /* ==========================================
+           LOAD USERS FROM MONGODB
+        ========================================== */
+
+        async function loadDashboard() {
+
+            try {
+
+                console.log("Loading users from MongoDB...");
+
+
+                const response =
+                    await fetch("/admin/users");
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "API request failed: " +
+                        response.status
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Dashboard Users:",
+                    data
+                );
+
+
+                /* ==========================================
+                   CHECK API RESPONSE
+                ========================================== */
+
+                if (!data.success) {
+
+                    console.error(
+                        "API Error:",
+                        data.message
+                    );
+
+                    return;
+
+                }
+
+
+
+                /* ==========================================
+                   TOTAL USERS
+                ========================================== */
+
+                const totalUsers =
+                    document.getElementById(
+                        "totalUsers"
+                    );
+
+
+                if (totalUsers) {
+
+                    totalUsers.textContent =
+                        data.count;
+
+                }
+
+
+
+                /* ==========================================
+                   ACTIVE USERS
+                   
+                   User model currently does not
+                   contain status field.
+                   
+                   Therefore all registered users
+                   are currently counted here.
+                ========================================== */
+
+                const activeUsers =
+                    document.getElementById(
+                        "activeUsers"
+                    );
+
+
+                if (activeUsers) {
+
+                    activeUsers.textContent =
+                        data.count;
+
+                }
+
+
+
+                /* ==========================================
+                   USER TABLE
+                ========================================== */
+
+                const usersTable =
+                    document.getElementById(
+                        "usersTable"
+                    );
+
+
+                if (!usersTable) {
+
+                    console.error(
+                        "usersTable element not found."
+                    );
+
+                    return;
+
+                }
+
+
+                usersTable.innerHTML = "";
+
+
+
+                /* ==========================================
+                   NO USERS
+                ========================================== */
+
+                if (
+                    !data.users ||
+                    data.users.length === 0
+                ) {
+
+                    usersTable.innerHTML = `
+                    <tr>
+                        <td
+                            colspan="6"
+                            style="
+                                text-align:center;
+                                padding:25px;
+                            "
+                        >
+                            No registered users found.
+                        </td>
+                    </tr>
+                `;
+
+                    return;
+
+                }
+
+
+
+                /* ==========================================
+                   DISPLAY USERS
+                ========================================== */
+
+                data.users.forEach(function (user) {
+
+
+                    /* --------------------------------------
+                       USER INITIAL
+                    -------------------------------------- */
+
+                    const firstLetter =
+                        user.name
+                            ? user.name
+                                .charAt(0)
+                                .toUpperCase()
+                            : "U";
+
+
+
+                    /* --------------------------------------
+                       JOINED DATE
+                    -------------------------------------- */
+
+                    const createdDate =
+                        user.createdAt
+                            ? new Date(
+                                user.createdAt
+                            ).toLocaleDateString(
+                                "en-IN"
+                            )
+                            : "--";
+
+
+
+                    /* --------------------------------------
+                       CREATE TABLE ROW
+                    -------------------------------------- */
+
+                    const row =
+                        document.createElement("tr");
+
+
+
+                    row.innerHTML = `
+
+                    <!-- USER -->
+
+                    <td>
+
+                        <div class="user">
+
+                            <div class="user-avatar">
+                                ${firstLetter}
+                            </div>
+
+                            <div>
+
+                                <span class="user-name">
+                                    ${user.name}
+                                </span>
+
+                                <span class="user-email">
+                                    ${user.email}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        <span class="status active">
+                            Active
+                        </span>
+
+                    </td>
+
+
+                    <!-- LAST LOGIN -->
+
+                    <td>
+                        --
+                    </td>
+
+
+                    <!-- LAST LOGOUT -->
+
+                    <td>
+                        --
+                    </td>
+
+
+                    <!-- JOINED -->
+
+                    <td>
+                        ${createdDate}
+                    </td>
+
+
+                    <!-- ACTION -->
+
+                    <td>
+
+                        <button
+                            class="manage-btn"
+                            onclick="manageUser('${user._id}')"
+                        >
+                            Manage
+                        </button>
+
+                    </td>
+
+                `;
+
+
+                    usersTable.appendChild(row);
+
+                });
+
+
+
+                console.log(
+                    "Dashboard users loaded successfully:",
+                    data.users.length
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Dashboard Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+
+        /* ==========================================
+           START DASHBOARD
+        ========================================== */
+
+        loadDashboard();
+
+    </script>
+
+</body>
+
+</html>

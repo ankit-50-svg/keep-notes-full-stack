@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* =========================================================
+   CONTACT PAGE
+   ========================================================= */
+        .contact-hero {
+            padding: 105px 20px 90px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 10%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 35%),
+                linear-gradient(180deg,
+                    #fffdf5,
+                    #ffffff);
+        }
+        .contact-hero-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .contact-hero h1 {
+            margin-bottom: 24px;
+            font-size: clamp(42px, 6vw, 65px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+        .contact-hero h1 span {
+            color: #c58a00;
+        }
+        .contact-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        /* =========================================================
+   CONTACT MAIN SECTION
+   ========================================================= */
+        .contact-section {
+            padding: 100px 0;
+        }
+        .contact-container {
+            width: min(92%, 1100px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 70px;
+            align-items: start;
+        }
+        /* =========================================================
+   CONTACT INFORMATION
+   ========================================================= */
+        .contact-info {
+            padding-top: 15px;
+        }
+        .contact-info h2 {
+            max-width: 450px;
+            margin-bottom: 20px;
+            font-size: clamp(32px, 4vw, 46px);
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+        .contact-info h2 span {
+            color: #c58a00;
+        }
+        .contact-intro {
+            max-width: 480px;
+            margin-bottom: 35px;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff8df;
+            font-size: 20px;
+        }
+        .contact-detail h3 {
+            margin-bottom: 3px;
+            font-size: 14px;
+        }
+        .contact-detail p {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+        .contact-note {
+            max-width: 430px;
+            margin-top: 35px;
+            padding: 20px;
+            border-left: 3px solid var(--primary);
+            background: #fffaf0;
+            border-radius: 0 10px 10px 0;
+        }
+        .contact-note strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+        .contact-note p {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+        /* =========================================================
+   CONTACT FORM
+   ========================================================= */
+        .contact-form-card {
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        .form-header {
+            margin-bottom: 28px;
+        }
+        .form-header h2 {
+            margin-bottom: 7px;
+            font-size: 24px;
+        }
+        .form-header p {
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            margin-bottom: 7px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dadce0;
+            border-radius: 9px;
+            outline: none;
+            background: #ffffff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.2s ease;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #9aa0a6;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d8a500;
+            box-shadow:
+                0 0 0 3px rgba(244, 180, 0, 0.12);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+        .form-footer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .form-footer p {
+            color: #80868b;
+            font-size: 10px;
+        }
+        .form-message {
+            display: none;
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+        .form-message.success {
+            display: block;
+            background: #e6f4ea;
+            color: #137333;
+        }
+        /* =========================================================
+   FAQ
+   ========================================================= */
+        .contact-faq {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        .faq-grid {
+            max-width: 850px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--white);
+            overflow: hidden;
+        }
+        .faq-item summary {
+            padding: 19px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            list-style: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary span {
+            font-size: 20px;
+            font-weight: 400;
+            transition: 0.2s;
+        }
+        .faq-item[open] summary span {
+            transform: rotate(45deg);
+        }
+        .faq-item p {
+            padding: 0 20px 20px;
+            color: var(--text-light);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        /* =========================================================
+   CONTACT RESPONSIVE
+   ========================================================= */
+        @media (max-width: 950px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .contact-info {
+                text-align: center;
+            }
+            .contact-info h2,
+            .contact-intro,
+            .contact-note {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .contact-details {
+                max-width: 450px;
+                margin: auto;
+                text-align: left;
+            }
+        }
+        @media (max-width: 700px) {
+            .contact-hero {
+                padding: 75px 20px;
+            }
+            .contact-hero h1 {
+                font-size: 43px;
+                letter-spacing: -2px;
+            }
+            .contact-hero p {
+                font-size: 14px;
+            }
+            .contact-section,
+            .contact-faq {
+                padding: 75px 0;
+            }
+            .contact-form-card {
+                padding: 25px 20px;
+            }
+            .form-row,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .form-footer .btn {
+                width: 100%;
+            }
+        }
+        @media (max-width: 430px) {
+            .contact-hero h1 {
+                font-size: 37px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- ================= CONTACT HERO ================= -->
+    <main>
+        <section class="contact-hero">
+            <div class="contact-hero-container">
+                <span class="section-label">GET IN TOUCH</span>
+                <h1>
+                    We'd love to
+                    <span>hear from you.</span>
+                </h1>
+                <p>
+                    Have a question, suggestion, feedback or need help
+                    with Keep Notes? Send us a message and we'll be happy
+                    to hear from you.
+                </p>
+            </div>
+        </section>
+        <!-- ================= CONTACT SECTION ================= -->
+        <section class="contact-section">
+            <div class="contact-container">
+                <!-- CONTACT INFORMATION -->
+                <div class="contact-info">
+                    <span class="section-label">CONTACT INFORMATION</span>
+                    <h2>
+                        Let's start a
+                        <span>conversation.</span>
+                    </h2>
+                    <p class="contact-intro">
+                        Whether you have a question about the application,
+                        want to report a problem, or simply want to share
+                        an idea, you can reach us through the information
+                        below.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                ✉
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>support@keepnotes.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                💬
+                            </div>
+                            <div>
+                                <h3>Support</h3>
+                                <p>We're here to help with your questions.</p>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                ⚡
+                            </div>
+                            <div>
+                                <h3>Response Time</h3>
+                                <p>Usually within 24–48 hours.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-note">
+                        <strong>✦ Have feedback?</strong>
+                        <p>
+                            Your suggestions help us make Keep Notes
+                            better and easier to use.
+                        </p>
+                    </div>
+                </div>
+                <!-- CONTACT FORM -->
+                <div class="contact-form-card">
+                    <div class="form-header">
+                        <h2>Send us a message</h2>
+                        <p>
+                            Fill out the form below and we'll get back
+                            to you as soon as possible.
+                        </p>
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">
+                                    Full Name
+                                </label>
+                                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">
+                                    Email Address
+                                </label>
+                                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">
+                                Subject
+                            </label>
+                            <select id="subject" name="subject" required>
+                                <option value="" selected disabled>
+                                    Select a subject
+                                </option>
+                                <option value="general">
+                                    General Question
+                                </option>
+                                <option value="technical">
+                                    Technical Support
+                                </option>
+                                <option value="feedback">
+                                    Feedback
+                                </option>
+                                <option value="bug">
+                                    Report a Bug
+                                </option>
+                                <option value="other">
+                                    Other
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">
+                                Message
+                            </label>
+                            <textarea id="message" name="message" rows="6" placeholder="Write your message here..."
+                                required></textarea>
+                        </div>
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                Send Message
+                                <span>→</span>
+                            </button>
+                            <p>
+                                Your information is kept private.
+                            </p>
+                        </div>
+                        <div id="formMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- ================= FAQ ================= -->
+        <section class="contact-faq">
+            <div class="section-container">
+                <div class="section-heading">
+                    <span class="section-label">FAQ</span>
+                    <h2>
+                        Before you contact us,
+                        <span>check these answers.</span>
+                    </h2>
+                </div>
+                <div class="faq-grid">
+                    <details class="faq-item">
+                        <summary>
+                            What is Keep Notes?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Keep Notes is a web-based note-taking
+                            application that helps users create,
+                            organize, search and manage their notes.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            Can I create multiple notes?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Yes. Users can create and manage multiple
+                            notes from their personal dashboard.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            Can I edit my notes?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Yes. Notes can be edited whenever you need
+                            to update their title or content.
+                        </p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>
+                            Can I search my notes?
+                            <span>+</span>
+                        </summary>
+                        <p>
+                            Yes. The application provides search
+                            functionality to help you quickly find
+                            your notes.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!-- ================= MOBILE MENU ================= -->
+    <!--     <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.querySelector(".nav-links");
+        const navButtons = document.querySelector(".nav-buttons");
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            navButtons.classList.toggle("active");
+        });
+        /* Demo contact form */
+        const contactForm = document.getElementById("contactForm");
+        const formMessage = document.getElementById("formMessage");
+        contactForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            formMessage.textContent =
+                "Thank you! Your message has been received.";
+            formMessage.classList.add("success");
+            contactForm.reset();
+        });
+    </script> -->
+</body>
+</html>

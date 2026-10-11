@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deleted - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/deleted.css">
+</head>
+<style>
+    /* ==========================================
+   KEEP NOTES - REMINDER PAGE
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #202124;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.top-navbar {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #dadce0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: #202124;
+
+    text-decoration: none;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f4b400;
+
+    border-radius: 10px;
+
+    font-weight: 800;
+}
+
+.top-menu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+.top-menu a {
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.top-menu a:hover {
+    color: #b27b00;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+}
+
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 270px;
+
+    flex-shrink: 0;
+
+    padding: 25px 15px;
+
+    background: #ffffff;
+
+    border-right: 1px solid #dadce0;
+}
+
+.sidebar-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 14px 18px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    color: #5f6368;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.sidebar-item:hover {
+    background: #fff8d7;
+
+    color: #202124;
+}
+
+.sidebar-item.active {
+    background: #fff3b0;
+
+    color: #202124;
+
+    font-weight: 700;
+}
+
+.sidebar-icon {
+    width: 25px;
+
+    text-align: center;
+
+    font-size: 18px;
+}
+        /* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    min-height: calc(100vh - 70px);
+
+    padding: 50px;
+    background: #f8f9fa;
+}
+        /* ==============================
+           TOP BAR
+        ============================== */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 45px;
+        }
+
+        .page-title small {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #9b7100;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .page-title p {
+            margin-top: 8px;
+
+            color: #5f6368;
+
+            font-size: 13px;
+        }
+
+        /* ==============================
+           PROFILE
+        ============================== */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-info {
+            text-align: right;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .profile-info span {
+            color: #80868b;
+            font-size: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #f4b400;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* ==============================
+           DELETED HEADER
+        ============================== */
+
+        .deleted-section {
+            background: #ffffff;
+            border: 1px solid #dadce0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .deleted-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 22px;
+            margin-bottom: 0;
+            border-bottom: 1px solid #dadce0;
+        }
+
+        .section-label {
+            color: #9b7100;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+        .deleted-header h2 {
+            margin-top: 7px;
+
+            font-size: 22px;
+        }
+
+        .empty-trash {
+            border: 0;
+
+            padding: 10px 16px;
+
+            border-radius: 8px;
+
+            background: #fce8e6;
+
+            color: #c5221f;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .empty-trash:hover {
+            background: #f8d7d4;
+        }
+
+        /* ==============================
+           DELETED CARD
+        ============================== */
+
+        .deleted-card {
+            background: #ffffff;
+            border-bottom: 1px solid #eeeeee;
+            padding: 20px 22px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+
+            transition: 0.2s;
+        }
+
+        .deleted-card:last-child {
+            border-bottom: none;
+        }
+
+        .deleted-card.label-deleted {
+            margin: 12px;
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .label-deleted.theme-white { background: #f1f3f4; color: #1f2937; }
+        .label-deleted.theme-blue { background: #dfeeff; color: #0f172a; }
+        .label-deleted.theme-navy { background: #24344d; color: #f4f7fb; }
+        .label-deleted.theme-green { background: #2e4d45; color: #f4f7f4; }
+        .label-deleted.theme-red { background: #f6d9d9; color: #3b1e1e; }
+        .label-deleted.theme-gold { background: #f5ebbf; color: #2d2a1f; }
+
+        .label-deleted .note-content p {
+            color: inherit;
+            white-space: pre-wrap;
+        }
+
+        .deleted-label-colors {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .deleted-label-colors span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .deleted-label-colors .white { background: #f1f4f8; }
+        .deleted-label-colors .blue { background: #7bb4ff; }
+        .deleted-label-colors .green { background: #6cc67d; }
+        .deleted-label-colors .red { background: #f07d7d; }
+        .deleted-label-colors .gold { background: #e6d977; }
+
+        .deleted-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deleted-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .note-content {
+            flex: 1;
+        }
+
+        .note-content h3 {
+            margin-bottom: 8px;
+
+            font-size: 15px;
+        }
+
+        .note-content p {
+            color: #5f6368;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+        .deleted-date {
+            margin-top: 12px;
+
+            color: #9aa0a6;
+
+            font-size: 10px;
+        }
+
+        /* ==============================
+           ACTION BUTTONS
+        ============================== */
+
+        .note-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            width: 35px;
+            height: 35px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px solid #e0e0e0;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f1f3f4;
+        }
+
+        .restore:hover {
+            border-color: #34a853;
+            color: #188038;
+        }
+
+        .delete:hover {
+            border-color: #d93025;
+            color: #d93025;
+        }
+
+        /* ==============================
+           EMPTY STATE
+        ============================== */
+
+        .empty-state {
+            min-height: 260px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #ffffff;
+
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-icon {
+            width: 70px;
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            margin-bottom: 18px;
+
+            border-radius: 50%;
+
+            background: #f1f3f4;
+
+            font-size: 28px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 8px;
+
+            font-size: 17px;
+        }
+
+        .empty-state p {
+            max-width: 330px;
+
+            color: #80868b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 20px 10px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 5px 0 25px;
+            }
+
+            .brand span:last-child {
+                display: none;
+            }
+
+            .add-note {
+                justify-content: center;
+                padding: 13px 0;
+            }
+
+            .add-note span:last-child {
+                display: none;
+            }
+
+            .nav-item {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .nav-item span:last-child {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                left: 10px;
+                right: 10px;
+            }
+
+            .logout {
+                justify-content: center;
+                padding: 12px 5px;
+            }
+
+            .logout span:last-child {
+                display: none;
+            }
+
+            .main {
+    flex: 1;
+    width: auto;
+    margin-left: 0;
+
+    padding: 30px 25px;
+}
+
+            .profile-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .main {
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                margin-bottom: 30px;
+            }
+
+            .page-title h1 {
+                font-size: 26px;
+            }
+
+            .deleted-header {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .deleted-header h2 {
+                font-size: 19px;
+            }
+
+            .empty-trash {
+                font-size: 9px;
+                padding: 9px 10px;
+            }
+
+            .deleted-card {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .note-content {
+                max-width: 100%;
+            }
+
+            .note-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+        }
+
+</style>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="top-navbar">
+
+        <a href="dashboard.html" class="logo">
+            <span class="logo-icon">K</span>
+            <span>Keep Notes</span>
+        </a>
+
+        <nav class="top-menu">
+            <a href="dashboard.html">Home</a>
+            <a href="/index.html" id="logoutButton">Logout</a>
+        </nav>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="dashboard.html" class="sidebar-item">
+                <span class="sidebar-icon">＋</span>
+                Add New Notes
+            </a>
+
+            <a href="reminder.html" class="sidebar-item">
+                <span class="sidebar-icon">⏰</span>
+                Reminder
+            </a>
+
+            <a href="labels.html" class="sidebar-item">
+                <span class="sidebar-icon">🏷️</span>
+                Labels
+            </a>
+
+            <a href="deleted.html" class="sidebar-item active">
+                <span class="sidebar-icon">🗑️</span>
+                Deleted
+            </a>
+
+            <a href="/user/archive.html" class="sidebar-item">
+                <span class="sidebar-icon">📦</span>
+                Archive
+            </a>
+
+            <a href="setting.html" class="sidebar-item">
+                <span class="sidebar-icon">⚙️</span>
+                Setting
+            </a>
+
+            <a href="profile.html" class="sidebar-item">
+                <span class="sidebar-icon">👤</span>
+                Profile
+            </a>
+
+            <a href="help-feedback.html" class="sidebar-item">
+                <span class="sidebar-icon">❓</span>
+                Help & Feedback
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <div class="topbar">
+
+                <div class="page-title">
+                    <small>KEEP NOTES</small>
+
+                    <h1>Deleted Notes</h1>
+
+                    <p>
+                        Notes you deleted are stored here.
+                    </p>
+                </div>
+
+                <div class="profile">
+
+                    <div class="profile-info">
+                        <strong id="userName">User</strong>
+                        <span id="userEmail">user@gmail.com</span>
+                    </div>
+
+                    <div class="avatar">
+                        A
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DELETED CONTENT -->
+            <section class="deleted-section">
+
+                <div class="deleted-header">
+
+                    <div>
+                        <span class="section-label">
+                            TRASH
+                        </span>
+
+                        <h2>Recently Deleted</h2>
+                    </div>
+
+                    <button class="empty-trash" id="emptyTrash">
+                        Empty Trash
+                    </button>
+
+                </div>
+
+
+                <div class="empty-state" id="emptyState">
+
+                    <div class="empty-icon">
+                        🗑️
+                    </div>
+
+                    <h3>No deleted notes</h3>
+
+                    <p>
+                        Notes that you delete will appear here.
+                        You can restore them or permanently delete them.
+                    </p>
+
+                </div>
+
+                <div id="deletedNotes" class="deleted-list"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+<script src="/js/keep-notes-settings.js"></script>
+</body>
+<script>
+
+    /* ==========================================
+       LOAD USER INFORMATION
+    =========================================== */
+
+    const savedUser = localStorage.getItem("user");
+
+    if (savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+
+            const name =
+                user.name ||
+                user.username ||
+                "User";
+
+            const email =
+                user.email ||
+                "Account";
+
+            document.getElementById("userName").textContent =
+                name;
+
+            document.getElementById("userEmail").textContent =
+                email;
+
+            document.getElementById("avatar").textContent =
+                name.charAt(0).toUpperCase();
+
+        } catch (error) {
+
+            console.log("User data error:", error);
+
+        }
+    }
+
+
+    /* ==========================================
+       LOGOUT
+    =========================================== */
+
+    document
+        .getElementById("logoutButton")
+        .addEventListener("click", function () {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+
+            window.location.href = "/login.html";
+
+        });
+
+
+    /* ==========================================
+       EMPTY TRASH
+    =========================================== */
+
+    document
+        .getElementById("emptyTrash")
+        .addEventListener("click", function () {
+
+            if (window.KeepNotesSettings.load().confirmDelete &&
+                !confirm("Are you sure you want to permanently delete all notes?")) {
+                return;
+            }
+
+            localStorage.removeItem(deletedStorageKey);
+
+            renderDeletedNotes();
+
+            alert("Trash emptied successfully.");
+
+        });
+
+
+    /* ==========================================
+       GET DELETED NOTES
+    =========================================== */
+
+    function getCurrentUserIdForDeleted() {
+        try {
+            const user = JSON.parse(localStorage.getItem("user") || "null");
+            return user ? String(user._id || user.id || "guest") : "guest";
+        } catch (error) {
+            return "guest";
+        }
+    }
+
+    const deletedStorageKey = `keepNotesDeleted_${getCurrentUserIdForDeleted()}`;
+    const labelTrashRetentionMs = 15 * 24 * 60 * 60 * 1000;
+
+    if (!localStorage.getItem(deletedStorageKey)) {
+        const legacyDeletedNotes = localStorage.getItem("deletedNotes");
+        if (legacyDeletedNotes) {
+            localStorage.setItem(deletedStorageKey, legacyDeletedNotes);
+            localStorage.removeItem("deletedNotes");
+        }
+    }
+
+    function getDeletedNotes() {
+
+        const notes =
+            localStorage.getItem(deletedStorageKey);
+
+        if (!notes) {
+            return [];
+        }
+
+        try {
+
+            const deletedItems = JSON.parse(notes);
+            const retainedItems = deletedItems.filter(function (item) {
+                if (item.source !== "label") return true;
+
+                const deletedAt = Date.parse(item.deletedAt || "");
+                return !Number.isFinite(deletedAt) || Date.now() - deletedAt < labelTrashRetentionMs;
+            });
+
+            if (retainedItems.length !== deletedItems.length) {
+                saveDeletedNotes(retainedItems);
+            }
+
+            return retainedItems;
+
+        } catch (error) {
+
+            return [];
+
+        }
+    }
+
+
+    /* ==========================================
+       SAVE DELETED NOTES
+    =========================================== */
+
+    function saveDeletedNotes(notes) {
+
+        localStorage.setItem(deletedStorageKey, JSON.stringify(notes));
+        localStorage.removeItem("deletedNotes");
+
+    }
+
+
+    /* ==========================================
+       RENDER NOTES
+    =========================================== */
+
+    function renderDeletedNotes() {
+
+        const container =
+            document.getElementById("deletedNotes");
+
+        const emptyState =
+            document.getElementById("emptyState");
+
+        const notes =
+            getDeletedNotes();
+
+        container.innerHTML = "";
+
+        if (notes.length === 0) {
+
+            emptyState.style.display = "flex";
+
+            return;
+
+        }
+
+        emptyState.style.display = "none";
+
+
+        notes.forEach(function (note, index) {
+
+            const card =
+                document.createElement("div");
+
+            card.className = note.source === "label"
+                ? `deleted-card label-deleted theme-${note.color || note.labelData?.color || "white"}`
+                : "deleted-card";
+
+
+            card.innerHTML = `
+
+                <div class="note-content">
+
+                    <h3>
+                        ${escapeHTML(note.title || "Untitled Note")}
+                    </h3>
+
+                    <p>
+                        ${escapeHTML(note.content || note.labelData?.note || "No content")}
+                    </p>
+
+                    <div class="deleted-date">
+                        Deleted:
+                        ${note.deletedAt
+                            ? new Date(note.deletedAt).toLocaleString()
+                            : "Recently"}
+                    </div>
+
+                    ${note.source === "label" ? `
+                        <div class="deleted-label-colors" aria-label="Label colors">
+                            <span class="white"></span>
+                            <span class="blue"></span>
+                            <span class="green"></span>
+                            <span class="red"></span>
+                            <span class="gold"></span>
+                        </div>
+                    ` : ""}
+
+                </div>
+
+
+                <div class="note-actions">
+
+                    <button
+                        class="action-btn restore"
+                        title="Restore"
+                        onclick="restoreNote(${index})">
+                        ↩
+                    </button>
+
+                    <button
+                        class="action-btn delete"
+                        title="Delete permanently"
+                        onclick="deleteNote(${index})">
+                        🗑
+                    </button>
+
+                </div>
+
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    }
+
+
+    /* ==========================================
+       RESTORE NOTE
+    =========================================== */
+
+    function restoreNote(index) {
+
+        const deletedNotes =
+            getDeletedNotes();
+
+        const note =
+            deletedNotes[index];
+
+        if (!note) {
+            return;
+        }
+
+        deletedNotes.splice(index, 1);
+
+        saveDeletedNotes(deletedNotes);
+
+        if (note.source === "label" && note.labelData) {
+            const labelsKey = `keepNotesLabels_${getCurrentUserIdForDeleted()}`;
+            let labels = [];
+
+            try {
+                labels = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+            } catch (error) {
+                labels = [];
+            }
+
+            if (!labels.some(label => Number(label.id) === Number(note.labelData.id))) {
+                labels.push(note.labelData);
+                localStorage.setItem(labelsKey, JSON.stringify(labels));
+            }
+        }
+
+        renderDeletedNotes();
+
+        alert("Note restored successfully.");
+
+    }
+
+
+    /* ==========================================
+       PERMANENT DELETE
+    =========================================== */
+
+    function deleteNote(index) {
+
+        if (window.KeepNotesSettings.load().confirmDelete &&
+            !confirm("Delete this note permanently?")) {
+            return;
+        }
+
+        const deletedNotes =
+            getDeletedNotes();
+
+        deletedNotes.splice(index, 1);
+
+        saveDeletedNotes(deletedNotes);
+
+        renderDeletedNotes();
+
+        alert("Note permanently deleted.");
+
+    }
+
+
+    /* ==========================================
+       HTML SECURITY
+    =========================================== */
+
+    function escapeHTML(value) {
+
+        return String(value)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+
+    }
+
+
+    /* ==========================================
+       INITIAL LOAD
+    =========================================== */
+
+    renderDeletedNotes();
+    window.setInterval(renderDeletedNotes, 60 * 1000);
+
+</script>
+</html>

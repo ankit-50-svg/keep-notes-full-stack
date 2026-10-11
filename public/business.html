@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Partners - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .business-hero {
+            padding: 95px 20px 85px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.14),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .hero-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 45px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: #fff3c4;
+            font-size: 34px;
+        }
+
+        .hero-label {
+            margin-bottom: 13px;
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h1 {
+            margin: 0 0 20px;
+            font-size: clamp(42px, 6vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #c58a00;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0;
+            color: #666666;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           INTRO
+        ========================= */
+        .intro-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .intro-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-label {
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .intro-section h2 {
+            max-width: 760px;
+            margin: 12px 0 18px;
+            font-size: 34px;
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .intro-section h2 span {
+            color: #c58a00;
+        }
+
+        .intro-section p {
+            max-width: 740px;
+            margin: 0;
+            color: #6b6b6b;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           BUSINESS BENEFITS
+        ========================= */
+        .business-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .business-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0;
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .business-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .business-card {
+            min-height: 270px;
+            padding: 30px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .business-card:hover {
+            transform: translateY(-6px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .business-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: #fff7d9;
+            font-size: 24px;
+        }
+
+        .business-card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+
+        .business-card p {
+            margin: 0;
+            color: #707070;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        /* =========================
+           BUSINESS WORKFLOW
+        ========================= */
+        .workflow-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .workflow-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .workflow-content h2 {
+            margin: 10px 0 18px;
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .workflow-content h2 span {
+            color: #c58a00;
+        }
+
+        .workflow-content p {
+            color: #707070;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .workflow-list {
+            margin: 25px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .workflow-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           BUSINESS VISUAL
+        ========================= */
+        .business-dashboard {
+            padding: 30px;
+            border: 1px solid #eeeeee;
+            border-radius: 18px;
+            background: #fffdf5;
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.07);
+        }
+
+        .dashboard-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .dashboard-status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .dashboard-card {
+            padding: 18px;
+            margin-bottom: 12px;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .dashboard-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .dashboard-card-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-card-title {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .dashboard-card-date {
+            color: #999;
+            font-size: 8px;
+        }
+
+        .dashboard-line {
+            width: 80%;
+            height: 6px;
+            margin-bottom: 7px;
+            border-radius: 10px;
+            background: #eeeeee;
+        }
+
+        .dashboard-line.short {
+            width: 55%;
+        }
+
+        /* =========================
+           WHO CAN PARTNER
+        ========================= */
+        .who-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .who-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .who-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .who-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .who-heading p {
+            margin: auto;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .who-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .who-card span {
+            font-size: 25px;
+        }
+
+        .who-card h3 {
+            margin: 17px 0 9px;
+            font-size: 14px;
+        }
+
+        .who-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           PARTNERSHIP PROCESS
+        ========================= */
+        .process-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .process-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .process-heading {
+            margin-bottom: 45px;
+        }
+
+        .process-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .process-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .process-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .process-number {
+            color: #c58a00;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .process-card h3 {
+            margin: 17px 0 10px;
+            font-size: 14px;
+        }
+
+        .process-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .cta-section {
+            padding: 90px 20px;
+            text-align: center;
+            background: #202124;
+            color: #ffffff;
+        }
+
+        .cta-section h2 {
+            max-width: 750px;
+            margin: 0 auto 15px;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.4px;
+        }
+
+        .cta-section h2 span {
+            color: #f4b400;
+        }
+
+        .cta-section p {
+            max-width: 620px;
+            margin: 0 auto 28px;
+            color: #cccccc;
+            font-size: 10px;
+            line-height: 1.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+
+            .business-grid,
+            .who-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .business-hero {
+                padding: 65px 20px;
+            }
+
+            .intro-section,
+            .business-section,
+            .workflow-section,
+            .who-section,
+            .process-section {
+                padding: 65px 20px;
+            }
+
+            .cta-section {
+                padding: 70px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 30px;
+            }
+
+            .business-dashboard {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="business-hero">
+        <div class="hero-container">
+            <a href="partner.html" class="back-link">
+                ← Back to Partners
+            </a>
+            <div class="hero-content">
+                <div class="hero-icon">
+                    💼
+                </div>
+                <div class="hero-label">
+                    KEEP NOTES PARTNERS
+                </div>
+                <h1>
+                    Business
+                    <span>Partners.</span>
+                </h1>
+                <p class="hero-description">
+                    Give teams a simple and organized way to
+                    manage meeting notes, project information,
+                    business ideas and important documents in
+                    one connected workspace.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     INTRO
+========================= -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <div class="section-label">
+                WHY BUSINESS PARTNERS?
+            </div>
+            <h2>
+                Turn scattered information into
+                <span>organized knowledge.</span>
+            </h2>
+            <p>
+                Businesses create information every day through
+                meetings, projects, planning sessions and
+                conversations. Keep Notes gives teams a simple
+                place to capture important information and keep
+                their ideas organized.
+            </p>
+        </div>
+    </section>
+    <!-- =========================
+     BUSINESS BENEFITS
+========================= -->
+    <section class="business-section">
+        <div class="business-container">
+            <div class="section-heading">
+                <div class="section-label">
+                    PARTNERSHIP BENEFITS
+                </div>
+                <h2>
+                    What we can build together
+                </h2>
+                <p>
+                    Simple solutions for modern business teams.
+                </p>
+            </div>
+            <div class="business-grid">
+                <div class="business-card">
+                    <div class="business-icon">
+                        👥
+                    </div>
+                    <h3>
+                        Team Productivity
+                    </h3>
+                    <p>
+                        Help teams organize daily tasks, ideas,
+                        project information and important
+                        conversations in one place.
+                    </p>
+                </div>
+                <div class="business-card">
+                    <div class="business-icon">
+                        🧠
+                    </div>
+                    <h3>
+                        Knowledge Management
+                    </h3>
+                    <p>
+                        Keep useful business knowledge organized
+                        so teams can easily find and reuse
+                        important information.
+                    </p>
+                </div>
+                <div class="business-card">
+                    <div class="business-icon">
+                        🤝
+                    </div>
+                    <h3>
+                        Collaboration
+                    </h3>
+                    <p>
+                        Make it easier for teams to share ideas,
+                        coordinate projects and work together
+                        more effectively.
+                    </p>
+                </div>
+                <div class="business-card">
+                    <div class="business-icon">
+                        📝
+                    </div>
+                    <h3>
+                        Meeting Notes
+                    </h3>
+                    <p>
+                        Capture meeting discussions, decisions,
+                        action items and follow-up information
+                        without losing important details.
+                    </p>
+                </div>
+                <div class="business-card">
+                    <div class="business-icon">
+                        📊
+                    </div>
+                    <h3>
+                        Project Organization
+                    </h3>
+                    <p>
+                        Keep project ideas, planning information
+                        and important notes organized throughout
+                        the project lifecycle.
+                    </p>
+                </div>
+                <div class="business-card">
+                    <div class="business-icon">
+                        ⚡
+                    </div>
+                    <h3>
+                        Faster Workflows
+                    </h3>
+                    <p>
+                        Reduce information clutter and create
+                        simple workflows that help teams spend
+                        more time getting work done.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     WORKFLOW
+========================= -->
+    <section class="workflow-section">
+        <div class="workflow-container">
+            <div class="workflow-grid">
+                <div class="workflow-content">
+                    <div class="section-label">
+                        BUSINESS WORKFLOWS
+                    </div>
+                    <h2>
+                        Keep your team's
+                        <span>knowledge organized.</span>
+                    </h2>
+                    <p>
+                        From a quick meeting note to a large
+                        project idea, teams can capture information
+                        and keep it organized for future use.
+                    </p>
+                    <ul class="workflow-list">
+                        <li>
+                            <span class="check">✓</span>
+                            Meeting and discussion notes
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Project planning
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Business ideas
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Team information
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Important documents
+                        </li>
+                    </ul>
+                </div>
+                <div class="business-dashboard">
+                    <div class="dashboard-top">
+                        <div class="dashboard-title">
+                            Team Workspace
+                        </div>
+                        <div class="dashboard-status">
+                            Organized
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-top">
+                            <div class="dashboard-card-title">
+                                Weekly Team Meeting
+                            </div>
+                            <div class="dashboard-card-date">
+                                Today
+                            </div>
+                        </div>
+                        <div class="dashboard-line"></div>
+                        <div class="dashboard-line short"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-top">
+                            <div class="dashboard-card-title">
+                                Product Ideas
+                            </div>
+                            <div class="dashboard-card-date">
+                                Yesterday
+                            </div>
+                        </div>
+                        <div class="dashboard-line"></div>
+                        <div class="dashboard-line short"></div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-top">
+                            <div class="dashboard-card-title">
+                                Project Planning
+                            </div>
+                            <div class="dashboard-card-date">
+                                Aug 18
+                            </div>
+                        </div>
+                        <div class="dashboard-line"></div>
+                        <div class="dashboard-line short"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     WHO CAN PARTNER
+========================= -->
+    <section class="who-section">
+        <div class="who-container">
+            <div class="who-heading">
+                <div class="section-label">
+                    WHO CAN PARTNER WITH US?
+                </div>
+                <h2>
+                    Built for modern
+                    <span>business teams.</span>
+                </h2>
+                <p>
+                    We welcome partnerships across different business environments.
+                </p>
+            </div>
+            <div class="who-grid">
+                <div class="who-card">
+                    <span>
+                        🏢
+                    </span>
+                    <h3>
+                        Companies
+                    </h3>
+                    <p>
+                        Help employees organize information,
+                        ideas and business workflows.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🚀
+                    </span>
+                    <h3>
+                        Startups
+                    </h3>
+                    <p>
+                        Give growing teams a simple place to
+                        capture ideas and manage knowledge.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        👨‍💼
+                    </span>
+                    <h3>
+                        Business Teams
+                    </h3>
+                    <p>
+                        Improve collaboration and organization
+                        across different teams and departments.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        💡
+                    </span>
+                    <h3>
+                        Consultants
+                    </h3>
+                    <p>
+                        Keep client discussions, project notes
+                        and business ideas organized.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        📈
+                    </span>
+                    <h3>
+                        Growing Businesses
+                    </h3>
+                    <p>
+                        Build better information-management habits
+                        as your organization grows.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🤝
+                    </span>
+                    <h3>
+                        Business Communities
+                    </h3>
+                    <p>
+                        Create collaborative experiences around
+                        knowledge, ideas and productivity.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     PROCESS
+========================= -->
+    <section class="process-section">
+        <div class="process-container">
+            <div class="process-heading">
+                <div class="section-label">
+                    HOW IT WORKS
+                </div>
+                <h2>
+                    Start a business partnership
+                </h2>
+                <p>
+                    A simple process from idea to collaboration.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">
+                        01
+                    </div>
+                    <h3>
+                        Share your goals
+                    </h3>
+                    <p>
+                        Tell us about your business, team and
+                        the challenges you want to solve.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        02
+                    </div>
+                    <h3>
+                        Explore solutions
+                    </h3>
+                    <p>
+                        We'll identify practical ways Keep Notes
+                        can support your organization's workflow.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        03
+                    </div>
+                    <h3>
+                        Build together
+                    </h3>
+                    <p>
+                        Work with us to create a useful partnership
+                        focused on productivity and organization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Partners - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .creator-hero {
+            padding: 95px 20px 85px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.14),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .hero-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 45px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-icon {
+            width: 72px;
+            height: 72px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 25px;
+            border-radius: 18px;
+            background: #fff3c4;
+            font-size: 34px;
+        }
+
+        .hero-label {
+            margin-bottom: 13px;
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .hero-content h1 {
+            margin: 0 0 20px;
+            font-size: clamp(42px, 6vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .hero-content h1 span {
+            color: #c58a00;
+        }
+
+        .hero-description {
+            max-width: 720px;
+            margin: 0;
+            color: #666666;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           INTRO
+        ========================= */
+        .intro-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .intro-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-label {
+            color: #b18400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.3px;
+        }
+
+        .intro-section h2 {
+            max-width: 760px;
+            margin: 12px 0 18px;
+            font-size: 34px;
+            line-height: 1.2;
+            letter-spacing: -1.3px;
+        }
+
+        .intro-section h2 span {
+            color: #c58a00;
+        }
+
+        .intro-section p {
+            max-width: 740px;
+            margin: 0;
+            color: #6b6b6b;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        /* =========================
+           CREATOR OPPORTUNITIES
+        ========================= */
+        .creator-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .creator-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .section-heading {
+            margin-bottom: 38px;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0;
+            font-size: 31px;
+            letter-spacing: -1px;
+        }
+
+        .section-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .creator-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .creator-card {
+            min-height: 270px;
+            padding: 30px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+            transition: 0.25s ease;
+        }
+
+        .creator-card:hover {
+            transform: translateY(-6px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .creator-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            background: #fff7d9;
+            font-size: 24px;
+        }
+
+        .creator-card h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+
+        .creator-card p {
+            margin: 0;
+            color: #707070;
+            font-size: 9px;
+            line-height: 1.85;
+        }
+
+        /* =========================
+           CREATOR COLLABORATION
+        ========================= */
+        .collaboration-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .collaboration-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .collaboration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .collaboration-content h2 {
+            margin: 10px 0 18px;
+            font-size: 32px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .collaboration-content h2 span {
+            color: #c58a00;
+        }
+
+        .collaboration-content p {
+            color: #707070;
+            font-size: 10px;
+            line-height: 1.9;
+        }
+
+        .collaboration-list {
+            margin: 25px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .collaboration-list li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .check {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* =========================
+           CREATOR SHOWCASE
+        ========================= */
+        .creator-showcase {
+            padding: 32px;
+            border: 1px solid #eeeeee;
+            border-radius: 18px;
+            background: #fffdf5;
+            box-shadow:
+                0 20px 45px rgba(0, 0, 0, 0.07);
+        }
+
+        .showcase-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .showcase-title {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .showcase-status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 700;
+        }
+
+        .creator-profile {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .creator-avatar {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            font-size: 18px;
+        }
+
+        .creator-profile h4 {
+            margin: 0 0 5px;
+            font-size: 10px;
+        }
+
+        .creator-profile p {
+            margin: 0;
+            color: #888;
+            font-size: 8px;
+        }
+
+        .creator-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 18px;
+        }
+
+        .creator-tag {
+            padding: 7px 10px;
+            border-radius: 20px;
+            background: #ffffff;
+            border: 1px solid #eeeeee;
+            color: #777;
+            font-size: 8px;
+        }
+
+        /* =========================
+           WHO CAN PARTNER
+        ========================= */
+        .who-section {
+            padding: 85px 20px;
+            background: #fafafa;
+        }
+
+        .who-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .who-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .who-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .who-heading p {
+            margin: auto;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .who-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .who-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .who-card span {
+            font-size: 25px;
+        }
+
+        .who-card h3 {
+            margin: 17px 0 9px;
+            font-size: 14px;
+        }
+
+        .who-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CREATOR PROCESS
+        ========================= */
+        .process-section {
+            padding: 85px 20px;
+            background: #ffffff;
+        }
+
+        .process-container {
+            width: min(100%, 1050px);
+            margin: auto;
+        }
+
+        .process-heading {
+            margin-bottom: 45px;
+        }
+
+        .process-heading h2 {
+            margin: 10px 0;
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .process-heading p {
+            margin: 0;
+            color: #777;
+            font-size: 10px;
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .process-card {
+            padding: 28px;
+            border: 1px solid #e5e5e5;
+            border-radius: 15px;
+            background: #ffffff;
+        }
+
+        .process-number {
+            color: #c58a00;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .process-card h3 {
+            margin: 17px 0 10px;
+            font-size: 14px;
+        }
+
+        .process-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .cta-section {
+            padding: 90px 20px;
+            text-align: center;
+            background: #202124;
+            color: #ffffff;
+        }
+
+        .cta-section h2 {
+            max-width: 760px;
+            margin: 0 auto 15px;
+            font-size: 38px;
+            line-height: 1.2;
+            letter-spacing: -1.4px;
+        }
+
+        .cta-section h2 span {
+            color: #f4b400;
+        }
+
+        .cta-section p {
+            max-width: 620px;
+            margin: 0 auto 28px;
+            color: #cccccc;
+            font-size: 10px;
+            line-height: 1.85;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+            transform: translateY(-2px);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+
+            .creator-grid,
+            .who-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .collaboration-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .creator-hero {
+                padding: 65px 20px;
+            }
+
+            .intro-section,
+            .creator-section,
+            .collaboration-section,
+            .who-section,
+            .process-section {
+                padding: 65px 20px;
+            }
+
+            .cta-section {
+                padding: 70px 20px;
+            }
+
+            .cta-section h2 {
+                font-size: 30px;
+            }
+
+            .creator-showcase {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="creator-hero">
+        <div class="hero-container">
+            <a href="partner.html" class="back-link">
+                ← Back to Partners
+            </a>
+            <div class="hero-content">
+                <div class="hero-icon">
+                    ✨
+                </div>
+                <div class="hero-label">
+                    KEEP NOTES PARTNERS
+                </div>
+                <h1>
+                    Creator
+                    <span>Partners.</span>
+                </h1>
+                <p class="hero-description">
+                    Work with us to share productivity, organization
+                    and digital note-taking ideas with your community.
+                    Create useful content and experiences that help
+                    people get more from their ideas and information.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     INTRO
+========================= -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <div class="section-label">
+                WHY CREATOR PARTNERS?
+            </div>
+            <h2>
+                Turn ideas into
+                <span>useful experiences.</span>
+            </h2>
+            <p>
+                Creators play an important role in helping people
+                discover new tools, workflows and ideas. Keep Notes
+                works with creators who enjoy productivity,
+                education, technology, organization and digital
+                creativity.
+            </p>
+        </div>
+    </section>
+    <!-- =========================
+     CREATOR OPPORTUNITIES
+========================= -->
+    <section class="creator-section">
+        <div class="creator-container">
+            <div class="section-heading">
+                <div class="section-label">
+                    CREATOR OPPORTUNITIES
+                </div>
+                <h2>
+                    What we can create together
+                </h2>
+                <p>
+                    Flexible ways for creators and Keep Notes to collaborate.
+                </p>
+            </div>
+            <div class="creator-grid">
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        📝
+                    </div>
+                    <h3>
+                        Content Collaboration
+                    </h3>
+                    <p>
+                        Create useful articles, tutorials, videos
+                        and social content around productivity,
+                        organization and note-taking.
+                    </p>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        🌐
+                    </div>
+                    <h3>
+                        Community Projects
+                    </h3>
+                    <p>
+                        Work with your audience on challenges,
+                        learning projects and productivity
+                        experiences.
+                    </p>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        🎓
+                    </div>
+                    <h3>
+                        Product Education
+                    </h3>
+                    <p>
+                        Help your community understand how to
+                        use digital notes and organization tools
+                        more effectively.
+                    </p>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        🎥
+                    </div>
+                    <h3>
+                        Video Content
+                    </h3>
+                    <p>
+                        Demonstrate useful workflows, productivity
+                        ideas and Keep Notes features through
+                        engaging video content.
+                    </p>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        💡
+                    </div>
+                    <h3>
+                        Creative Ideas
+                    </h3>
+                    <p>
+                        Bring your own creative ideas and explore
+                        new ways to introduce digital organization
+                        to your audience.
+                    </p>
+                </div>
+                <div class="creator-card">
+                    <div class="creator-icon">
+                        🚀
+                    </div>
+                    <h3>
+                        Product Experiences
+                    </h3>
+                    <p>
+                        Give feedback, explore new experiences and
+                        help us understand what creators and users
+                        need from Keep Notes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     COLLABORATION
+========================= -->
+    <section class="collaboration-section">
+        <div class="collaboration-container">
+            <div class="collaboration-grid">
+                <div class="collaboration-content">
+                    <div class="section-label">
+                        CREATE WITH KEEP NOTES
+                    </div>
+                    <h2>
+                        Your audience.
+                        <span>Your creativity.</span>
+                    </h2>
+                    <p>
+                        We believe creators understand their
+                        communities better than anyone. That's why
+                        we want to give creators the freedom to
+                        bring their own voice, ideas and style to
+                        the partnership.
+                    </p>
+                    <ul class="collaboration-list">
+                        <li>
+                            <span class="check">✓</span>
+                            Productivity content
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Educational content
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Technology tutorials
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Community activities
+                        </li>
+                        <li>
+                            <span class="check">✓</span>
+                            Creative collaborations
+                        </li>
+                    </ul>
+                </div>
+                <!-- CREATOR SHOWCASE -->
+                <div class="creator-showcase">
+                    <div class="showcase-top">
+                        <div class="showcase-title">
+                            Creator Community
+                        </div>
+                        <div class="showcase-status">
+                            Collaborate
+                        </div>
+                    </div>
+                    <div class="creator-profile">
+                        <div class="creator-avatar">
+                            🎥
+                        </div>
+                        <div>
+                            <h4>
+                                Productivity Creator
+                            </h4>
+                            <p>
+                                Sharing better ways to organize ideas
+                            </p>
+                        </div>
+                    </div>
+                    <div class="creator-profile">
+                        <div class="creator-avatar">
+                            ✍️
+                        </div>
+                        <div>
+                            <h4>
+                                Education Creator
+                            </h4>
+                            <p>
+                                Helping students learn smarter
+                            </p>
+                        </div>
+                    </div>
+                    <div class="creator-profile">
+                        <div class="creator-avatar">
+                            💻
+                        </div>
+                        <div>
+                            <h4>
+                                Technology Creator
+                            </h4>
+                            <p>
+                                Exploring useful digital tools
+                            </p>
+                        </div>
+                    </div>
+                    <div class="creator-tags">
+                        <span class="creator-tag">
+                            Productivity
+                        </span>
+                        <span class="creator-tag">
+                            Education
+                        </span>
+                        <span class="creator-tag">
+                            Technology
+                        </span>
+                        <span class="creator-tag">
+                            Organization
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     WHO CAN PARTNER
+========================= -->
+    <section class="who-section">
+        <div class="who-container">
+            <div class="who-heading">
+                <div class="section-label">
+                    WHO CAN PARTNER WITH US?
+                </div>
+                <h2>
+                    Built for
+                    <span>creators.</span>
+                </h2>
+                <p>
+                    If you create useful content, there may be a way to collaborate.
+                </p>
+            </div>
+            <div class="who-grid">
+                <div class="who-card">
+                    <span>
+                        🎥
+                    </span>
+                    <h3>
+                        YouTubers
+                    </h3>
+                    <p>
+                        Create videos about productivity,
+                        technology, education and digital tools.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        📱
+                    </span>
+                    <h3>
+                        Social Creators
+                    </h3>
+                    <p>
+                        Share useful tips, workflows and
+                        organization ideas with your audience.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        ✍️
+                    </span>
+                    <h3>
+                        Bloggers
+                    </h3>
+                    <p>
+                        Write articles, guides and tutorials
+                        around digital productivity and notes.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🎓
+                    </span>
+                    <h3>
+                        Educators
+                    </h3>
+                    <p>
+                        Teach students and communities better
+                        digital organization and study habits.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        💻
+                    </span>
+                    <h3>
+                        Tech Creators
+                    </h3>
+                    <p>
+                        Explore technology, productivity tools
+                        and digital workflows.
+                    </p>
+                </div>
+                <div class="who-card">
+                    <span>
+                        🌟
+                    </span>
+                    <h3>
+                        Community Leaders
+                    </h3>
+                    <p>
+                        Build communities around productivity,
+                        learning and digital organization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     PROCESS
+========================= -->
+    <section class="process-section">
+        <div class="process-container">
+            <div class="process-heading">
+                <div class="section-label">
+                    HOW IT WORKS
+                </div>
+                <h2>
+                    Start a creator partnership
+                </h2>
+                <p>
+                    A simple path from your first idea to collaboration.
+                </p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">
+                        01
+                    </div>
+                    <h3>
+                        Introduce yourself
+                    </h3>
+                    <p>
+                        Tell us about your content, audience,
+                        community and the topics you create around.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        02
+                    </div>
+                    <h3>
+                        Share your idea
+                    </h3>
+                    <p>
+                        Tell us what kind of content, campaign,
+                        project or collaboration you have in mind.
+                    </p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">
+                        03
+                    </div>
+                    <h3>
+                        Create together
+                    </h3>
+                    <p>
+                        Work with Keep Notes to create something
+                        useful and valuable for your community.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

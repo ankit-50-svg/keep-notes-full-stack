@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/setting.css">
+
+</head>
+<style>
+            * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        /* ==========================================
+   TOP NAVBAR
+========================================== */
+
+        .top-navbar {
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            background: #ffffff;
+
+            border-bottom: 1px solid #dadce0;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+
+        /* LOGO */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #f4b400;
+
+            color: #202124;
+
+            border-radius: 10px;
+
+            font-weight: 800;
+        }
+
+
+        /* TOP MENU */
+
+        .top-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .top-menu a {
+            text-decoration: none;
+
+            color: #5f6368;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .top-menu a:hover {
+            color: #202124;
+        }
+
+        .top-menu a:first-child {
+            color: #b27b00;
+        }
+
+        /* ==========================================
+           APP
+        ========================================== */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ==========================================
+   SIDEBAR
+========================================== */
+
+        .sidebar {
+            width: 270px;
+
+            background: #ffffff;
+
+            border-right: 1px solid #dadce0;
+
+            padding: 25px 15px;
+
+            flex-shrink: 0;
+        }
+
+
+        /* SIDEBAR ITEM */
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 14px 18px;
+
+            margin-bottom: 7px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            color: #5f6368;
+
+            font-size: 14px;
+            font-weight: 500;
+
+            transition: 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background: #fff8d7;
+
+            color: #202124;
+        }
+
+        .sidebar-item.active {
+            background: #fff3b0;
+
+            color: #202124;
+
+            font-weight: 700;
+        }
+
+
+        /* ICON */
+
+        .sidebar-icon {
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 18px;
+        }
+
+        /* ==========================================
+           ADD NOTE
+        ========================================== */
+
+        .add-note {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin: 0 5px 25px;
+            padding: 13px 18px;
+
+            border-radius: 10px;
+
+            background: #f4b400;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.2s;
+        }
+
+        .add-note:hover {
+            background: #d99d00;
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================
+           NAVIGATION
+        ========================================== */
+
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            padding: 12px 15px;
+
+            border-radius: 9px;
+
+            color: #5f6368;
+
+            font-size: 13px;
+
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: #f1f3f4;
+            color: #202124;
+        }
+
+        .nav-item.active {
+            background: #fff3c4;
+            color: #8c6900;
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        /* ==========================================
+           SIDEBAR BOTTOM
+        ========================================== */
+
+        .sidebar-bottom {
+            position: absolute;
+
+            left: 15px;
+            right: 15px;
+            bottom: 25px;
+        }
+
+        .logout {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+
+            padding: 12px 15px;
+
+            border-radius: 9px;
+
+            color: #d93025;
+
+            font-size: 13px;
+
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #fce8e6;
+        }
+
+        /* ==========================================
+   MAIN CONTENT
+========================================== */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            min-height: calc(100vh - 70px);
+
+            padding: 45px 50px;
+
+            background: #f8f9fa;
+        }
+
+        /* ==========================================
+           TOP BAR
+        ========================================== */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 40px;
+        }
+
+        .page-title small {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #9b7100;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+        .page-title h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .page-title p {
+            margin-top: 8px;
+
+            color: #5f6368;
+
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           PROFILE
+        ========================================== */
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile-info {
+            text-align: right;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 12px;
+        }
+
+        .profile-info span {
+            color: #80868b;
+            font-size: 10px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #f4b400;
+
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        /* ==========================================
+           SETTINGS
+        ========================================== */
+
+        .settings-container {
+            max-width: 850px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+
+            background: #ffffff;
+
+            border: 1px solid #e3e3e3;
+
+            border-radius: 13px;
+
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 20px 22px;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .section-label {
+            color: #9b7100;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+        .section-header h2 {
+            margin-top: 6px;
+
+            font-size: 18px;
+        }
+
+        .section-header p {
+            margin-top: 5px;
+
+            color: #80868b;
+
+            font-size: 11px;
+        }
+
+        /* ==========================================
+           SETTING ROW
+        ========================================== */
+
+        .setting-row {
+            min-height: 72px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 16px 22px;
+
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .setting-row:last-child {
+            border-bottom: 0;
+        }
+
+        .setting-info {
+            padding-right: 20px;
+        }
+
+        .setting-info strong {
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 13px;
+        }
+
+        .setting-info span {
+            color: #80868b;
+
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* ==========================================
+           SELECT
+        ========================================== */
+
+        .setting-select {
+            min-width: 150px;
+
+            padding: 9px 12px;
+
+            border: 1px solid #dadce0;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #202124;
+
+            font-size: 11px;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+        .setting-select:focus {
+            border-color: #d8a500;
+
+            box-shadow:
+                0 0 0 3px rgba(244, 180, 0, 0.12);
+        }
+
+        /* ==========================================
+           TOGGLE
+        ========================================== */
+
+        .toggle {
+            position: relative;
+
+            width: 43px;
+            height: 23px;
+
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+
+            inset: 0;
+
+            border-radius: 30px;
+
+            background: #dadce0;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .slider::before {
+            content: "";
+
+            position: absolute;
+
+            width: 17px;
+            height: 17px;
+
+            left: 3px;
+            top: 3px;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+
+            transition: 0.2s;
+        }
+
+        .toggle input:checked+.slider {
+            background: #f4b400;
+        }
+
+        .toggle input:checked+.slider::before {
+            transform: translateX(20px);
+        }
+
+        /* ==========================================
+           ACCOUNT
+        ========================================== */
+
+        .account-email {
+            padding: 9px 12px;
+
+            border-radius: 7px;
+
+            background: #f8f9fa;
+
+            color: #5f6368;
+
+            font-size: 11px;
+        }
+
+        /* ==========================================
+           BUTTONS
+        ========================================== */
+
+        .button-row {
+            display: flex;
+            gap: 10px;
+
+            padding: 20px 22px;
+        }
+
+        .btn {
+            border: 0;
+
+            padding: 10px 17px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: #f4b400;
+            color: #202124;
+        }
+
+        .btn-primary:hover {
+            background: #d99d00;
+        }
+
+        .btn-secondary {
+            background: #f1f3f4;
+            color: #5f6368;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7e9;
+        }
+
+        /* ==========================================
+           DANGER
+        ========================================== */
+
+        .danger-zone {
+            border-color: #f1c7c3;
+        }
+
+        .danger-zone .section-label {
+            color: #d93025;
+        }
+
+        .danger-button {
+            margin-left: auto;
+
+            border: 1px solid #d93025;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            background: #ffffff;
+
+            color: #d93025;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .danger-button:hover {
+            background: #fce8e6;
+        }
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 20px 10px;
+            }
+
+            .brand {
+                justify-content: center;
+
+                padding: 5px 0 25px;
+            }
+
+            .brand span:last-child {
+                display: none;
+            }
+
+            .add-note {
+                justify-content: center;
+
+                padding: 13px 0;
+            }
+
+            .add-note span:last-child {
+                display: none;
+            }
+
+            .nav-item {
+                justify-content: center;
+
+                padding: 12px 5px;
+            }
+
+            .nav-item span:last-child {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                left: 10px;
+                right: 10px;
+            }
+
+            .logout {
+                justify-content: center;
+
+                padding: 12px 5px;
+            }
+
+            .logout span:last-child {
+                display: none;
+            }
+
+            .main {
+                width: calc(100% - 70px);
+
+                margin-left: 70px;
+
+                padding: 30px 25px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .main {
+                padding: 25px 18px;
+            }
+
+            .page-title h1 {
+                font-size: 26px;
+            }
+
+            .setting-row {
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+
+            .setting-info {
+                padding-right: 0;
+            }
+
+            .setting-select {
+                min-width: 120px;
+            }
+
+            .button-row {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+</style>
+
+<body>
+    <!-- ==============================
+         TOP NAVBAR
+    =============================== -->
+
+    <header class="top-navbar">
+
+        <div class="logo">
+            <div class="logo-icon">K</div>
+            <span>Keep Notes</span>
+        </div>
+
+        <nav class="top-menu">
+            <a href="/index.html" id="logoutBtn">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+<div class="app">
+
+
+    <!-- ==============================
+             SIDEBAR
+        =============================== -->
+
+        <aside class="sidebar">
+
+            <a href="/user/dashboard.html" class="sidebar-item">
+                <span class="sidebar-icon">＋</span>
+                <span>Add New Notes</span>
+            </a>
+
+            <a href="/user/reminder.html" class="sidebar-item">
+                <span class="sidebar-icon">⏰</span>
+                <span>Reminder</span>
+            </a>
+
+            <a href="/user/labels.html" class="sidebar-item">
+                <span class="sidebar-icon">🏷</span>
+                <span>Labels</span>
+            </a>
+
+            <a href="/user/archive.html" class="sidebar-item">
+                <span class="sidebar-icon">📦</span>
+                <span>Archive</span>
+            </a>
+
+            <a href="/user/deleted.html" class="sidebar-item">
+                <span class="sidebar-icon">🗑</span>
+                <span>Deleted</span>
+            </a>
+
+            <a href="/user/setting.html" class="sidebar-item active" id="newNotesBtn">
+                <span class="sidebar-icon">⚙</span>
+                <span>Setting</span>
+            </a>
+
+            <a href="/user/profile.html" class="sidebar-item">
+                <span class="sidebar-icon">👤</span>
+                <span>Profile</span>
+            </a>
+
+            <a href="/user/help.html" class="sidebar-item">
+                <span class="sidebar-icon">❓</span>
+                <span>Help &amp; Feedback</span>
+            </a>
+
+        </aside>
+
+
+
+    <!-- ==========================================
+         MAIN
+    =========================================== -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="page-title">
+
+                <small>
+                    KEEP NOTES
+                </small>
+
+                <h1>
+                    Settings
+                </h1>
+
+                <p>
+                    Manage your account and Keep Notes preferences.
+                </p>
+
+            </div>
+
+
+            <!-- PROFILE -->
+
+            <div class="profile">
+
+                <div class="profile-info">
+
+                    <strong id="userName">
+                        User
+                    </strong>
+
+                    <span id="userEmail">
+                        Account
+                    </span>
+
+                </div>
+
+
+                <div class="avatar" id="avatar">
+                    U
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==========================================
+             SETTINGS CONTENT
+        =========================================== -->
+
+        <div class="settings-container">
+
+
+            <!-- ======================================
+                 ACCOUNT
+            ======================================= -->
+
+            <section class="section">
+
+                <div class="section-header">
+
+                    <div class="section-label">
+                        ACCOUNT
+                    </div>
+
+                    <h2>
+                        Account Information
+                    </h2>
+
+                    <p>
+                        Your Keep Notes account details.
+                    </p>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Name
+                        </strong>
+
+                        <span>
+                            Your display name.
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="account-email"
+                        id="accountName">
+
+                        User
+
+                    </div>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Email Address
+                        </strong>
+
+                        <span>
+                            Email associated with your account.
+                        </span>
+
+                    </div>
+
+                    <div
+                        class="account-email"
+                        id="accountEmail">
+
+                        Account
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 APPEARANCE
+            ======================================= -->
+
+            <section class="section">
+
+                <div class="section-header">
+
+                    <div class="section-label">
+                        APPEARANCE
+                    </div>
+
+                    <h2>
+                        Appearance
+                    </h2>
+
+                    <p>
+                        Customize how Keep Notes looks.
+                    </p>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Theme
+                        </strong>
+
+                        <span>
+                            Choose your preferred interface theme.
+                        </span>
+
+                    </div>
+
+
+                    <select
+                        class="setting-select"
+                        id="themeSelect">
+
+                        <option value="light">
+                            Light
+                        </option>
+
+                        <option value="dark">
+                            Dark
+                        </option>
+
+                        <option value="system">
+                            System Default
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Compact Mode
+                        </strong>
+
+                        <span>
+                            Use a more compact layout for your notes.
+                        </span>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="compactMode">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 NOTIFICATIONS
+            ======================================= -->
+
+            <section class="section">
+
+                <div class="section-header">
+
+                    <div class="section-label">
+                        NOTIFICATIONS
+                    </div>
+
+                    <h2>
+                        Notifications
+                    </h2>
+
+                    <p>
+                        Control your reminders and notifications.
+                    </p>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Reminder Notifications
+                        </strong>
+
+                        <span>
+                            Show a browser notification when a reminder is due while Keep Notes is open.
+                        </span>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="reminderNotifications"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Browser Notifications
+                        </strong>
+
+                        <span>
+                            Allow Keep Notes to show browser notifications.
+                        </span>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="browserNotifications">
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 NOTE SETTINGS
+            ======================================= -->
+
+            <section class="section">
+
+                <div class="section-header">
+
+                    <div class="section-label">
+                        NOTES
+                    </div>
+
+                    <h2>
+                        Note Preferences
+                    </h2>
+
+                    <p>
+                        Manage your default note behavior.
+                    </p>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Default View
+                        </strong>
+
+                        <span>
+                            Choose how your notes are displayed.
+                        </span>
+
+                    </div>
+
+
+                    <select
+                        class="setting-select"
+                        id="defaultView">
+
+                        <option value="grid">
+                            Grid
+                        </option>
+
+                        <option value="list">
+                            List
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Confirm Before Delete
+                        </strong>
+
+                        <span>
+                            Ask for confirmation before deleting notes.
+                        </span>
+
+                    </div>
+
+
+                    <label class="toggle">
+
+                        <input
+                            type="checkbox"
+                            id="confirmDelete"
+                            checked>
+
+                        <span class="slider"></span>
+
+                    </label>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 SAVE
+            ======================================= -->
+
+            <section class="section">
+
+                <div class="button-row">
+
+                    <button
+                        class="btn btn-primary"
+                        id="saveSettings">
+
+                        Save Settings
+
+                    </button>
+
+
+                    <button
+                        class="btn btn-secondary"
+                        id="resetSettings">
+
+                        Reset
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ======================================
+                 DANGER ZONE
+            ======================================= -->
+
+            <section class="section danger-zone">
+
+                <div class="section-header">
+
+                    <div class="section-label">
+                        DANGER ZONE
+                    </div>
+
+                    <h2>
+                        Account Actions
+                    </h2>
+
+                    <p>
+                        Actions that affect your account data.
+                    </p>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div class="setting-info">
+
+                        <strong>
+                            Delete Account
+                        </strong>
+
+                        <span>
+                            Permanently delete your Keep Notes account.
+                        </span>
+
+                    </div>
+
+
+                    <button
+                        class="danger-button"
+                        id="deleteAccount">
+
+                        Delete Account
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script src="/js/keep-notes-settings.js"></script>
+<script>
+
+    /* ==========================================
+       LOAD USER
+    ========================================== */
+
+    const savedUser =
+        localStorage.getItem("user");
+
+
+    if (savedUser) {
+
+        try {
+
+            const user =
+                JSON.parse(savedUser);
+
+
+            const name =
+                user.name ||
+                user.username ||
+                "User";
+
+
+            const email =
+                user.email ||
+                "Account";
+
+
+            document.getElementById("userName")
+                .textContent = name;
+
+
+            document.getElementById("userEmail")
+                .textContent = email;
+
+
+            document.getElementById("accountName")
+                .textContent = name;
+
+
+            document.getElementById("accountEmail")
+                .textContent = email;
+
+
+            document.getElementById("avatar")
+                .textContent =
+                name.charAt(0).toUpperCase();
+
+        }
+
+        catch (error) {
+
+            console.log(
+                "User data error:",
+                error
+            );
+
+        }
+
+    }
+
+
+
+    /* ==========================================
+       SETTINGS STORAGE
+    ========================================== */
+
+    const defaultSettings = window.KeepNotesSettings.defaults;
+
+
+    function loadSettings() {
+
+        return window.KeepNotesSettings.load();
+
+    }
+
+
+
+    function applySettings(settings) {
+
+        window.KeepNotesSettings.apply(settings);
+
+        document.getElementById("themeSelect")
+            .value = settings.theme;
+
+
+        document.getElementById("compactMode")
+            .checked = settings.compactMode;
+
+
+        document.getElementById("reminderNotifications")
+            .checked =
+            settings.reminderNotifications;
+
+
+        document.getElementById("browserNotifications")
+            .checked =
+            settings.browserNotifications;
+
+
+        document.getElementById("defaultView")
+            .value =
+            settings.defaultView;
+
+
+        document.getElementById("confirmDelete")
+            .checked =
+            settings.confirmDelete;
+
+    }
+
+
+
+    /* ==========================================
+       SAVE SETTINGS
+    ========================================== */
+
+    document
+        .getElementById("saveSettings")
+        .addEventListener(
+            "click",
+            function () {
+
+                const settings = {
+
+                    theme:
+                        document.getElementById(
+                            "themeSelect"
+                        ).value,
+
+                    compactMode:
+                        document.getElementById(
+                            "compactMode"
+                        ).checked,
+
+                    reminderNotifications:
+                        document.getElementById(
+                            "reminderNotifications"
+                        ).checked,
+
+                    browserNotifications:
+                        document.getElementById(
+                            "browserNotifications"
+                        ).checked,
+
+                    defaultView:
+                        document.getElementById(
+                            "defaultView"
+                        ).value,
+
+                    confirmDelete:
+                        document.getElementById(
+                            "confirmDelete"
+                        ).checked
+
+                };
+
+
+                window.KeepNotesSettings.save(settings);
+
+
+                alert(
+                    "Settings saved successfully!"
+                );
+
+            }
+        );
+
+
+
+    /* ==========================================
+       RESET SETTINGS
+    ========================================== */
+
+    document
+        .getElementById("resetSettings")
+        .addEventListener(
+            "click",
+            function () {
+
+                const confirmReset =
+                    confirm(
+                        "Reset all settings to default?"
+                    );
+
+
+                if (!confirmReset) {
+                    return;
+                }
+
+
+                localStorage.removeItem(window.KeepNotesSettings.getStorageKey());
+
+
+                applySettings(
+                    defaultSettings
+                );
+
+
+                alert(
+                    "Settings reset successfully."
+                );
+
+            }
+        );
+
+
+
+    /* ==========================================
+       BROWSER NOTIFICATIONS
+    ========================================== */
+
+    document
+        .getElementById("browserNotifications")
+        .addEventListener(
+            "change",
+            async function () {
+
+                if (this.checked && !("Notification" in window)) {
+                    this.checked = false;
+                    alert("This browser does not support notifications.");
+                    return;
+                }
+
+                if (this.checked) {
+
+                    const permission =
+                        await Notification.requestPermission();
+
+
+                    if (permission !== "granted") {
+
+                        this.checked = false;
+
+                        alert(
+                            "Browser notification permission was not granted."
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+
+
+    /* ==========================================
+       DELETE ACCOUNT
+    ========================================== */
+
+    document
+        .getElementById("deleteAccount")
+        .addEventListener(
+            "click",
+            async function () {
+
+                const confirmDelete =
+                    confirm(
+                        "Permanently delete your account? This cannot be undone."
+                    );
+
+
+                if (!confirmDelete) {
+                    return;
+                }
+
+                const password = prompt("Enter your password to confirm account deletion:");
+                if (password === null || !password) return;
+
+                try {
+                    const response = await fetch("/api/auth/delete-account", {
+                        method: "DELETE",
+                        headers: {
+                            "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ password })
+                    });
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        alert(result.message || "Account deletion failed.");
+                        return;
+                    }
+                } catch (error) {
+                    alert("Could not connect to the server. Your account was not deleted.");
+                    return;
+                }
+
+                const user = JSON.parse(localStorage.getItem("user") || "null");
+                const userId = user ? String(user._id || user.id || "") : "";
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+                if (userId) {
+                    localStorage.removeItem(`keepNotesSettings_${userId}`);
+                    localStorage.removeItem(`keepNotesNotes_${userId}`);
+                    localStorage.removeItem(`keepNotesLabels_${userId}`);
+                }
+                window.location.href = "/login.html";
+
+            }
+        );
+
+
+
+    /* ==========================================
+       LOGOUT
+    ========================================== */
+
+    document
+        .getElementById("logoutBtn")
+        .addEventListener(
+            "click",
+            async function (event) {
+                event.preventDefault();
+
+                const token = localStorage.getItem("token");
+
+                try {
+                    await fetch("/api/auth/logout", {
+                        method: "POST",
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+                } catch (error) {
+                    console.error("Logout failed:", error);
+                }
+
+                localStorage.removeItem("token");
+
+                localStorage.removeItem("user");
+
+
+                window.location.href =
+                    "/login.html";
+
+            }
+        );
+
+
+
+    /* ==========================================
+       INITIALIZE
+    ========================================== */
+
+    applySettings(
+        loadSettings()
+    );
+
+    ["themeSelect", "compactMode", "defaultView"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", function () {
+            const settings = {
+                ...loadSettings(),
+                theme: document.getElementById("themeSelect").value,
+                compactMode: document.getElementById("compactMode").checked,
+                defaultView: document.getElementById("defaultView").value
+            };
+            window.KeepNotesSettings.apply(settings);
+        });
+    });
+
+</script>
+
+</body>
+
+</html>

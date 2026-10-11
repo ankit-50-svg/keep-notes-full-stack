@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Use Notes to Organize Your Day | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+
+        .article-meta strong {
+            color: #444;
+        }
+
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+
+        .article-content {
+            color: #555;
+        }
+
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .article-content h2 span {
+            color: #c58a00;
+        }
+
+        .article-content h3 {
+            margin: 30px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           DAILY PLAN
+        ========================= */
+        .day-plan {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 15px;
+            background: #fafafa;
+        }
+
+        .day-plan-title {
+            margin-bottom: 20px;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .plan-row {
+            display: grid;
+            grid-template-columns: 85px 1fr;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .plan-row:last-child {
+            border-bottom: none;
+        }
+
+        .plan-time {
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .plan-content strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 10px;
+        }
+
+        .plan-content span {
+            color: #777;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           HABIT CARDS
+        ========================= */
+        .habit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .habit-card {
+            padding: 24px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .habit-card:hover {
+            transform: translateY(-4px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .habit-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            background: #fff3c4;
+            font-size: 20px;
+        }
+
+        .habit-card h3 {
+            margin: 0 0 9px;
+            font-size: 13px;
+        }
+
+        .habit-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           CHECKLIST
+        ========================= */
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .check-item:last-child {
+            border-bottom: none;
+        }
+
+        .check {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .check-item strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #333;
+            font-size: 10px;
+        }
+
+        .check-item span {
+            color: #777;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* =========================
+           EXAMPLE BOX
+        ========================= */
+        .example-box {
+            margin: 30px 0;
+            padding: 28px;
+            border-radius: 14px;
+            background: #202124;
+            color: #ffffff;
+        }
+
+        .example-label {
+            margin-bottom: 17px;
+            color: #f4b400;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .example-box h3 {
+            margin: 0 0 15px;
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .example-line {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #3c3c3c;
+            font-size: 9px;
+        }
+
+        .example-line:last-child {
+            border-bottom: none;
+        }
+
+        .example-time {
+            min-width: 70px;
+            color: #f4b400;
+            font-weight: 700;
+        }
+
+        .example-task {
+            color: #dddddd;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .habit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+
+            .article-body {
+                padding: 55px 20px;
+            }
+
+            .article-hero h1 {
+                font-size: 38px;
+            }
+
+            .article-content .lead {
+                font-size: 13px;
+            }
+
+            .plan-row {
+                grid-template-columns: 65px 1fr;
+            }
+
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="article-hero">
+        <div class="article-container">
+            <a href="Blog.html" class="back-link">
+                ← Back to Blog
+            </a>
+            <div class="article-category">
+                PRODUCTIVITY
+            </div>
+            <h1>
+                Use Notes to
+                <span>Organize Your Day.</span>
+            </h1>
+            <p class="article-intro">
+                Your day becomes easier to manage when important ideas,
+                tasks, reminders and plans have one clear place to live.
+                Learn how to use notes to turn a busy day into a simple,
+                organized routine.
+            </p>
+            <div class="article-meta">
+                <span>
+                    <strong>By:</strong> Keep Notes Team
+                </span>
+                <span>
+                    <strong>Reading time:</strong> 7 min
+                </span>
+                <span>
+                    <strong>Category:</strong> Productivity
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     ARTICLE
+========================= -->
+    <main class="article-body">
+        <div class="article-layout">
+            <!-- CONTENT -->
+            <article class="article-content">
+                <p class="lead">
+                    A productive day does not necessarily mean doing more
+                    things. It often means knowing what matters, remembering
+                    what needs to be done and keeping your attention on one
+                    task at a time.
+                </p>
+                <p>
+                    Notes can become a simple personal organization system.
+                    Instead of keeping tasks in your head, scattered messages,
+                    screenshots and pieces of paper, you can bring everything
+                    together in one place.
+                </p>
+                <h2 id="start">
+                    1. Start with a simple
+                    <span>daily note</span>
+                </h2>
+                <p>
+                    Create one note at the beginning of your day. Give it a
+                    clear title such as "My Day — Monday" or "19 August —
+                    Daily Plan".
+                </p>
+                <p>
+                    The goal is not to create a complicated planning system.
+                    Your daily note should take less than a few minutes to
+                    prepare.
+                </p>
+                <div class="example-box">
+                    <div class="example-label">
+                        DAILY NOTE EXAMPLE
+                    </div>
+                    <h3>
+                        My Day — Monday
+                    </h3>
+                    <div class="example-line">
+                        <span class="example-time">
+                            8:00 AM
+                        </span>
+                        <span class="example-task">
+                            Review today's priorities
+                        </span>
+                    </div>
+                    <div class="example-line">
+                        <span class="example-time">
+                            10:00 AM
+                        </span>
+                        <span class="example-task">
+                            College / Work
+                        </span>
+                    </div>
+                    <div class="example-line">
+                        <span class="example-time">
+                            2:00 PM
+                        </span>
+                        <span class="example-task">
+                            Complete project task
+                        </span>
+                    </div>
+                    <div class="example-line">
+                        <span class="example-time">
+                            6:00 PM
+                        </span>
+                        <span class="example-task">
+                            Exercise and personal time
+                        </span>
+                    </div>
+                    <div class="example-line">
+                        <span class="example-time">
+                            9:00 PM
+                        </span>
+                        <span class="example-task">
+                            Review tomorrow's plan
+                        </span>
+                    </div>
+                </div>
+                <h2 id="priorities">
+                    2. Choose your
+                    <span>top priorities</span>
+                </h2>
+                <p>
+                    One common problem with daily planning is creating a
+                    huge list of tasks. A long list can make the day feel
+                    overwhelming before you even begin.
+                </p>
+                <p>
+                    Instead, select a small number of important tasks that
+                    would make the day successful if completed.
+                </p>
+                <div class="habit-grid">
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            🎯
+                        </div>
+                        <h3>
+                            Important
+                        </h3>
+                        <p>
+                            Tasks that have a deadline or directly affect
+                            your main goals.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            ⚡
+                        </div>
+                        <h3>
+                            Quick Tasks
+                        </h3>
+                        <p>
+                            Small tasks that can be completed quickly
+                            without interrupting your main work.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            📚
+                        </div>
+                        <h3>
+                            Learning
+                        </h3>
+                        <p>
+                            Study topics, ideas, books or skills you want
+                            to work on during the day.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            💭
+                        </div>
+                        <h3>
+                            Ideas
+                        </h3>
+                        <p>
+                            Capture interesting ideas immediately instead
+                            of relying on memory.
+                        </p>
+                    </div>
+                </div>
+                <h2 id="tasks">
+                    3. Turn your notes into
+                    <span>actionable tasks</span>
+                </h2>
+                <p>
+                    A note becomes more useful when it tells you what to do
+                    next. Instead of writing "Project", write a specific
+                    action such as "Create the MongoDB Note model".
+                </p>
+                <div class="checklist">
+                    <div class="check-item">
+                        <div class="check">
+                            ✓
+                        </div>
+                        <div>
+                            <strong>
+                                Write specific actions
+                            </strong>
+                            <span>
+                                Use clear verbs such as create, review,
+                                call, submit, read or complete.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check">
+                            ✓
+                        </div>
+                        <div>
+                            <strong>
+                                Keep tasks small
+                            </strong>
+                            <span>
+                                Break large projects into smaller steps
+                                that are easier to start.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check">
+                            ✓
+                        </div>
+                        <div>
+                            <strong>
+                                Add deadlines when needed
+                            </strong>
+                            <span>
+                                Include dates or times for tasks that
+                                genuinely require them.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check">
+                            ✓
+                        </div>
+                        <div>
+                            <strong>
+                                Mark completed work
+                            </strong>
+                            <span>
+                                Checking off completed tasks gives you a
+                                clear picture of your progress.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="schedule">
+                    4. Organize the day by
+                    <span>time</span>
+                </h2>
+                <p>
+                    If your day contains classes, meetings, study sessions
+                    or appointments, use your notes to create a simple
+                    timeline.
+                </p>
+                <div class="day-plan">
+                    <div class="day-plan-title">
+                        SIMPLE DAILY TIMELINE
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Morning
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Plan & Focus
+                            </strong>
+                            <span>
+                                Review priorities and complete the most
+                                important task first.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Afternoon
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Work & Study
+                            </strong>
+                            <span>
+                                Work through classes, projects or other
+                                scheduled responsibilities.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Evening
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Personal Time
+                            </strong>
+                            <span>
+                                Exercise, hobbies, family time or other
+                                personal activities.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Night
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Review
+                            </strong>
+                            <span>
+                                Check what was completed and prepare the
+                                next day's priorities.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="categories">
+                    5. Use
+                    <span>categories</span>
+                </h2>
+                <p>
+                    When you have many notes, categories can make them much
+                    easier to find. The exact categories you choose should
+                    match your life and workflow.
+                </p>
+                <div class="habit-grid">
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            🎓
+                        </div>
+                        <h3>
+                            Study
+                        </h3>
+                        <p>
+                            Lecture notes, assignments, revision points
+                            and exam preparation.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            💼
+                        </div>
+                        <h3>
+                            Work
+                        </h3>
+                        <p>
+                            Projects, meetings, work tasks and professional
+                            ideas.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            🏠
+                        </div>
+                        <h3>
+                            Personal
+                        </h3>
+                        <p>
+                            Household tasks, personal plans and important
+                            reminders.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            💡
+                        </div>
+                        <h3>
+                            Ideas
+                        </h3>
+                        <p>
+                            Creative ideas, future projects and things
+                            you want to explore.
+                        </p>
+                    </div>
+                </div>
+                <h2 id="capture">
+                    6. Capture ideas
+                    <span>immediately</span>
+                </h2>
+                <p>
+                    Great ideas often appear when you are doing something
+                    completely unrelated. If you depend on remembering
+                    them later, they can easily disappear.
+                </p>
+                <p>
+                    Keep a quick-capture note where you can write down
+                    anything that comes to mind. You can organize it
+                    properly later.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        💡 The Capture Rule
+                    </strong>
+                    <p>
+                        Don't stop what you're doing to perfectly organize
+                        every new idea. Capture it quickly first, then
+                        organize it when you have time.
+                    </p>
+                </div>
+                <h2 id="evening">
+                    7. End the day with a
+                    <span>short review</span>
+                </h2>
+                <p>
+                    A few minutes at the end of the day can help you close
+                    unfinished tasks and prepare for tomorrow.
+                </p>
+                <div class="checklist">
+                    <div class="check-item">
+                        <div class="check">
+                            1
+                        </div>
+                        <div>
+                            <strong>
+                                What did I complete?
+                            </strong>
+                            <span>
+                                Review your finished tasks and recognize
+                                your progress.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check">
+                            2
+                        </div>
+                        <div>
+                            <strong>
+                                What is unfinished?
+                            </strong>
+                            <span>
+                                Move important unfinished tasks to another
+                                day instead of forgetting them.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check">
+                            3
+                        </div>
+                        <div>
+                            <strong>
+                                What should happen tomorrow?
+                            </strong>
+                            <span>
+                                Write down the first few priorities for
+                                the next day.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <h2 id="avoid">
+                    8. Don't turn notes into
+                    <span>another source of stress</span>
+                </h2>
+                <p>
+                    Organization should make your life easier, not create
+                    another system you constantly have to maintain.
+                </p>
+                <p>
+                    Avoid creating hundreds of categories, complicated
+                    naming systems or huge daily checklists. Start with
+                    a small system and improve it only when you actually
+                    need something more.
+                </p>
+                <div class="habit-grid">
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            ❌
+                        </div>
+                        <h3>
+                            Avoid Overplanning
+                        </h3>
+                        <p>
+                            Leave enough flexibility for unexpected events
+                            and changes during the day.
+                        </p>
+                    </div>
+                    <div class="habit-card">
+                        <div class="habit-icon">
+                            ✅
+                        </div>
+                        <h3>
+                            Keep It Simple
+                        </h3>
+                        <p>
+                            Use only the features and categories that
+                            genuinely help you.
+                        </p>
+                    </div>
+                </div>
+                <h2>
+                    A simple system you can
+                    <span>start today</span>
+                </h2>
+                <p>
+                    You don't need a complicated productivity method.
+                    Start with four notes and build from there.
+                </p>
+                <div class="day-plan">
+                    <div class="day-plan-title">
+                        YOUR SIMPLE KEEP NOTES SYSTEM
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Note 01
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Today's Plan
+                            </strong>
+                            <span>
+                                Your priorities, schedule and tasks for
+                                the current day.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Note 02
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Quick Ideas
+                            </strong>
+                            <span>
+                                A place to capture ideas, thoughts and
+                                reminders quickly.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Note 03
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Projects
+                            </strong>
+                            <span>
+                                Larger goals broken down into smaller
+                                actionable tasks.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="plan-row">
+                        <div class="plan-time">
+                            Note 04
+                        </div>
+                        <div class="plan-content">
+                            <strong>
+                                Important
+                            </strong>
+                            <span>
+                                Information that you need to remember
+                                and access regularly.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <h2>
+                    Make your notes work
+                    <span>for you</span>
+                </h2>
+                <p>
+                    The best note-taking system is one you actually use.
+                    Your notes don't need to be perfect. They simply need
+                    to help you remember, decide, organize and act.
+                </p>
+                <p>
+                    Start each day with a small plan, capture ideas when
+                    they appear, turn important thoughts into actions and
+                    spend a few minutes reviewing your progress at night.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        🌟 Remember
+                    </strong>
+                    <p>
+                        The purpose of organizing your notes is not to
+                        organize everything perfectly. It is to free your
+                        mind so you can focus on what matters.
+                    </p>
+                </div>
+            </article>
+            <!-- SIDEBAR -->
+            <aside class="article-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        In This Article
+                    </h3>
+                    <a href="#start">
+                        Start With a Daily Note
+                    </a>
+                    <a href="#priorities">
+                        Choose Priorities
+                    </a>
+                    <a href="#tasks">
+                        Actionable Tasks
+                    </a>
+                    <a href="#schedule">
+                        Organize by Time
+                    </a>
+                    <a href="#categories">
+                        Use Categories
+                    </a>
+                    <a href="#capture">
+                        Capture Ideas
+                    </a>
+                    <a href="#evening">
+                        End-of-Day Review
+                    </a>
+                    <a href="#avoid">
+                        Avoid Overplanning
+                    </a>
+                </div>
+                <div class="quick-note">
+                    <strong>
+                        QUICK TAKEAWAY
+                    </strong>
+                    <p>
+                        Use notes to plan your priorities, capture ideas,
+                        track tasks and prepare for tomorrow without
+                        creating a complicated productivity system.
+                    </p>
+                </div>
+                <div class="sidebar-card">
+                    <h3>
+                        More from Keep Notes
+                    </h3>
+                    <a href="Blog.html">
+                        All Articles
+                    </a>
+                    <a href="How to Build a Better Note-Taking Habit (articles).html">
+                        Better Note-Taking Habit
+                    </a>
+                    <a href="Digital Notes vs Paper Notes: Which Is Better? (articles).html">
+                        Digital vs Paper Notes
+                    </a>
+                    <a href="How to Take Better Study Notes (articles).html">
+                        Better Study Notes
+                    </a>
+                    <a href="7 Simple Ways to Organize Your Notes (articles).html">
+                        Organize Your Notes
+                    </a>
+                    <a href="How Modern Note Apps Work Behind the Scenes (articles).html">
+                        How Note Apps Work
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

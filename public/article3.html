@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Take Better Study Notes | Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Inter", sans-serif;
+            background: #ffffff;
+            color: #202124;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .article-hero {
+            padding: 85px 20px 75px;
+            background:
+                radial-gradient(circle at 50% 0%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 42%),
+                #fffdf5;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .article-container {
+            width: min(100%, 900px);
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 40px;
+            color: #a57400;
+            font-size: 10px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #765500;
+        }
+
+        .article-category {
+            display: inline-block;
+            margin-bottom: 18px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #fff3c4;
+            color: #9a7000;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .article-hero h1 {
+            max-width: 820px;
+            margin: 0 0 22px;
+            font-size: clamp(38px, 6vw, 62px);
+            line-height: 1.08;
+            letter-spacing: -2.8px;
+        }
+
+        .article-hero h1 span {
+            color: #c58a00;
+        }
+
+        .article-intro {
+            max-width: 720px;
+            margin: 0 0 28px;
+            color: #686868;
+            font-size: 11px;
+            line-height: 1.9;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            color: #777;
+            font-size: 8px;
+        }
+
+        .article-meta strong {
+            color: #444;
+        }
+
+        /* =========================
+           ARTICLE BODY
+        ========================= */
+        .article-body {
+            padding: 75px 20px;
+        }
+
+        .article-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 650px) 230px;
+            gap: 65px;
+            align-items: start;
+            width: min(100%, 950px);
+            margin: auto;
+        }
+
+        .article-content {
+            color: #555;
+        }
+
+        .article-content .lead {
+            margin-top: 0;
+            color: #333;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-content h2 {
+            margin: 48px 0 17px;
+            color: #202124;
+            font-size: 27px;
+            line-height: 1.25;
+            letter-spacing: -0.8px;
+        }
+
+        .article-content h2 span {
+            color: #c58a00;
+        }
+
+        .article-content h3 {
+            margin: 30px 0 12px;
+            color: #202124;
+            font-size: 17px;
+        }
+
+        .article-content p {
+            margin: 0 0 20px;
+            font-size: 10px;
+            line-height: 2;
+        }
+
+        .article-content ul {
+            margin: 18px 0 25px;
+            padding-left: 20px;
+        }
+
+        .article-content li {
+            margin-bottom: 12px;
+            color: #5f5f5f;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           STUDY METHOD CARDS
+        ========================= */
+        .study-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 30px 0;
+        }
+
+        .study-card {
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: 0.2s ease;
+        }
+
+        .study-card:hover {
+            transform: translateY(-4px);
+            border-color: #f0c44c;
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .study-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 17px;
+            border-radius: 12px;
+            background: #fff3c4;
+            font-size: 22px;
+        }
+
+        .study-card h3 {
+            margin: 0 0 10px;
+            font-size: 14px;
+        }
+
+        .study-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           STEPS
+        ========================= */
+        .step-card {
+            display: grid;
+            grid-template-columns: 45px 1fr;
+            gap: 17px;
+            margin: 22px 0;
+            padding: 22px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #ffffff;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .step-card h3 {
+            margin: 1px 0 8px;
+            font-size: 13px;
+        }
+
+        .step-card p {
+            margin: 0;
+            color: #777;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           TIP BOX
+        ========================= */
+        .tip-box {
+            margin: 30px 0;
+            padding: 25px 27px;
+            border-left: 4px solid #f4b400;
+            border-radius: 0 12px 12px 0;
+            background: #fffdf2;
+        }
+
+        .tip-box strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #9a7000;
+            font-size: 10px;
+        }
+
+        .tip-box p {
+            margin: 0;
+            color: #666;
+            font-size: 9px;
+        }
+
+        /* =========================
+           EXAMPLE NOTE
+        ========================= */
+        .example-note {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .example-label {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #a57400;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .example-note h3 {
+            margin: 0 0 12px;
+            font-size: 15px;
+        }
+
+        .example-note p {
+            margin-bottom: 12px;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .example-note ul {
+            margin-bottom: 0;
+        }
+
+        /* =========================
+           CHECKLIST
+        ========================= */
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            border: 1px solid #eeeeee;
+            border-radius: 14px;
+            background: #fafafa;
+        }
+
+        .checklist h3 {
+            margin-top: 0;
+            font-size: 14px;
+        }
+
+        .check-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin: 14px 0;
+        }
+
+        .check-item span {
+            width: 21px;
+            height: 21px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .check-item p {
+            margin: 0;
+            padding-top: 2px;
+            font-size: 9px;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+        .article-sidebar {
+            position: sticky;
+            top: 25px;
+        }
+
+        .sidebar-card {
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #eeeeee;
+            border-radius: 13px;
+            background: #fafafa;
+        }
+
+        .sidebar-card h3 {
+            margin: 0 0 15px;
+            font-size: 11px;
+        }
+
+        .sidebar-card a {
+            display: block;
+            padding: 8px 0;
+            color: #777;
+            font-size: 8px;
+            line-height: 1.5;
+            text-decoration: none;
+        }
+
+        .sidebar-card a:hover {
+            color: #b18400;
+        }
+
+        .quick-note {
+            padding: 18px;
+            border-radius: 12px;
+            background: #fff3c4;
+        }
+
+        .quick-note strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #8d6900;
+            font-size: 9px;
+        }
+
+        .quick-note p {
+            margin: 0;
+            color: #806d38;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+        .article-cta {
+            margin-top: 60px;
+            padding: 40px;
+            border-radius: 18px;
+            background: #202124;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .article-cta h2 {
+            margin: 0 0 12px;
+            color: #ffffff;
+            font-size: 27px;
+            letter-spacing: -0.8px;
+        }
+
+        .article-cta h2 span {
+            color: #f4b400;
+        }
+
+        .article-cta p {
+            max-width: 520px;
+            margin: 0 auto 22px;
+            color: #cccccc;
+            font-size: 9px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 9px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: #ffd45c;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 800px) {
+            .article-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .article-sidebar {
+                position: static;
+            }
+
+            .study-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .article-hero {
+                padding: 65px 20px;
+            }
+
+            .article-body {
+                padding: 55px 20px;
+            }
+
+            .article-hero h1 {
+                font-size: 38px;
+            }
+
+            .article-content .lead {
+                font-size: 13px;
+            }
+
+            .step-card {
+                grid-template-columns: 1fr;
+            }
+
+            .article-cta {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================
+     NAVIGATION
+========================= -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    </header>
+    <!-- =========================
+     HERO
+========================= -->
+    <section class="article-hero">
+        <div class="article-container">
+            <a href="Blog.html" class="back-link">
+                ← Back to Blog
+            </a>
+            <div class="article-category">
+                STUDY & LEARNING
+            </div>
+            <h1>
+                How to Take
+                <span>Better Study Notes.</span>
+            </h1>
+            <p class="article-intro">
+                Effective study notes are more than copied textbook
+                pages. Learn how to capture important ideas, organize
+                concepts clearly and create notes that make revision
+                faster and easier.
+            </p>
+            <div class="article-meta">
+                <span>
+                    <strong>By:</strong> Keep Notes Team
+                </span>
+                <span>
+                    <strong>Reading time:</strong> 8 min
+                </span>
+                <span>
+                    <strong>Category:</strong> Study & Learning
+                </span>
+            </div>
+        </div>
+    </section>
+    <!-- =========================
+     ARTICLE BODY
+========================= -->
+    <main class="article-body">
+        <div class="article-layout">
+            <!-- =====================
+             ARTICLE CONTENT
+        ====================== -->
+            <article class="article-content">
+                <p class="lead">
+                    Taking study notes is one of the simplest ways to
+                    interact with what you're learning. But copying
+                    everything from a lecture, textbook or presentation
+                    doesn't necessarily help you understand or remember
+                    it.
+                </p>
+                <p>
+                    Better study notes focus on the important ideas,
+                    relationships, examples and questions that help you
+                    understand a topic. The goal is not to create the
+                    longest notes — it's to create the most useful ones.
+                </p>
+                <h2 id="why">
+                    Why better study notes
+                    <span>matter</span>
+                </h2>
+                <p>
+                    When you write information in your own words, organize
+                    concepts and connect new ideas to what you already
+                    know, you are actively working with the material.
+                </p>
+                <p>
+                    Good notes also give you a personalized revision
+                    resource. Instead of reading an entire chapter again,
+                    you can review the concepts that matter most.
+                </p>
+                <div class="tip-box">
+                    <strong>
+                        💡 Keep Notes Tip
+                    </strong>
+                    <p>
+                        Don't try to write every sentence your teacher or
+                        textbook provides. Listen for ideas, explanations,
+                        examples and information that helps answer
+                        "why?" and "how?"
+                    </p>
+                </div>
+                <h2 id="method">
+                    1. Start with a
+                    <span>clear structure</span>
+                </h2>
+                <p>
+                    Before you begin writing, create a simple structure
+                    for the topic. A clear structure makes your notes
+                    easier to understand when you return to them later.
+                </p>
+                <div class="example-note">
+                    <div class="example-label">
+                        EXAMPLE STRUCTURE
+                    </div>
+                    <h3>
+                        Operating System
+                    </h3>
+                    <ul>
+                        <li>
+                            Definition
+                        </li>
+                        <li>
+                            Main functions
+                        </li>
+                        <li>
+                            Types of operating systems
+                        </li>
+                        <li>
+                            Examples
+                        </li>
+                        <li>
+                            Advantages and limitations
+                        </li>
+                        <li>
+                            Important questions
+                        </li>
+                    </ul>
+                </div>
+                <p>
+                    This structure gives you a map of the topic before
+                    you start filling in the details.
+                </p>
+                <h2 id="own-words">
+                    2. Write in
+                    <span>your own words</span>
+                </h2>
+                <p>
+                    One of the most common study-note mistakes is copying
+                    definitions and paragraphs word-for-word.
+                </p>
+                <p>
+                    Instead, read the information, understand it and then
+                    write a shorter explanation in your own language.
+                    This makes the note more useful for revision.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        ✓
+                    </div>
+                    <div>
+                        <h3>
+                            Don't copy everything
+                        </h3>
+                        <p>
+                            Reduce long explanations into short points
+                            that preserve the main meaning.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        ✓
+                    </div>
+                    <div>
+                        <h3>
+                            Explain difficult ideas simply
+                        </h3>
+                        <p>
+                            If you can explain a difficult concept in
+                            simple words, you probably understand it
+                            better.
+                        </p>
+                    </div>
+                </div>
+                <h2 id="keywords">
+                    3. Use
+                    <span>keywords and short points</span>
+                </h2>
+                <p>
+                    Your study notes should be easy to scan. Long blocks
+                    of text make revision slower, especially when you're
+                    preparing for an exam.
+                </p>
+                <p>
+                    Use keywords, short sentences, numbered lists and
+                    bullet points to make important information stand out.
+                </p>
+                <div class="study-grid">
+                    <div class="study-card">
+                        <div class="study-icon">
+                            🔑
+                        </div>
+                        <h3>
+                            Keywords
+                        </h3>
+                        <p>
+                            Highlight the important terms you need to
+                            remember or understand.
+                        </p>
+                    </div>
+                    <div class="study-card">
+                        <div class="study-icon">
+                            📌
+                        </div>
+                        <h3>
+                            Key Points
+                        </h3>
+                        <p>
+                            Convert long explanations into short,
+                            meaningful points.
+                        </p>
+                    </div>
+                    <div class="study-card">
+                        <div class="study-icon">
+                            ❓
+                        </div>
+                        <h3>
+                            Questions
+                        </h3>
+                        <p>
+                            Write questions about concepts that you
+                            don't fully understand yet.
+                        </p>
+                    </div>
+                    <div class="study-card">
+                        <div class="study-icon">
+                            💡
+                        </div>
+                        <h3>
+                            Examples
+                        </h3>
+                        <p>
+                            Add practical examples that make abstract
+                            concepts easier to remember.
+                        </p>
+                    </div>
+                </div>
+                <h2 id="examples">
+                    4. Add
+                    <span>examples</span>
+                </h2>
+                <p>
+                    Examples can turn an abstract concept into something
+                    much easier to understand.
+                </p>
+                <p>
+                    When studying programming, for example, don't only
+                    write the definition of a programming concept. Add a
+                    small example showing how it works.
+                </p>
+                <div class="example-note">
+                    <div class="example-label">
+                        STUDY NOTE EXAMPLE
+                    </div>
+                    <h3>
+                        What is a Database?
+                    </h3>
+                    <p>
+                        A database is an organized collection of data
+                        that can be stored, managed and retrieved.
+                    </p>
+                    <p>
+                        <strong>Example:</strong>
+                        A college database may store student names,
+                        enrollment numbers, courses and marks.
+                    </p>
+                </div>
+                <h2 id="questions">
+                    5. Turn your notes into
+                    <span>questions</span>
+                </h2>
+                <p>
+                    Questions can make your notes more useful for active
+                    recall. Instead of only reading an answer, challenge
+                    yourself to remember it.
+                </p>
+                <div class="step-card">
+                    <div class="step-number">
+                        01
+                    </div>
+                    <div>
+                        <h3>
+                            Ask "What?"
+                        </h3>
+                        <p>
+                            What is this concept? What are its important
+                            features or components?
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        02
+                    </div>
+                    <div>
+                        <h3>
+                            Ask "Why?"
+                        </h3>
+                        <p>
+                            Why is this concept important? Why does the
+                            process work this way?
+                        </p>
+                    </div>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">
+                        03
+                    </div>
+                    <div>
+                        <h3>
+                            Ask "How?"
+                        </h3>
+                        <p>
+                            How does it work? How would you apply the
+                            concept to a real problem?
+                        </p>
+                    </div>
+                </div>
+                <h2 id="visual">
+                    6. Use
+                    <span>visual organization</span>
+                </h2>
+                <p>
+                    Not every topic should be written as paragraphs.
+                    Some subjects become much easier to understand when
+                    you use diagrams, tables, arrows or simple mind maps.
+                </p>
+                <ul>
+                    <li>
+                        Use tables for comparisons.
+                    </li>
+                    <li>
+                        Use arrows to show processes.
+                    </li>
+                    <li>
+                        Use diagrams for relationships.
+                    </li>
+                    <li>
+                        Use headings to separate concepts.
+                    </li>
+                    <li>
+                        Use symbols for important reminders.
+                    </li>
+                </ul>
+                <h2 id="review">
+                    7. Review your notes
+                    <span>regularly</span>
+                </h2>
+                <p>
+                    Creating good notes is only the first step. Reviewing
+                    them regularly helps you identify what you understand
+                    and what still needs attention.
+                </p>
+                <p>
+                    A short review after studying can be more useful than
+                    waiting until the night before an exam.
+                </p>
+                <div class="checklist">
+                    <h3>
+                        Quick study-note review
+                    </h3>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Can I explain the topic without looking at my notes?
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Did I identify the most important concepts?
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Did I write difficult ideas in my own words?
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Did I include useful examples?
+                        </p>
+                    </div>
+                    <div class="check-item">
+                        <span>
+                            ✓
+                        </span>
+                        <p>
+                            Can I turn my notes into practice questions?
+                        </p>
+                    </div>
+                </div>
+                <h2 id="mistakes">
+                    Common study-note
+                    <span>mistakes</span>
+                </h2>
+                <p>
+                    Even well-organized students can make their notes
+                    less useful by trying to do too much.
+                </p>
+                <ul>
+                    <li>
+                        Copying the entire textbook.
+                    </li>
+                    <li>
+                        Writing without understanding the topic.
+                    </li>
+                    <li>
+                        Using too many colors without a purpose.
+                    </li>
+                    <li>
+                        Creating notes but never reviewing them.
+                    </li>
+                    <li>
+                        Making notes so detailed that revision becomes
+                        difficult.
+                    </li>
+                    <li>
+                        Keeping important information scattered across
+                        multiple places.
+                    </li>
+                </ul>
+                <div class="tip-box">
+                    <strong>
+                        ⚡ Remember
+                    </strong>
+                    <p>
+                        A good study note should help you answer a
+                        question, understand an idea or remember an
+                        important concept quickly.
+                    </p>
+                </div>
+                <h2>
+                    Build your own
+                    <span>study-note system</span>
+                </h2>
+                <p>
+                    There is no single note-taking method that works
+                    perfectly for every student or every subject.
+                </p>
+                <p>
+                    Experiment with headings, bullet points, questions,
+                    examples, diagrams and summaries. Over time, you'll
+                    discover the format that helps you learn most
+                    effectively.
+                </p>
+            </article>
+            <!-- =====================
+             SIDEBAR
+        ====================== -->
+            <aside class="article-sidebar">
+                <div class="sidebar-card">
+                    <h3>
+                        In This Article
+                    </h3>
+                    <a href="#why">
+                        Why better notes matter
+                    </a>
+                    <a href="#method">
+                        Start with structure
+                    </a>
+                    <a href="#own-words">
+                        Write in your own words
+                    </a>
+                    <a href="#keywords">
+                        Keywords and short points
+                    </a>
+                    <a href="#examples">
+                        Add examples
+                    </a>
+                    <a href="#questions">
+                        Turn notes into questions
+                    </a>
+                    <a href="#visual">
+                        Visual organization
+                    </a>
+                    <a href="#review">
+                        Review regularly
+                    </a>
+                </div>
+                <div class="quick-note">
+                    <strong>
+                        QUICK TAKEAWAY
+                    </strong>
+                    <p>
+                        Don't write everything. Focus on important
+                        concepts, explain them in your own words and
+                        create notes that make revision easier.
+                    </p>
+                </div>
+                <div class="sidebar-card">
+                    <h3>
+                        More from Keep Notes
+                    </h3>
+                    <a href="Blog.html">
+                        All Articles
+                    </a>
+                    <a href="How to Build a Better Note-Taking Habit (articles).html">
+                        Better Note-Taking Habit
+                    </a>
+                    <a href="Digital Notes vs Paper Notes: Which Is Better? (articles).html">
+                        Digital vs Paper Notes
+                    </a>
+                    <a href="how it's work.html">
+                        How It Works
+                    </a>
+                    <a href="contact.html">
+                        Contact Us
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- =========================
+     FOOTER
+========================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

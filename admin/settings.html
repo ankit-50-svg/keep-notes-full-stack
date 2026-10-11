@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | Keep Notes Admin</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e7e7e7;
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: #f4b400;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .admin-badge {
+            font-size: 9px;
+            background: #202124;
+            color: #ffffff;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-left: 2px;
+            letter-spacing: .5px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9aa0a6;
+            text-transform: uppercase;
+            padding: 0 12px;
+            margin: 12px 0 8px;
+            letter-spacing: .7px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #5f6368;
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin-bottom: 3px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu-item:hover {
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        .menu-item.active {
+            background: #fff4cc;
+            color: #202124;
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e7e7e7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .search-box {
+            width: 360px;
+            height: 42px;
+            background: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+        }
+
+        .search-box span {
+            color: #9aa0a6;
+            font-size: 17px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #202124;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff4cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b27c00;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            line-height: 1.3;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #9aa0a6;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            padding: 30px 32px 45px;
+            max-width: 1250px;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* ================= SETTINGS GRID ================= */
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 230px 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        /* ================= SETTINGS MENU ================= */
+
+        .settings-menu {
+            background: #ffffff;
+            border: 1px solid #e9e9e9;
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+        }
+
+        .settings-menu-title {
+            font-size: 11px;
+            color: #9aa0a6;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 10px 12px 7px;
+            letter-spacing: .6px;
+        }
+
+        .settings-tab {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 11px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #5f6368;
+            cursor: pointer;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-tab:hover {
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        .settings-tab.active {
+            background: #fff4cc;
+            color: #202124;
+            font-weight: 700;
+        }
+
+        .tab-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* ================= SETTINGS CONTENT ================= */
+
+        .settings-content {
+            min-width: 0;
+        }
+
+        .settings-panel {
+            display: none;
+        }
+
+        .settings-panel.active {
+            display: block;
+        }
+
+        .settings-card {
+            background: #ffffff;
+            border: 1px solid #e9e9e9;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .settings-card-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .settings-card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .settings-card-description {
+            color: #8a8f98;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .settings-card-body {
+            padding: 22px;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: #3c4043;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            height: 42px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 0 12px;
+            outline: none;
+            font-size: 13px;
+            color: #202124;
+            background: #ffffff;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: #f4b400;
+            box-shadow: 0 0 0 2px rgba(244, 180, 0, .12);
+        }
+
+        .form-help {
+            font-size: 11px;
+            color: #9aa0a6;
+            margin-top: 6px;
+        }
+
+        /* ================= PROFILE ================= */
+
+        .profile-edit {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .large-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #fff4cc;
+            color: #b27c00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 700;
+            border: 1px solid #f1df9d;
+        }
+
+        .profile-edit-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .profile-edit-info p {
+            font-size: 12px;
+            color: #8a8f98;
+        }
+
+        .change-avatar-btn {
+            margin-left: auto;
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 9px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .change-avatar-btn:hover {
+            background: #f8f9fa;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .settings-actions {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid #eeeeee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .btn {
+            height: 38px;
+            padding: 0 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-secondary {
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            color: #5f6368;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+
+        .btn-primary {
+            border: 1px solid #f4b400;
+            background: #f4b400;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #d99d00;
+        }
+
+        /* ================= TOGGLE ================= */
+
+        .setting-option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .setting-option:first-child {
+            padding-top: 0;
+        }
+
+        .setting-option:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .setting-option-info {
+            min-width: 0;
+        }
+
+        .setting-option-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .setting-option-description {
+            font-size: 11px;
+            color: #8a8f98;
+            line-height: 1.5;
+        }
+
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle input {
+            display: none;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            inset: 0;
+            background: #dadce0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            top: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: .2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,.2);
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background: #f4b400;
+        }
+
+        .toggle input:checked + .toggle-slider::before {
+            transform: translateX(20px);
+        }
+
+        /* ================= SECURITY ================= */
+
+        .security-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .security-item:last-child {
+            border-bottom: none;
+        }
+
+        .security-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .security-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .security-description {
+            color: #8a8f98;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .security-btn {
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .security-btn:hover {
+            background: #f8f9fa;
+        }
+
+        /* ================= DANGER ZONE ================= */
+
+        .danger-card {
+            border-color: #f0c4c4;
+        }
+
+        .danger-header {
+            background: #fff8f8;
+            border-bottom-color: #f0dddd;
+        }
+
+        .danger-title {
+            color: #c5221f;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .danger-description {
+            color: #8a8f98;
+            font-size: 12px;
+        }
+
+        .danger-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .danger-option h4 {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .danger-option p {
+            color: #8a8f98;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .danger-btn {
+            border: 1px solid #e4a5a3;
+            color: #c5221f;
+            background: #fff7f7;
+            border-radius: 8px;
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .danger-btn:hover {
+            background: #ffebeb;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-menu {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4px;
+            }
+
+            .settings-menu-title {
+                display: none;
+            }
+        }
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 20px 9px;
+            }
+
+            .brand-name,
+            .admin-badge,
+            .sidebar-title,
+            .menu-item span:not(.menu-icon) {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .menu-item {
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .search-box {
+                width: 220px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .content {
+                padding: 25px 20px 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                height: 65px;
+            }
+
+            .search-box {
+                width: 150px;
+            }
+
+            .settings-menu {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .profile-edit {
+                align-items: flex-start;
+            }
+
+            .change-avatar-btn {
+                margin-left: 0;
+            }
+
+            .setting-option,
+            .security-item-top,
+            .danger-option {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .settings-actions {
+                justify-content: stretch;
+            }
+
+            .settings-actions .btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div class="brand-name">Keep Notes</div>
+            <div class="admin-badge">ADMIN</div>
+        </div>
+
+        <div class="sidebar-title">Overview</div>
+
+        <a href="/admin/dashboard.html" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/admin/manage.html" class="menu-item">
+            <span class="menu-icon">👥</span>
+            <span>Manage Users</span>
+        </a>
+
+        <a href="/admin/loginactivity.html" class="menu-item">
+            <span class="menu-icon">↪</span>
+            <span>Login Activity</span>
+        </a>
+
+        <a href="/admin/feedback.html" class="menu-item">
+            <span class="menu-icon">💬</span>
+            <span>Feedback</span>
+        </a>
+
+        <div class="sidebar-title">Management</div>
+
+        <a href="/admin/deleted-users.html" class="menu-item">
+            <span class="menu-icon">🗑</span>
+            <span>Deleted Users</span>
+        </a>
+
+        <a href="/admin/settings.html" class="menu-item active">
+            <span class="menu-icon">⚙</span>
+            <span>Settings</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="menu-item">
+                <span class="menu-icon">↗</span>
+                <span>View Website</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    id="globalSearch"
+                    placeholder="Search settings..."
+                >
+            </div>
+
+            <div class="topbar-right">
+
+                <button
+                    class="notification"
+                    title="Notifications"
+                >
+                    🔔
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+                    <div class="profile-info">
+
+                        <div class="profile-name">
+                            Administrator
+                        </div>
+
+                        <div class="profile-role">
+                            Admin
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+            <div class="page-header">
+
+                <h1 class="page-title">
+                    Settings
+                </h1>
+
+                <p class="page-subtitle">
+                    Manage your administrator account and Keep Notes system preferences.
+                </p>
+
+            </div>
+
+
+            <div class="settings-grid">
+
+                <!-- ================= SETTINGS MENU ================= -->
+
+                <div class="settings-menu">
+
+                    <div class="settings-menu-title">
+                        Settings
+                    </div>
+
+                    <button
+                        class="settings-tab active"
+                        data-tab="profile"
+                    >
+                        <span class="tab-icon">👤</span>
+                        Profile
+                    </button>
+
+                    <button
+                        class="settings-tab"
+                        data-tab="security"
+                    >
+                        <span class="tab-icon">🔒</span>
+                        Security
+                    </button>
+
+                    <button
+                        class="settings-tab"
+                        data-tab="notifications"
+                    >
+                        <span class="tab-icon">🔔</span>
+                        Notifications
+                    </button>
+
+                    <button
+                        class="settings-tab"
+                        data-tab="appearance"
+                    >
+                        <span class="tab-icon">🎨</span>
+                        Appearance
+                    </button>
+
+                    <button
+                        class="settings-tab"
+                        data-tab="system"
+                    >
+                        <span class="tab-icon">⚙</span>
+                        System
+                    </button>
+
+                </div>
+
+
+                <!-- ================= SETTINGS CONTENT ================= -->
+
+                <div class="settings-content">
+
+
+                    <!-- ================= PROFILE ================= -->
+
+                    <div
+                        class="settings-panel active"
+                        id="profile"
+                    >
+
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <div class="settings-card-title">
+                                    Administrator Profile
+                                </div>
+
+                                <div class="settings-card-description">
+                                    Update the administrator account information.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="profile-edit">
+
+                                    <div class="large-avatar">
+                                        A
+                                    </div>
+
+                                    <div class="profile-edit-info">
+
+                                        <h3>
+                                            Administrator
+                                        </h3>
+
+                                        <p>
+                                            Admin account
+                                        </p>
+
+                                    </div>
+
+                                    <button
+                                        class="change-avatar-btn"
+                                        onclick="changeAvatar()"
+                                    >
+                                        Change Photo
+                                    </button>
+
+                                </div>
+
+
+                                <div class="form-row">
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            First Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="firstName"
+                                            class="form-input"
+                                            value="Administrator"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            Last Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="lastName"
+                                            class="form-input"
+                                            value=""
+                                            placeholder="Enter last name"
+                                        >
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label class="form-label">
+                                        Email Address
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="adminEmail"
+                                        class="form-input"
+                                        value="admin@keepnotes.com"
+                                    >
+
+                                    <div class="form-help">
+                                        This email can be used for administrator notifications.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label class="form-label">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="adminPhone"
+                                        class="form-input"
+                                        placeholder="Enter phone number"
+                                    >
+
+                                </div>
+
+
+                                <div class="settings-actions">
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        onclick="resetProfile()"
+                                    >
+                                        Cancel
+                                    </button>
+
+                                    <button
+                                        class="btn btn-primary"
+                                        onclick="saveProfile()"
+                                    >
+                                        Save Changes
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= SECURITY ================= -->
+
+                    <div
+                        class="settings-panel"
+                        id="security"
+                    >
+
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <div class="settings-card-title">
+                                    Security
+                                </div>
+
+                                <div class="settings-card-description">
+                                    Manage your password and account security.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="security-item">
+
+                                    <div class="security-item-top">
+
+                                        <div>
+                                            <div class="security-title">
+                                                Change Password
+                                            </div>
+
+                                            <div class="security-description">
+                                                Update your administrator password regularly to keep your account secure.
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            class="security-btn"
+                                            onclick="changePassword()"
+                                        >
+                                            Change Password
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="security-item">
+
+                                    <div class="security-item-top">
+
+                                        <div>
+                                            <div class="security-title">
+                                                Two-Factor Authentication
+                                            </div>
+
+                                            <div class="security-description">
+                                                Add an extra layer of security to your administrator account.
+                                            </div>
+                                        </div>
+
+                                        <label class="toggle">
+
+                                            <input
+                                                type="checkbox"
+                                                id="twoFactor"
+                                            >
+
+                                            <span class="toggle-slider"></span>
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="security-item">
+
+                                    <div class="security-item-top">
+
+                                        <div>
+                                            <div class="security-title">
+                                                Login Alerts
+                                            </div>
+
+                                            <div class="security-description">
+                                                Receive an alert when a new administrator login is detected.
+                                            </div>
+                                        </div>
+
+                                        <label class="toggle">
+
+                                            <input
+                                                type="checkbox"
+                                                id="loginAlerts"
+                                                checked
+                                            >
+
+                                            <span class="toggle-slider"></span>
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="security-item">
+
+                                    <div class="security-item-top">
+
+                                        <div>
+                                            <div class="security-title">
+                                                Active Sessions
+                                            </div>
+
+                                            <div class="security-description">
+                                                Review administrator sessions and sign out from other devices.
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            class="security-btn"
+                                            onclick="viewSessions()"
+                                        >
+                                            View Sessions
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= NOTIFICATIONS ================= -->
+
+                    <div
+                        class="settings-panel"
+                        id="notifications"
+                    >
+
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <div class="settings-card-title">
+                                    Notifications
+                                </div>
+
+                                <div class="settings-card-description">
+                                    Choose which system events you want to receive.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            New User Registration
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Notify when a new user creates a Keep Notes account.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="newUserNotification"
+                                            checked
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            New Feedback
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Notify when users submit new feedback.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="feedbackNotification"
+                                            checked
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            Failed Login Attempts
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Notify when multiple failed login attempts are detected.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="failedLoginNotification"
+                                            checked
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            System Updates
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Receive notifications about important system updates.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="systemNotification"
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="settings-actions">
+
+                                    <button
+                                        class="btn btn-primary"
+                                        onclick="saveNotifications()"
+                                    >
+                                        Save Preferences
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= APPEARANCE ================= -->
+
+                    <div
+                        class="settings-panel"
+                        id="appearance"
+                    >
+
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <div class="settings-card-title">
+                                    Appearance
+                                </div>
+
+                                <div class="settings-card-description">
+                                    Customize the appearance of the admin dashboard.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="form-group">
+
+                                    <label class="form-label">
+                                        Dashboard Theme
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="themeSelect"
+                                    >
+                                        <option value="light">
+                                            Light
+                                        </option>
+
+                                        <option value="system">
+                                            System Default
+                                        </option>
+                                    </select>
+
+                                    <div class="form-help">
+                                        The current Keep Notes admin design uses the light theme.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label class="form-label">
+                                        Sidebar
+                                    </label>
+
+                                    <select
+                                        class="form-select"
+                                        id="sidebarMode"
+                                    >
+                                        <option value="expanded">
+                                            Expanded
+                                        </option>
+
+                                        <option value="compact">
+                                            Compact
+                                        </option>
+                                    </select>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            Show Notification Icon
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Display the notification button in the top navigation bar.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="showNotification"
+                                            checked
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="settings-actions">
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        onclick="resetAppearance()"
+                                    >
+                                        Reset
+                                    </button>
+
+                                    <button
+                                        class="btn btn-primary"
+                                        onclick="saveAppearance()"
+                                    >
+                                        Save Changes
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ================= SYSTEM ================= -->
+
+                    <div
+                        class="settings-panel"
+                        id="system"
+                    >
+
+                        <div class="settings-card">
+
+                            <div class="settings-card-header">
+
+                                <div class="settings-card-title">
+                                    System Settings
+                                </div>
+
+                                <div class="settings-card-description">
+                                    Manage general Keep Notes system preferences.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="form-row">
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            Application Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            class="form-input"
+                                            value="Keep Notes"
+                                            id="applicationName"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-group">
+
+                                        <label class="form-label">
+                                            Environment
+                                        </label>
+
+                                        <select
+                                            class="form-select"
+                                            id="environment"
+                                        >
+                                            <option value="development">
+                                                Development
+                                            </option>
+
+                                            <option value="production">
+                                                Production
+                                            </option>
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label class="form-label">
+                                        Default User Role
+                                    </label>
+
+                                    <select class="form-select">
+                                        <option>
+                                            User
+                                        </option>
+                                    </select>
+
+                                    <div class="form-help">
+                                        New accounts will be created with this role.
+                                    </div>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            Allow New Registrations
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Allow visitors to create new Keep Notes accounts.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="allowRegistration"
+                                            checked
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="setting-option">
+
+                                    <div class="setting-option-info">
+
+                                        <div class="setting-option-title">
+                                            Maintenance Mode
+                                        </div>
+
+                                        <div class="setting-option-description">
+                                            Temporarily disable normal user access while system maintenance is performed.
+                                        </div>
+
+                                    </div>
+
+                                    <label class="toggle">
+
+                                        <input
+                                            type="checkbox"
+                                            id="maintenanceMode"
+                                        >
+
+                                        <span class="toggle-slider"></span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="settings-actions">
+
+                                    <button
+                                        class="btn btn-primary"
+                                        onclick="saveSystemSettings()"
+                                    >
+                                        Save Settings
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DANGER ZONE -->
+
+                        <div class="settings-card danger-card">
+
+                            <div class="settings-card-header danger-header">
+
+                                <div class="danger-title">
+                                    Danger Zone
+                                </div>
+
+                                <div class="danger-description">
+                                    These actions can affect your Keep Notes system.
+                                </div>
+
+                            </div>
+
+
+                            <div class="settings-card-body">
+
+                                <div class="danger-option">
+
+                                    <div>
+
+                                        <h4>
+                                            Clear System Cache
+                                        </h4>
+
+                                        <p>
+                                            Remove temporary cached data from the admin system.
+                                        </p>
+
+                                    </div>
+
+                                    <button
+                                        class="danger-btn"
+                                        onclick="clearCache()"
+                                    >
+                                        Clear Cache
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /* ================= SETTINGS TABS ================= */
+
+        const tabs =
+            document.querySelectorAll(".settings-tab");
+
+        const panels =
+            document.querySelectorAll(".settings-panel");
+
+
+        tabs.forEach(function(tab) {
+
+            tab.addEventListener("click", function() {
+
+                const target =
+                    this.getAttribute("data-tab");
+
+
+                tabs.forEach(function(item) {
+                    item.classList.remove("active");
+                });
+
+
+                panels.forEach(function(panel) {
+                    panel.classList.remove("active");
+                });
+
+
+                this.classList.add("active");
+
+                document
+                    .getElementById(target)
+                    .classList.add("active");
+
+            });
+
+        });
+
+
+        /* ================= PROFILE ================= */
+
+        function changeAvatar() {
+
+            alert(
+                "Profile photo upload will be connected later."
+            );
+
+        }
+
+
+        function saveProfile() {
+
+            const firstName =
+                document.getElementById("firstName").value.trim();
+
+            const email =
+                document.getElementById("adminEmail").value.trim();
+
+
+            if (!firstName || !email) {
+
+                alert(
+                    "Please enter the required profile information."
+                );
+
+                return;
+            }
+
+
+            console.log("Profile:", {
+                firstName: firstName,
+                lastName:
+                    document.getElementById("lastName").value,
+                email: email,
+                phone:
+                    document.getElementById("adminPhone").value
+            });
+
+
+            alert(
+                "Profile changes saved successfully."
+            );
+
+        }
+
+
+        function resetProfile() {
+
+            document.getElementById("firstName").value =
+                "Administrator";
+
+            document.getElementById("lastName").value =
+                "";
+
+            document.getElementById("adminEmail").value =
+                "admin@keepnotes.com";
+
+            document.getElementById("adminPhone").value =
+                "";
+
+        }
+
+
+        /* ================= SECURITY ================= */
+
+        function changePassword() {
+
+            const newPassword =
+                prompt(
+                    "Enter your new administrator password:"
+                );
+
+
+            if (!newPassword) {
+                return;
+            }
+
+
+            if (newPassword.length < 6) {
+
+                alert(
+                    "Password must contain at least 6 characters."
+                );
+
+                return;
+            }
+
+
+            console.log(
+                "Password change requested."
+            );
+
+
+            alert(
+                "Password change request created."
+            );
+
+        }
+
+
+        function viewSessions() {
+
+            alert(
+                "Active sessions management will be connected to the backend later."
+            );
+
+        }
+
+
+        /* ================= NOTIFICATIONS ================= */
+
+        function saveNotifications() {
+
+            const preferences = {
+
+                newUser:
+                    document.getElementById(
+                        "newUserNotification"
+                    ).checked,
+
+                feedback:
+                    document.getElementById(
+                        "feedbackNotification"
+                    ).checked,
+
+                failedLogin:
+                    document.getElementById(
+                        "failedLoginNotification"
+                    ).checked,
+
+                system:
+                    document.getElementById(
+                        "systemNotification"
+                    ).checked
+
+            };
+
+
+            console.log(
+                "Notification preferences:",
+                preferences
+            );
+
+
+            alert(
+                "Notification preferences saved."
+            );
+
+        }
+
+
+        /* ================= APPEARANCE ================= */
+
+        function saveAppearance() {
+
+            const settings = {
+
+                theme:
+                    document.getElementById(
+                        "themeSelect"
+                    ).value,
+
+                sidebar:
+                    document.getElementById(
+                        "sidebarMode"
+                    ).value,
+
+                notifications:
+                    document.getElementById(
+                        "showNotification"
+                    ).checked
+
+            };
+
+
+            console.log(
+                "Appearance settings:",
+                settings
+            );
+
+
+            alert(
+                "Appearance settings saved."
+            );
+
+        }
+
+
+        function resetAppearance() {
+
+            document.getElementById(
+                "themeSelect"
+            ).value = "light";
+
+
+            document.getElementById(
+                "sidebarMode"
+            ).value = "expanded";
+
+
+            document.getElementById(
+                "showNotification"
+            ).checked = true;
+
+        }
+
+
+        /* ================= SYSTEM ================= */
+
+        function saveSystemSettings() {
+
+            const settings = {
+
+                applicationName:
+                    document.getElementById(
+                        "applicationName"
+                    ).value,
+
+                environment:
+                    document.getElementById(
+                        "environment"
+                    ).value,
+
+                allowRegistration:
+                    document.getElementById(
+                        "allowRegistration"
+                    ).checked,
+
+                maintenanceMode:
+                    document.getElementById(
+                        "maintenanceMode"
+                    ).checked
+
+            };
+
+
+            console.log(
+                "System settings:",
+                settings
+            );
+
+
+            if (settings.maintenanceMode) {
+
+                const confirmMaintenance =
+                    confirm(
+                        "Maintenance Mode is enabled. Users may not be able to access the system.\n\nContinue?"
+                    );
+
+
+                if (!confirmMaintenance) {
+
+                    document.getElementById(
+                        "maintenanceMode"
+                    ).checked = false;
+
+                    return;
+
+                }
+
+            }
+
+
+            alert(
+                "System settings saved."
+            );
+
+        }
+
+
+        /* ================= DANGER ZONE ================= */
+
+        function clearCache() {
+
+            const confirmed =
+                confirm(
+                    "Are you sure you want to clear the system cache?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            console.log(
+                "Clear cache request."
+            );
+
+
+            alert(
+                "System cache cleared successfully."
+            );
+
+        }
+
+
+        /* ================= GLOBAL SEARCH ================= */
+
+        document
+            .getElementById("globalSearch")
+            .addEventListener("input", function() {
+
+                const value =
+                    this.value.toLowerCase().trim();
+
+
+                if (!value) {
+                    return;
+                }
+
+
+                const allText =
+                    document.body.innerText.toLowerCase();
+
+
+                if (!allText.includes(value)) {
+
+                    console.log(
+                        "No matching setting found."
+                    );
+
+                }
+
+            });
+
+
+        /* ================= FUTURE API ================= */
+
+        /*
+         * These settings are currently frontend-only.
+         *
+         * Later they can be connected to APIs such as:
+         *
+         * GET    /api/admin/settings
+         * PUT    /api/admin/settings/profile
+         * PUT    /api/admin/settings/security
+         * PUT    /api/admin/settings/notifications
+         * PUT    /api/admin/settings/appearance
+         * PUT    /api/admin/settings/system
+         *
+         * The data can then be stored in MongoDB.
+         */
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Keep Notes</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        .login-container {
+            width: 900px;
+            min-height: 540px;
+            display: flex;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        /* LEFT SIDE */
+
+        .login-left {
+            width: 45%;
+            background: #f4b400;
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            border-radius: 14px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #f4b400;
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .login-left p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #3c4043;
+        }
+
+        .admin-badge {
+            margin-top: 35px;
+            display: inline-block;
+            width: fit-content;
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* RIGHT SIDE */
+
+        .login-right {
+            width: 55%;
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #5f6368;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .input-box input:focus {
+            border-color: #f4b400;
+            box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.15);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #5f6368;
+            font-size: 14px;
+            user-select: none;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #f4b400;
+            color: #202124;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 5px;
+        }
+
+        .login-button:hover {
+            background: #d99d00;
+            transform: translateY(-1px);
+        }
+
+        .message {
+            display: none;
+            margin-bottom: 18px;
+            padding: 11px 14px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .message.error {
+            display: block;
+            background: #fce8e6;
+            color: #c5221f;
+        }
+
+        .message.success {
+            display: block;
+            background: #e6f4ea;
+            color: #137333;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #80868b;
+        }
+
+        .footer-text a {
+            color: #9b7100;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 750px) {
+
+            .login-container {
+                width: 92%;
+                flex-direction: column;
+            }
+
+            .login-left,
+            .login-right {
+                width: 100%;
+            }
+
+            .login-left {
+                padding: 30px;
+            }
+
+            .login-right {
+                padding: 35px 30px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- LEFT SECTION -->
+
+        <div class="login-left">
+
+            <div class="logo">
+                K
+            </div>
+
+            <h1>Keep Notes</h1>
+
+            <p>
+                Welcome to the Keep Notes Admin Panel.
+                Manage users, monitor activities, review feedback
+                and control your application from one place.
+            </p>
+
+            <div class="admin-badge">
+                🔐 Administrator Access
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div class="login-right">
+
+            <h2>Admin Login</h2>
+
+            <p class="subtitle">
+                Sign in to access the administration panel.
+            </p>
+
+
+            <!-- MESSAGE -->
+
+            <div id="errorMessage" class="message"></div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="adminLoginForm">
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Admin Email
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter admin email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-box">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter password"
+                            required
+                        >
+
+                        <span
+                            class="toggle-password"
+                            onclick="togglePassword()"
+                            id="toggleText"
+                        >
+                            Show
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="login-button"
+                >
+                    Login to Admin Panel
+                </button>
+
+            </form>
+
+
+            <div class="footer-text">
+                Need an admin account? <a href="/admin/admin-signup.html">Sign up</a>
+                <br>
+                © 2026 Keep Notes. Admin Panel.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // SHOW / HIDE PASSWORD
+
+        function togglePassword() {
+
+            const password =
+                document.getElementById("password");
+
+            const toggleText =
+                document.getElementById("toggleText");
+
+
+            if (password.type === "password") {
+
+                password.type = "text";
+
+                toggleText.textContent = "Hide";
+
+            } else {
+
+                password.type = "password";
+
+                toggleText.textContent = "Show";
+
+            }
+
+        }
+
+
+        // ADMIN LOGIN
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const form =
+                    document.getElementById("adminLoginForm");
+
+                const emailInput =
+                    document.getElementById("email");
+
+                const passwordInput =
+                    document.getElementById("password");
+
+                const message =
+                    document.getElementById("errorMessage");
+
+
+                form.addEventListener(
+                    "submit",
+                    async function (event) {
+
+                        event.preventDefault();
+
+
+                        console.log(
+                            "Login button clicked"
+                        );
+
+
+                        const email =
+                            emailInput.value.trim();
+
+                        const password =
+                            passwordInput.value;
+
+
+                        // VALIDATION
+
+                        if (!email || !password) {
+
+                            message.textContent =
+                                "Please enter email and password.";
+
+                            message.className =
+                                "message error";
+
+                            return;
+                        }
+
+
+                        try {
+
+                            console.log(
+                                "Sending login request..."
+                            );
+
+
+                            // CALL ADMIN LOGIN API
+
+                            const response =
+                                await fetch(
+                                    "/admin/login",
+                                    {
+                                        method: "POST",
+
+                                        headers: {
+                                            "Content-Type":
+                                                "application/json"
+                                        },
+
+                                        body: JSON.stringify({
+                                            email: email,
+                                            password: password
+                                        })
+                                    }
+                                );
+
+
+                            console.log(
+                                "Response status:",
+                                response.status
+                            );
+
+
+                            const data =
+                                await response.json();
+
+
+                            console.log(
+                                "Server response:",
+                                data
+                            );
+
+
+                            // SUCCESS
+
+                            if (data.success) {
+
+                                message.textContent =
+                                    "Login successful!";
+
+                                message.className =
+                                    "message success";
+
+
+                                // SAVE ADMIN DATA
+
+                                localStorage.setItem(
+                                    "admin",
+                                    JSON.stringify(
+                                        data.admin
+                                    )
+                                );
+
+
+                                // REDIRECT
+
+                                setTimeout(
+                                    function () {
+
+                                        window.location.href =
+                                            "/admin/dashboard.html";
+
+                                    },
+                                    1000
+                                );
+
+
+                            } else {
+
+                                // LOGIN FAILED
+
+                                message.textContent =
+                                    data.message ||
+                                    "Invalid admin email or password.";
+
+                                message.className =
+                                    "message error";
+
+                            }
+
+                        } catch (error) {
+
+                            console.error(
+                                "Admin Login Error:",
+                                error
+                            );
+
+
+                            message.textContent =
+                                "Cannot connect to server.";
+
+                            message.className =
+                                "message error";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

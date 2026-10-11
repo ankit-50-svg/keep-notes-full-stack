@@ -1,0 +1,1380 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deleted Users | Keep Notes Admin</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        /* ================= SIDEBAR ================= */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid #e7e7e7;
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px;
+            margin-bottom: 28px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: #f4b400;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .admin-badge {
+            font-size: 9px;
+            background: #202124;
+            color: #ffffff;
+            padding: 3px 6px;
+            border-radius: 4px;
+            margin-left: 2px;
+            letter-spacing: .5px;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9aa0a6;
+            text-transform: uppercase;
+            padding: 0 12px;
+            margin: 12px 0 8px;
+            letter-spacing: .7px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #5f6368;
+            padding: 11px 13px;
+            border-radius: 9px;
+            margin-bottom: 3px;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .menu-item:hover {
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        .menu-item.active {
+            background: #fff4cc;
+            color: #202124;
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        /* ================= MAIN ================= */
+
+        .main {
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        /* ================= TOPBAR ================= */
+
+        .topbar {
+            height: 72px;
+            background: #ffffff;
+            border-bottom: 1px solid #e7e7e7;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 900;
+        }
+
+        .search-box {
+            width: 360px;
+            height: 42px;
+            background: #f8f9fa;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 10px;
+        }
+
+        .search-box span {
+            color: #9aa0a6;
+            font-size: 17px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14px;
+            color: #202124;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff4cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b27c00;
+            font-weight: bold;
+        }
+
+        .profile-info {
+            line-height: 1.3;
+        }
+
+        .profile-name {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-role {
+            font-size: 11px;
+            color: #9aa0a6;
+        }
+
+        /* ================= CONTENT ================= */
+
+        .content {
+            padding: 30px 32px 45px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border: 1px solid #dadce0;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #202124;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #f8f9fa;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid #e9e9e9;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #fff4cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+        }
+
+        .stat-number {
+            font-size: 27px;
+            font-weight: 700;
+            margin-top: 13px;
+        }
+
+        .stat-info {
+            font-size: 11px;
+            color: #9aa0a6;
+            margin-top: 5px;
+        }
+
+        /* ================= MAIN CARD ================= */
+
+        .card {
+            background: #ffffff;
+            border: 1px solid #e9e9e9;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .03);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 22px;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: #8a8f98;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* ================= FILTERS ================= */
+
+        .filters {
+            padding: 16px 22px;
+            background: #fcfcfc;
+            border-bottom: 1px solid #eeeeee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-search {
+            width: 280px;
+            height: 38px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 0 12px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .filter-select {
+            height: 38px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 0 11px;
+            background: #ffffff;
+            font-size: 13px;
+            color: #202124;
+            outline: none;
+        }
+
+        .clear-btn {
+            height: 38px;
+            padding: 0 14px;
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #5f6368;
+        }
+
+        .clear-btn:hover {
+            background: #f8f9fa;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            padding: 14px 18px;
+            background: #fafafa;
+            border-bottom: 1px solid #eeeeee;
+            color: #6b7280;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: #fffdf5;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #fff4cc;
+            color: #b27c00;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .user-name {
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .user-email {
+            color: #8a8f98;
+            font-size: 11px;
+        }
+
+        .reason-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: #f1f3f4;
+            color: #5f6368;
+            font-size: 11px;
+        }
+
+        .date-text {
+            color: #5f6368;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            height: 32px;
+            padding: 0 10px;
+            border-radius: 7px;
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .restore-btn {
+            color: #18794e;
+            border-color: #b7dfc9;
+            background: #f3fbf6;
+        }
+
+        .restore-btn:hover {
+            background: #e6f6ec;
+        }
+
+        .delete-btn {
+            color: #c5221f;
+            border-color: #f1b7b5;
+            background: #fff7f7;
+        }
+
+        .delete-btn:hover {
+            background: #ffebeb;
+        }
+
+        /* ================= EMPTY STATE ================= */
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+            display: none;
+        }
+
+        .empty-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #fff4cc;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            color: #8a8f98;
+            font-size: 13px;
+        }
+
+        /* ================= PAGINATION ================= */
+
+        .pagination {
+            padding: 16px 22px;
+            border-top: 1px solid #eeeeee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pagination-info {
+            color: #8a8f98;
+            font-size: 12px;
+        }
+
+        .page-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .page-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #dadce0;
+            background: #ffffff;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .page-btn.active {
+            background: #f4b400;
+            border-color: #f4b400;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .page-btn:hover:not(.active) {
+            background: #f8f9fa;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1150px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 9px;
+            }
+
+            .brand-name,
+            .admin-badge,
+            .sidebar-title,
+            .menu-item span:not(.menu-icon) {
+                display: none;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .menu-item {
+                justify-content: center;
+                padding: 12px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .search-box {
+                width: 220px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .content {
+                padding: 25px 20px 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                height: 65px;
+            }
+
+            .search-box {
+                width: 150px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .filters {
+                align-items: stretch;
+            }
+
+            .filter-search,
+            .filter-select,
+            .clear-btn {
+                width: 100%;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">K</div>
+            <div class="brand-name">Keep Notes</div>
+            <div class="admin-badge">ADMIN</div>
+        </div>
+
+        <div class="sidebar-title">Overview</div>
+
+        <a href="/admin/dashboard.html" class="menu-item">
+            <span class="menu-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/admin/manage.html" class="menu-item">
+            <span class="menu-icon">👥</span>
+            <span>Manage Users</span>
+        </a>
+
+        <a href="/admin/loginactivity.html" class="menu-item">
+            <span class="menu-icon">↪</span>
+            <span>Login Activity</span>
+        </a>
+
+        <a href="/admin/feedback.html" class="menu-item">
+            <span class="menu-icon">💬</span>
+            <span>Feedback</span>
+        </a>
+
+        <div class="sidebar-title">Management</div>
+
+        <a href="/admin/deleted-users.html" class="menu-item active">
+            <span class="menu-icon">🗑</span>
+            <span>Deleted Users</span>
+        </a>
+
+        <a href="/admin/settings.html" class="menu-item">
+            <span class="menu-icon">⚙</span>
+            <span>Settings</span>
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="../index.html" class="menu-item">
+                <span class="menu-icon">↗</span>
+                <span>View Website</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="globalSearch"
+                    placeholder="Search users..."
+                >
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification" title="Notifications">
+                    🔔
+                </button>
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="profile-name">
+                            Administrator
+                        </div>
+
+                        <div class="profile-role">
+                            Admin
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <section class="content">
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+                    <h1 class="page-title">
+                        Deleted Users
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Review, restore, or permanently delete user accounts.
+                    </p>
+                </div>
+
+                <a href="/admin/manage.html" class="back-btn">
+                    ← Manage Users
+                </a>
+
+            </div>
+
+
+            <!-- ================= STATS ================= -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-label">
+                            Deleted Users
+                        </div>
+
+                        <div class="stat-icon">
+                            🗑
+                        </div>
+                    </div>
+
+                    <div class="stat-number" id="deletedUsersCount">
+                        0
+                    </div>
+
+                    <div class="stat-info">
+                        Currently in deleted list
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-label">
+                            Deleted Today
+                        </div>
+
+                        <div class="stat-icon">
+                            📅
+                        </div>
+                    </div>
+
+                    <div class="stat-number" id="deletedTodayCount">
+                        0
+                    </div>
+
+                    <div class="stat-info">
+                        Accounts deleted today
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-label">
+                            Restored Users
+                        </div>
+
+                        <div class="stat-icon">
+                            ↩
+                        </div>
+                    </div>
+
+                    <div class="stat-number" id="restoredCount">
+                        0
+                    </div>
+
+                    <div class="stat-info">
+                        Restored from deleted list
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+                        <div class="stat-label">
+                            Permanent Deletes
+                        </div>
+
+                        <div class="stat-icon">
+                            ⚠
+                        </div>
+                    </div>
+
+                    <div class="stat-number" id="permanentDeleteCount">
+                        0
+                    </div>
+
+                    <div class="stat-info">
+                        Permanently removed accounts
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= DELETED USERS CARD ================= -->
+
+            <div class="card">
+
+                <div class="card-header">
+
+                    <div>
+                        <div class="card-title">
+                            Deleted User Accounts
+                        </div>
+
+                        <div class="card-description">
+                            Users moved to the deleted account section.
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="userSearch"
+                        class="filter-search"
+                        placeholder="Search by name or email..."
+                    >
+
+                    <select id="reasonFilter" class="filter-select">
+                        <option value="all">
+                            All Reasons
+                        </option>
+                        <option value="user">
+                            User Deleted Account
+                        </option>
+                        <option value="admin">
+                            Deleted by Admin
+                        </option>
+                        <option value="inactive">
+                            Inactive Account
+                        </option>
+                    </select>
+
+                    <select id="dateFilter" class="filter-select">
+                        <option value="all">
+                            All Dates
+                        </option>
+                        <option value="today">
+                            Today
+                        </option>
+                        <option value="7">
+                            Last 7 Days
+                        </option>
+                        <option value="30">
+                            Last 30 Days
+                        </option>
+                    </select>
+
+                    <button class="clear-btn" id="clearFilters">
+                        Clear Filters
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Deleted Reason</th>
+                                <th>Deleted Date</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="deletedUsersTable">
+
+                            <!-- Example rows.
+                                 Replace with API data later. -->
+
+                            <tr>
+
+                                <td>
+                                    <div class="user-cell">
+
+                                        <div class="user-avatar">
+                                            RK
+                                        </div>
+
+                                        <div>
+                                            <div class="user-name">
+                                                Rahul Kumar
+                                            </div>
+
+                                            <div class="user-email">
+                                                rahul@example.com
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="reason-badge">
+                                        User Deleted Account
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        20 Sep 2026, 10:35 AM
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        18 Sep 2026, 08:20 PM
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <button
+                                            class="action-btn restore-btn"
+                                            onclick="restoreUser('user001')"
+                                        >
+                                            Restore
+                                        </button>
+
+                                        <button
+                                            class="action-btn delete-btn"
+                                            onclick="permanentDeleteUser('user001')"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    <div class="user-cell">
+
+                                        <div class="user-avatar">
+                                            AS
+                                        </div>
+
+                                        <div>
+                                            <div class="user-name">
+                                                Amit Shah
+                                            </div>
+
+                                            <div class="user-email">
+                                                amit@example.com
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="reason-badge">
+                                        Deleted by Admin
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        19 Sep 2026, 04:15 PM
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="date-text">
+                                        15 Sep 2026, 09:40 AM
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <button
+                                            class="action-btn restore-btn"
+                                            onclick="restoreUser('user002')"
+                                        >
+                                            Restore
+                                        </button>
+
+                                        <button
+                                            class="action-btn delete-btn"
+                                            onclick="permanentDeleteUser('user002')"
+                                        >
+                                            Delete
+                                        </button>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- EMPTY STATE -->
+
+                    <div class="empty-state" id="emptyState">
+
+                        <div class="empty-icon">
+                            🗑
+                        </div>
+
+                        <h3>
+                            No deleted users found
+                        </h3>
+
+                        <p>
+                            Deleted accounts will appear here.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PAGINATION -->
+
+                <div class="pagination">
+
+                    <div class="pagination-info">
+                        Showing 1–2 of 2 deleted users
+                    </div>
+
+                    <div class="page-buttons">
+
+                        <button class="page-btn">
+                            ‹
+                        </button>
+
+                        <button class="page-btn active">
+                            1
+                        </button>
+
+                        <button class="page-btn">
+                            ›
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        /*
+         * Restore User
+         *
+         * Currently frontend only.
+         * Later connect this function with:
+         *
+         * PATCH /api/admin/users/:id/restore
+         */
+
+        function restoreUser(userId) {
+
+            const confirmRestore = confirm(
+                "Are you sure you want to restore this user?"
+            );
+
+            if (!confirmRestore) {
+                return;
+            }
+
+            console.log("Restore user:", userId);
+
+            alert(
+                "Restore request created for user: " + userId
+            );
+
+            // Later:
+            // fetch(`/api/admin/users/${userId}/restore`, {
+            //     method: "PATCH"
+            // });
+
+        }
+
+
+        /*
+         * Permanently Delete User
+         *
+         * This action should be connected to backend later.
+         */
+
+        function permanentDeleteUser(userId) {
+
+            const confirmDelete = confirm(
+                "WARNING!\n\n" +
+                "This will permanently delete the user account.\n" +
+                "This action cannot be undone.\n\n" +
+                "Do you want to continue?"
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            console.log(
+                "Permanent delete user:",
+                userId
+            );
+
+            alert(
+                "Permanent delete request created for user: " +
+                userId
+            );
+
+            // Later:
+            // fetch(`/api/admin/users/${userId}/permanent`, {
+            //     method: "DELETE"
+            // });
+
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        const userSearch =
+            document.getElementById("userSearch");
+
+        userSearch.addEventListener("input", function () {
+
+            const searchValue =
+                this.value.toLowerCase().trim();
+
+            const rows =
+                document.querySelectorAll(
+                    "#deletedUsersTable tr"
+                );
+
+            rows.forEach(function (row) {
+
+                const text =
+                    row.textContent.toLowerCase();
+
+                row.style.display =
+                    text.includes(searchValue)
+                        ? ""
+                        : "none";
+
+            });
+
+        });
+
+
+        /* ================= CLEAR FILTERS ================= */
+
+        document
+            .getElementById("clearFilters")
+            .addEventListener("click", function () {
+
+                document.getElementById("userSearch").value = "";
+                document.getElementById("reasonFilter").value = "all";
+                document.getElementById("dateFilter").value = "all";
+
+                const rows =
+                    document.querySelectorAll(
+                        "#deletedUsersTable tr"
+                    );
+
+                rows.forEach(function (row) {
+                    row.style.display = "";
+                });
+
+            });
+
+
+        /* ================= FILTER PLACEHOLDER ================= */
+
+        document
+            .getElementById("reasonFilter")
+            .addEventListener("change", function () {
+
+                console.log(
+                    "Reason filter:",
+                    this.value
+                );
+
+                // Backend/API filtering can be added later.
+            });
+
+
+        document
+            .getElementById("dateFilter")
+            .addEventListener("change", function () {
+
+                console.log(
+                    "Date filter:",
+                    this.value
+                );
+
+                // Backend/API filtering can be added later.
+            });
+
+
+        /* ================= API PLACEHOLDER ================= */
+
+        /*
+         * Future API:
+         *
+         * GET /api/admin/deleted-users
+         *
+         * Example response:
+         *
+         * [
+         *   {
+         *      "id": "user001",
+         *      "name": "Rahul Kumar",
+         *      "email": "rahul@example.com",
+         *      "reason": "User Deleted Account",
+         *      "deletedAt": "2026-09-20",
+         *      "lastLogin": "2026-09-18"
+         *   }
+         * ]
+         *
+         * After backend connection,
+         * remove the demo rows and generate
+         * the rows dynamically using JavaScript.
+         */
+
+
+        /* ================= GLOBAL SEARCH ================= */
+
+        document
+            .getElementById("globalSearch")
+            .addEventListener("input", function () {
+
+                const value =
+                    this.value.toLowerCase().trim();
+
+                const rows =
+                    document.querySelectorAll(
+                        "#deletedUsersTable tr"
+                    );
+
+                rows.forEach(function (row) {
+
+                    const text =
+                        row.textContent.toLowerCase();
+
+                    row.style.display =
+                        text.includes(value)
+                            ? ""
+                            : "none";
+
+                });
+
+            });
+
+    </script>
+
+</body>
+</html>
+```

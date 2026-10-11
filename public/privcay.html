@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* =====================================================
+           HERO
+           ===================================================== */
+        .privacy-hero {
+            padding: 105px 20px 80px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 10%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 35%),
+                linear-gradient(180deg,
+                    #fffdf5,
+                    #ffffff);
+        }
+        .privacy-hero-container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .privacy-hero h1 {
+            margin: 15px 0 20px;
+            font-size:
+                clamp(42px, 6vw, 65px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+        .privacy-hero h1 span {
+            color: #c58a00;
+        }
+        .privacy-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        /* =====================================================
+           MAIN SECTION
+           ===================================================== */
+        .privacy-section {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+        .privacy-container {
+            width: min(92%, 1100px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 65px;
+            align-items: start;
+        }
+        /* =====================================================
+           SIDEBAR
+           ===================================================== */
+        .privacy-sidebar {
+            position: sticky;
+            top: 30px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .sidebar-title {
+            margin-bottom: 15px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .privacy-sidebar a {
+            display: block;
+            padding: 8px 0;
+            color: var(--text-light);
+            font-size: 10px;
+            line-height: 1.4;
+            transition: 0.2s ease;
+        }
+        .privacy-sidebar a:hover {
+            padding-left: 4px;
+            color: #b27b00;
+        }
+        /* =====================================================
+           CONTENT
+           ===================================================== */
+        .privacy-content {
+            max-width: 760px;
+        }
+        .privacy-intro {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 55px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            background: #fffaf0;
+        }
+        .intro-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: #fff0b8;
+            font-size: 18px;
+        }
+        .privacy-intro strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+        .privacy-intro p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+        /* =====================================================
+           SECTIONS
+           ===================================================== */
+        .privacy-content section {
+            scroll-margin-top: 30px;
+            padding-bottom: 45px;
+            margin-bottom: 45px;
+            border-bottom: 1px solid #eeeeee;
+        }
+        .privacy-content section:last-of-type {
+            border-bottom: 0;
+        }
+        .privacy-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 24px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+        .privacy-content h2 {
+            margin-bottom: 17px;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+        .privacy-content h3 {
+            margin: 22px 0 10px;
+            font-size: 14px;
+        }
+        .privacy-content p {
+            margin-bottom: 14px;
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.85;
+        }
+        .privacy-content ul {
+            margin: 15px 0 20px;
+            padding-left: 22px;
+        }
+        .privacy-content li {
+            margin-bottom: 9px;
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        /* =====================================================
+           HIGHLIGHT
+           ===================================================== */
+        .privacy-highlight {
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid #f6d365;
+            border-radius: 10px;
+            background: #fffaf0;
+        }
+        .privacy-highlight strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #9b7100;
+            font-size: 12px;
+        }
+        .privacy-highlight p {
+            margin: 0;
+            font-size: 11px;
+        }
+        /* =====================================================
+           WARNING
+           ===================================================== */
+        .privacy-warning {
+            margin-top: 25px;
+            padding: 18px 20px;
+            border: 1px solid #f6d365;
+            border-radius: 10px;
+            background: #fffaf0;
+        }
+        .privacy-warning strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #9b7100;
+            font-size: 12px;
+        }
+        .privacy-warning p {
+            margin: 0;
+            font-size: 11px;
+        }
+        /* =====================================================
+           SECURITY CARDS
+           ===================================================== */
+        .security-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(3, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+        .security-card {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fafafa;
+        }
+        .security-card>span {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .security-card strong {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 11px;
+        }
+        .security-card p {
+            margin: 0;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+        /* =====================================================
+           CONTACT
+           ===================================================== */
+        .contact-box {
+            margin-top: 25px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+        .contact-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .contact-box p {
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+        .contact-box a {
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        /* =====================================================
+           FINAL
+           ===================================================== */
+        .privacy-final {
+            margin-top: 20px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            background:
+                linear-gradient(135deg,
+                    #fffaf0,
+                    #fffdf5);
+        }
+        .final-icon {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #202124;
+            font-weight: 800;
+        }
+        .privacy-final h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+        .privacy-final p {
+            margin: 0;
+            font-size: 11px;
+        }
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 850px) {
+            .privacy-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .privacy-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 20px;
+            }
+            .sidebar-title {
+                grid-column: 1 / -1;
+            }
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .privacy-hero {
+                padding: 75px 20px;
+            }
+            .privacy-hero h1 {
+                font-size: 42px;
+                letter-spacing: -2px;
+            }
+            .privacy-section {
+                padding: 65px 0;
+            }
+            .privacy-sidebar {
+                grid-template-columns: 1fr;
+            }
+            .privacy-intro {
+                padding: 20px;
+            }
+            .privacy-content h2 {
+                font-size: 21px;
+            }
+            .privacy-content p,
+            .privacy-content li {
+                font-size: 12px;
+            }
+            .privacy-final {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =====================================================
+         MAIN
+         ===================================================== -->
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="privacy-hero">
+            <div class="privacy-hero-container">
+                <span class="section-label">
+                    PRIVACY & SECURITY
+                </span>
+                <h1>
+                    Privacy
+                    <span>Policy</span>
+                </h1>
+                <p>
+                    Learn how Keep Notes collects, uses,
+                    protects and manages your information.
+                </p>
+            </div>
+        </section>
+        <!-- ================= CONTENT ================= -->
+        <section class="privacy-section">
+            <div class="privacy-container">
+                <!-- SIDEBAR -->
+                <aside class="privacy-sidebar">
+                    <div class="sidebar-title">
+                        On this page
+                    </div>
+                    <a href="#introduction">
+                        1. Introduction
+                    </a>
+                    <a href="#information">
+                        2. Information We Collect
+                    </a>
+                    <a href="#usage">
+                        3. How We Use Information
+                    </a>
+                    <a href="#notes">
+                        4. Your Notes
+                    </a>
+                    <a href="#storage">
+                        5. Data Storage
+                    </a>
+                    <a href="#security">
+                        6. Data Security
+                    </a>
+                    <a href="#cookies">
+                        7. Cookies
+                    </a>
+                    <a href="#sharing">
+                        8. Information Sharing
+                    </a>
+                    <a href="#rights">
+                        9. Your Rights
+                    </a>
+                    <a href="#children">
+                        10. Children's Privacy
+                    </a>
+                    <a href="#changes">
+                        11. Policy Changes
+                    </a>
+                    <a href="#contact">
+                        12. Contact Us
+                    </a>
+                </aside>
+                <!-- CONTENT -->
+                <article class="privacy-content">
+                    <!-- INTRO -->
+                    <div class="privacy-intro">
+                        <div class="intro-icon">
+                            🔒
+                        </div>
+                        <div>
+                            <strong>
+                                Your privacy matters.
+                            </strong>
+                            <p>
+                                Keep Notes is designed to help you
+                                organize your personal notes while
+                                keeping your account information
+                                protected.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 01 -->
+                    <section id="introduction">
+                        <span class="privacy-number">
+                            01
+                        </span>
+                        <h2>
+                            Introduction
+                        </h2>
+                        <p>
+                            Welcome to Keep Notes. This Privacy Policy
+                            explains how information may be collected,
+                            used, stored, and protected when you use
+                            our website and application.
+                        </p>
+                        <p>
+                            By creating an account or using Keep Notes,
+                            you acknowledge that you have read and
+                            understood this Privacy Policy.
+                        </p>
+                    </section>
+                    <!-- 02 -->
+                    <section id="information">
+                        <span class="privacy-number">
+                            02
+                        </span>
+                        <h2>
+                            Information We Collect
+                        </h2>
+                        <p>
+                            When you use Keep Notes, we may collect
+                            information necessary to provide the
+                            service.
+                        </p>
+                        <h3>
+                            Account Information
+                        </h3>
+                        <ul>
+                            <li>
+                                Name
+                            </li>
+                            <li>
+                                Email address
+                            </li>
+                            <li>
+                                Account password
+                            </li>
+                        </ul>
+                        <h3>
+                            Note Information
+                        </h3>
+                        <p>
+                            We may store the notes, titles, descriptions,
+                            categories, tags, and other information that
+                            you intentionally save in your account.
+                        </p>
+                        <h3>
+                            Technical Information
+                        </h3>
+                        <p>
+                            Depending on the application's configuration,
+                            technical information such as browser type,
+                            device information, IP address, and basic
+                            usage information may be collected.
+                        </p>
+                    </section>
+                    <!-- 03 -->
+                    <section id="usage">
+                        <span class="privacy-number">
+                            03
+                        </span>
+                        <h2>
+                            How We Use Information
+                        </h2>
+                        <p>
+                            Information may be used to:
+                        </p>
+                        <ul>
+                            <li>
+                                Create and manage your account.
+                            </li>
+                            <li>
+                                Authenticate your login.
+                            </li>
+                            <li>
+                                Save and display your notes.
+                            </li>
+                            <li>
+                                Provide search and organization features.
+                            </li>
+                            <li>
+                                Improve application performance.
+                            </li>
+                            <li>
+                                Detect security problems and misuse.
+                            </li>
+                            <li>
+                                Respond to support requests.
+                            </li>
+                        </ul>
+                        <div class="privacy-highlight">
+                            <strong>
+                                We do not sell your personal notes.
+                            </strong>
+                            <p>
+                                Your notes are intended to remain associated
+                                with your Keep Notes account and are not
+                                intended to be sold as personal data.
+                            </p>
+                        </div>
+                    </section>
+                    <!-- 04 -->
+                    <section id="notes">
+                        <span class="privacy-number">
+                            04
+                        </span>
+                        <h2>
+                            Your Notes
+                        </h2>
+                        <p>
+                            The notes you create belong to you.
+                            You are responsible for the information
+                            you choose to store in Keep Notes.
+                        </p>
+                        <p>
+                            You should avoid storing highly sensitive
+                            information such as passwords, banking
+                            credentials, authentication codes, or
+                            confidential information that you do not
+                            want stored online.
+                        </p>
+                        <div class="privacy-warning">
+                            <strong>
+                                Security Recommendation
+                            </strong>
+                            <p>
+                                Keep Notes should not be treated as a
+                                password manager or secure vault for
+                                highly sensitive credentials.
+                            </p>
+                        </div>
+                    </section>
+                    <!-- 05 -->
+                    <section id="storage">
+                        <span class="privacy-number">
+                            05
+                        </span>
+                        <h2>
+                            Data Storage
+                        </h2>
+                        <p>
+                            Keep Notes uses a database system to store
+                            account and application data.
+                        </p>
+                        <p>
+                            In this project, MongoDB is used as the
+                            database technology. Information submitted
+                            through the application may be stored in
+                            the application's MongoDB database.
+                        </p>
+                        <p>
+                            Data retention may depend on account status,
+                            application requirements, backups, and
+                            applicable policies.
+                        </p>
+                    </section>
+                    <!-- 06 -->
+                    <section id="security">
+                        <span class="privacy-number">
+                            06
+                        </span>
+                        <h2>
+                            Data Security
+                        </h2>
+                        <p>
+                            We take reasonable measures to protect
+                            information from unauthorized access,
+                            modification, disclosure, or destruction.
+                        </p>
+                        <div class="security-grid">
+                            <div class="security-card">
+                                <span>🔐</span>
+                                <strong>
+                                    Account Protection
+                                </strong>
+                                <p>
+                                    Login authentication helps protect
+                                    access to your account.
+                                </p>
+                            </div>
+                            <div class="security-card">
+                                <span>🛡️</span>
+                                <strong>
+                                    Access Control
+                                </strong>
+                                <p>
+                                    Application access is designed to
+                                    restrict users to their own data.
+                                </p>
+                            </div>
+                            <div class="security-card">
+                                <span>☁️</span>
+                                <strong>
+                                    Database
+                                </strong>
+                                <p>
+                                    Application data is stored using
+                                    MongoDB.
+                                </p>
+                            </div>
+                        </div>
+                        <p>
+                            However, no internet-based system can
+                            guarantee complete security. You should
+                            also use a strong password and protect
+                            your login credentials.
+                        </p>
+                    </section>
+                    <!-- 07 -->
+                    <section id="cookies">
+                        <span class="privacy-number">
+                            07
+                        </span>
+                        <h2>
+                            Cookies
+                        </h2>
+                        <p>
+                            Keep Notes may use cookies or similar
+                            browser technologies for essential
+                            functionality such as authentication,
+                            sessions, preferences, and security.
+                        </p>
+                        <p>
+                            Cookies may help the application remember
+                            your session and provide a smoother
+                            experience.
+                        </p>
+                    </section>
+                    <!-- 08 -->
+                    <section id="sharing">
+                        <span class="privacy-number">
+                            08
+                        </span>
+                        <h2>
+                            Information Sharing
+                        </h2>
+                        <p>
+                            We do not intend to sell or rent your
+                            personal information.
+                        </p>
+                        <p>
+                            Information may be accessed or processed
+                            when reasonably necessary to:
+                        </p>
+                        <ul>
+                            <li>
+                                Provide and maintain the service.
+                            </li>
+                            <li>
+                                Maintain application security.
+                            </li>
+                            <li>
+                                Comply with applicable legal requirements.
+                            </li>
+                            <li>
+                                Investigate misuse or security incidents.
+                            </li>
+                        </ul>
+                    </section>
+                    <!-- 09 -->
+                    <section id="rights">
+                        <span class="privacy-number">
+                            09
+                        </span>
+                        <h2>
+                            Your Rights
+                        </h2>
+                        <p>
+                            Depending on applicable law, you may have
+                            rights regarding your personal information.
+                        </p>
+                        <ul>
+                            <li>
+                                Request access to your account information.
+                            </li>
+                            <li>
+                                Request correction of inaccurate information.
+                            </li>
+                            <li>
+                                Request deletion of your account or data.
+                            </li>
+                            <li>
+                                Ask questions about how your information
+                                is processed.
+                            </li>
+                        </ul>
+                        <p>
+                            To make a request, contact the Keep Notes
+                            support team.
+                        </p>
+                    </section>
+                    <!-- 10 -->
+                    <section id="children">
+                        <span class="privacy-number">
+                            10
+                        </span>
+                        <h2>
+                            Children's Privacy
+                        </h2>
+                        <p>
+                            Keep Notes is not intentionally designed to
+                            collect personal information from children
+                            without appropriate authorization.
+                        </p>
+                        <p>
+                            If you believe that a child has provided
+                            personal information without appropriate
+                            permission, please contact us so that the
+                            information can be reviewed.
+                        </p>
+                    </section>
+                    <!-- 11 -->
+                    <section id="changes">
+                        <span class="privacy-number">
+                            11
+                        </span>
+                        <h2>
+                            Changes to This Privacy Policy
+                        </h2>
+                        <p>
+                            This Privacy Policy may be updated when
+                            Keep Notes introduces new features,
+                            changes its data practices, or when
+                            applicable requirements change.
+                        </p>
+                        <p>
+                            The latest version will always display
+                            an updated date at the top of this page.
+                        </p>
+                    </section>
+                    <!-- 12 -->
+                    <section id="contact">
+                        <span class="privacy-number">
+                            12
+                        </span>
+                        <h2>
+                            Contact Us
+                        </h2>
+                        <p>
+                            If you have questions about this Privacy
+                            Policy or how your information is handled,
+                            please contact us.
+                        </p>
+                        <div class="contact-box">
+                            <strong>
+                                Keep Notes Support
+                            </strong>
+                            <p>
+                                Email:
+                                support@keepnotes.com
+                            </p>
+                            <a href="contact.html">
+                                Contact Support →
+                            </a>
+                        </div>
+                    </section>
+                    <!-- FINAL -->
+                    <div class="privacy-final">
+                        <div class="final-icon">
+                            ✓
+                        </div>
+                        <h3>
+                            Your privacy is important.
+                        </h3>
+                        <p>
+                            Keep Notes is built to make organizing
+                            your ideas simple while keeping your
+                            information protected.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
+    <script>
+        const menuBtn =
+            document.getElementById("menuBtn");
+        const navLinks =
+            document.querySelector(".nav-links");
+        const navButtons =
+            document.querySelector(".nav-buttons");
+        if (menuBtn) {
+            menuBtn.addEventListener("click", function () {
+                navLinks.classList.toggle("active");
+                navButtons.classList.toggle("active");
+            });
+        }
+    </script>
+</body>
+</html>

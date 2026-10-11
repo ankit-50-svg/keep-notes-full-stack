@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    ```
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login Activity | Keep Notes Admin</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        /* =====================================================
+       RESET
+    ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =====================================================
+       LAYOUT
+    ===================================================== */
+
+        .app {
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+       SIDEBAR
+    ===================================================== */
+
+        .sidebar {
+            position: fixed;
+
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 245px;
+
+            background: #ffffff;
+
+            border-right: 1px solid #e7e7e7;
+
+            padding: 22px 15px;
+
+            z-index: 100;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 5px 10px 28px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
+            background: #f4b400;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            box-shadow: 0 5px 15px rgba(244, 180, 0, 0.25);
+        }
+
+        .brand-text {
+            font-size: 21px;
+
+            font-weight: 700;
+        }
+
+        .admin-label {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            background: #202124;
+
+            color: white;
+
+            padding: 4px 7px;
+
+            border-radius: 6px;
+
+            margin-left: auto;
+        }
+
+
+        /* SIDEBAR TITLE */
+
+        .sidebar-title {
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #9aa0a6;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.8px;
+
+            padding: 0 12px;
+
+            margin: 12px 0 9px;
+        }
+
+
+        /* MENU */
+
+        .menu {
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 4px;
+        }
+
+        .menu-item {
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            border-radius: 10px;
+
+            color: #5f6368;
+
+            font-size: 14px;
+
+            transition: 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #fff8df;
+
+            color: #202124;
+        }
+
+        .menu-item.active {
+            background: #fff4cc;
+
+            color: #202124;
+
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 23px;
+
+            text-align: center;
+
+            font-size: 17px;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            position: absolute;
+
+            left: 15px;
+            right: 15px;
+
+            bottom: 18px;
+
+            border-top: 1px solid #eeeeee;
+
+            padding-top: 15px;
+        }
+
+
+        /* =====================================================
+       MAIN
+    ===================================================== */
+
+        .main {
+            margin-left: 245px;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+       TOPBAR
+    ===================================================== */
+
+        .topbar {
+            height: 72px;
+
+            background: rgba(255, 255, 255, 0.95);
+
+            border-bottom: 1px solid #e7e7e7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 32px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 50;
+        }
+
+
+        /* SEARCH */
+
+        .search-box {
+            width: 330px;
+
+            height: 40px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 13px;
+
+            gap: 9px;
+        }
+
+        .search-icon {
+            font-size: 15px;
+
+            color: #80868b;
+        }
+
+        .search-box input {
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            width: 100%;
+
+            font-size: 13px;
+        }
+
+
+        /* TOP RIGHT */
+
+        .top-right {
+            display: flex;
+
+            align-items: center;
+
+            gap: 17px;
+        }
+
+        .notification {
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            background: white;
+
+            cursor: pointer;
+
+            position: relative;
+        }
+
+        .notification::after {
+            content: "";
+
+            position: absolute;
+
+            width: 7px;
+            height: 7px;
+
+            background: #f4b400;
+
+            border-radius: 50%;
+
+            top: 7px;
+            right: 7px;
+
+            border: 2px solid white;
+        }
+
+
+        /* PROFILE */
+
+        .profile {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding-left: 15px;
+
+            border-left: 1px solid #eeeeee;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #202124;
+
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 700;
+        }
+
+        .profile-info strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .profile-info span {
+            display: block;
+
+            font-size: 11px;
+
+            color: #80868b;
+
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================
+       CONTENT
+    ===================================================== */
+
+        .content {
+            padding: 30px 32px 45px;
+        }
+
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-end;
+
+            margin-bottom: 27px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            margin-top: 7px;
+
+            color: #80868b;
+
+            font-size: 13px;
+        }
+
+        .date {
+            color: #80868b;
+
+            font-size: 12px;
+
+            background: white;
+
+            border: 1px solid #eeeeee;
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+        }
+
+
+        /* =====================================================
+       STAT CARDS
+    ===================================================== */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 17px;
+
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            min-height: 125px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.25s;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow: 0 9px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 70px;
+            height: 70px;
+
+            background: #fff7d6;
+
+            border-radius: 50%;
+
+            right: -25px;
+            bottom: -25px;
+        }
+
+        .stat-top {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+        }
+
+        .stat-card p {
+            color: #80868b;
+
+            font-size: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+
+            margin-top: 13px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #fff4cc;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        .growth {
+            font-size: 11px;
+
+            color: #188038;
+
+            margin-top: 8px;
+        }
+
+
+        /* =====================================================
+       CARD
+    ===================================================== */
+
+        .card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+
+            overflow: hidden;
+
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 19px 20px;
+
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .card-header h2 {
+            font-size: 16px;
+        }
+
+        .card-header span {
+            color: #9aa0a6;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+       FILTER AREA
+    ===================================================== */
+
+        .filters {
+            padding: 18px 20px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .filter-search {
+            flex: 1;
+
+            min-width: 220px;
+
+            height: 40px;
+
+            border: 1px solid #e4e4e4;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 12px;
+
+            gap: 8px;
+
+            background: #fafafa;
+        }
+
+        .filter-search span {
+            color: #9aa0a6;
+
+            font-size: 14px;
+        }
+
+        .filter-search input {
+            width: 100%;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            font-size: 12px;
+        }
+
+        .filter-select {
+            height: 40px;
+
+            border: 1px solid #e4e4e4;
+
+            border-radius: 9px;
+
+            padding: 0 12px;
+
+            background: #ffffff;
+
+            color: #5f6368;
+
+            font-size: 12px;
+
+            outline: none;
+
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            height: 40px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            padding: 0 15px;
+
+            background: #f4b400;
+
+            color: #202124;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #d99d00;
+        }
+
+
+        /* =====================================================
+       ACTIVITY TABLE
+    ===================================================== */
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 800px;
+        }
+
+        th {
+            background: #fafafa;
+
+            color: #9aa0a6;
+
+            font-size: 10px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.4px;
+
+            text-align: left;
+
+            padding: 13px 18px;
+        }
+
+        td {
+            padding: 15px 18px;
+
+            border-top: 1px solid #f1f1f1;
+
+            font-size: 12px;
+
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #fffdf5;
+        }
+
+
+        /* USER */
+
+        .user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+
+            border-radius: 50%;
+
+            background: #fff4cc;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 700;
+
+            font-size: 11px;
+
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-weight: 700;
+
+            display: block;
+
+            font-size: 12px;
+        }
+
+        .user-email {
+            font-size: 10px;
+
+            color: #9aa0a6;
+
+            margin-top: 3px;
+
+            display: block;
+        }
+
+
+        /* LOGIN TYPE */
+
+        .activity-type {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .activity-icon {
+            width: 30px;
+            height: 30px;
+
+            border-radius: 8px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #fff4cc;
+        }
+
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .status::before {
+            content: "";
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+        }
+
+        .status.success {
+            background: #e8f5e9;
+
+            color: #137333;
+        }
+
+        .status.success::before {
+            background: #34a853;
+        }
+
+        .status.logout {
+            background: #f1f3f4;
+
+            color: #5f6368;
+        }
+
+        .status.logout::before {
+            background: #80868b;
+        }
+
+        .status.failed {
+            background: #fce8e6;
+
+            color: #c5221f;
+        }
+
+        .status.failed::before {
+            background: #ea4335;
+        }
+
+
+        /* IP */
+
+        .ip-address {
+            font-family: monospace;
+
+            font-size: 11px;
+
+            color: #5f6368;
+        }
+
+
+        /* DATE/TIME */
+
+        .date-time strong {
+            display: block;
+
+            font-size: 11px;
+        }
+
+        .date-time span {
+            display: block;
+
+            color: #9aa0a6;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+        }
+
+
+        /* ACTION */
+
+        .details-btn {
+            border: 1px solid #eeeeee;
+
+            background: white;
+
+            color: #5f6368;
+
+            padding: 7px 10px;
+
+            border-radius: 7px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .details-btn:hover {
+            background: #fff4cc;
+
+            border-color: #f4b400;
+
+            color: #202124;
+        }
+
+
+        /* =====================================================
+       EMPTY STATE
+    ===================================================== */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 55px;
+            height: 55px;
+
+            margin: 0 auto 13px;
+
+            border-radius: 15px;
+
+            background: #fff4cc;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 15px;
+
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            color: #9aa0a6;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+       PAGINATION
+    ===================================================== */
+
+        .pagination {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 15px 20px;
+
+            border-top: 1px solid #f1f1f1;
+        }
+
+        .pagination-info {
+            color: #9aa0a6;
+
+            font-size: 11px;
+        }
+
+        .pagination-buttons {
+            display: flex;
+
+            gap: 5px;
+        }
+
+        .page-btn {
+            min-width: 31px;
+
+            height: 31px;
+
+            border: 1px solid #eeeeee;
+
+            background: white;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            color: #5f6368;
+        }
+
+        .page-btn:hover {
+            background: #fff4cc;
+        }
+
+        .page-btn.active {
+            background: #f4b400;
+
+            color: #202124;
+
+            border-color: #f4b400;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+        @media (max-width: 1150px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 18px 8px;
+            }
+
+            .brand {
+                justify-content: center;
+
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .brand-text,
+            .admin-label,
+            .sidebar-title,
+            .menu-text {
+                display: none;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .menu-item {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .search-box {
+                width: 220px;
+            }
+
+            .content {
+                padding: 25px 18px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .page-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 12px;
+            }
+
+            .filters {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .filter-search {
+                width: 100%;
+            }
+
+            .filter-select,
+            .filter-btn {
+                width: 100%;
+            }
+
+            .pagination {
+                flex-direction: column;
+
+                gap: 12px;
+
+                align-items: flex-start;
+            }
+
+        }
+    </style>
+    ```
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        ```
+        <!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+        <aside class="sidebar">
+
+
+            <!-- BRAND -->
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    K
+                </div>
+
+                <div class="brand-text">
+                    Keep Notes
+                </div>
+
+                <span class="admin-label">
+                    ADMIN
+                </span>
+
+            </div>
+
+
+            <!-- OVERVIEW -->
+
+            <div class="sidebar-title">
+                Overview
+            </div>
+
+
+            <nav class="menu">
+
+                <a href="/admin/dashboard.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        ▦
+                    </span>
+
+                    <span class="menu-text">
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/manage.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        👥
+                    </span>
+
+                    <span class="menu-text">
+                        Manage Users
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/login-activity.html" class="menu-item active">
+
+                    <span class="menu-icon">
+                        ◷
+                    </span>
+
+                    <span class="menu-text">
+                        Login Activity
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/feedback.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        💬
+                    </span>
+
+                    <span class="menu-text">
+                        Feedback
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- MANAGEMENT -->
+
+            <div class="sidebar-title">
+                Management
+            </div>
+
+
+            <nav class="menu">
+
+                <a href="/admin/deleted-users.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        🗑
+                    </span>
+
+                    <span class="menu-text">
+                        Deleted Users
+                    </span>
+
+                </a>
+
+
+                <a href="/admin/settings.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        ⚙
+                    </span>
+
+                    <span class="menu-text">
+                        Settings
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- BOTTOM -->
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="menu-item">
+
+                    <span class="menu-icon">
+                        ↗
+                    </span>
+
+                    <span class="menu-text">
+                        View Website
+                    </span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================================
+     MAIN
+====================================================== -->
+
+        <main class="main">
+
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+
+                <div class="search-box">
+
+                    <span class="search-icon">
+                        🔍
+                    </span>
+
+                    <input type="text" id="topSearch" placeholder="Search users, activity...">
+
+                </div>
+
+
+                <div class="top-right">
+
+
+                    <button class="notification">
+                        🔔
+                    </button>
+
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            A
+                        </div>
+
+                        <div class="profile-info">
+
+                            <strong>
+                                Administrator
+                            </strong>
+
+                            <span>
+                                Super Admin
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+            <!-- =====================================================
+         CONTENT
+    ====================================================== -->
+
+            <div class="content">
+
+
+                <!-- PAGE HEADER -->
+
+                <section class="page-header">
+
+                    <div>
+
+                        <h1>
+                            Login Activity
+                        </h1>
+
+                        <p>
+                            Monitor user login and logout activity
+                            across your Keep Notes platform.
+                        </p>
+
+                    </div>
+
+
+                    <div class="date" id="currentDate">
+
+                        Loading...
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+             STATISTICS
+        ================================================== -->
+
+                <section class="stats">
+
+
+                    <!-- TODAY -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+
+                                <p>
+                                    Today's Logins
+                                </p>
+                                <h3 id="todayLogins"> 0 </h3>
+
+                                <div class="growth">
+                                    ↑ Login activity
+                                </div>
+
+                            </div>
+
+                            <div class="stat-icon">
+                                🔐
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUCCESSFUL -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+
+                                <p>
+                                    Successful Logins
+                                </p>
+
+                                <h3 id="successfulLogins"> 0 </h3>
+
+                                <div class="growth">
+                                    ● Successful access
+                                </div>
+
+                            </div>
+
+                            <div class="stat-icon">
+                                ✅
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGOUT -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+
+                                <p>
+                                    Today's Logouts
+                                </p>
+
+                                <h3 id="todayLogouts">0</h3>
+
+                                <div class="growth">
+                                    ↑ Logout activity
+                                </div>
+
+                            </div>
+
+                            <div class="stat-icon">
+                                🚪
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FAILED -->
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <div>
+
+                                <p>
+                                    Failed Attempts
+                                </p>
+
+                                <h3 id="failedAttempts">
+                                    0
+                                </h3>
+
+                                <div class="growth">
+                                    Security monitoring
+                                </div>
+
+                            </div>
+
+                            <div class="stat-icon">
+                                ⚠️
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- =================================================
+             LOGIN ACTIVITY TABLE
+        ================================================== -->
+
+                <section class="card">
+
+
+                    <!-- HEADER -->
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Login & Logout Records
+                            </h2>
+
+                            <span>
+                                Recent account activity
+                            </span>
+
+                        </div>
+
+                        <span id="recordCount">
+                            0 records
+                        </span>
+
+                    </div>
+
+
+                    <!-- FILTERS -->
+
+                    <div class="filters">
+
+
+                        <div class="filter-search">
+
+                            <span>
+                                🔍
+                            </span>
+
+                            <input type="text" id="activitySearch" placeholder="Search by name or email...">
+
+                        </div>
+
+
+                        <select class="filter-select" id="activityType">
+
+                            <option value="all">
+                                All Activity
+                            </option>
+
+                            <option value="login">
+                                Login
+                            </option>
+
+                            <option value="logout">
+                                Logout
+                            </option>
+
+                            <option value="failed">
+                                Failed Login
+                            </option>
+
+                        </select>
+
+
+                        <select class="filter-select" id="statusFilter">
+
+                            <option value="all">
+                                All Status
+                            </option>
+
+                            <option value="success">
+                                Success
+                            </option>
+
+                            <option value="logout">
+                                Logged Out
+                            </option>
+
+                            <option value="failed">
+                                Failed
+                            </option>
+
+                        </select>
+
+
+                        <button class="filter-btn" onclick="clearFilters()">
+
+                            Clear Filters
+
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- TABLE -->
+
+                    <div class="table-wrap">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        User
+                                    </th>
+
+                                    <th>
+                                        Activity
+                                    </th>
+
+                                    <th>
+                                        Status
+                                    </th>
+
+                                    <th>
+                                        IP Address
+                                    </th>
+
+                                    <th>
+                                        Date & Time
+                                    </th>
+
+                                    <th>
+                                        Action
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="activityTable">
+
+
+                                <!-- EMPTY STATE -->
+
+                                <tr>
+
+                                    <td colspan="6">
+
+                                        <div class="empty-state">
+
+                                            <div class="empty-icon">
+                                                🕒
+                                            </div>
+
+                                            <h3>
+                                                No login activity yet
+                                            </h3>
+
+                                            <p>
+                                                Login and logout records
+                                                will appear here when users
+                                                start using Keep Notes.
+                                            </p>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+
+                    <!-- PAGINATION -->
+
+                    <div class="pagination">
+
+                        <div class="pagination-info" id="paginationInfo">
+
+                            Showing 0 records
+
+                        </div>
+
+
+                        <div class="pagination-buttons">
+
+                            <button class="page-btn">
+                                ‹
+                            </button>
+
+                            <button class="page-btn active">
+                                1
+                            </button>
+
+                            <button class="page-btn">
+                                ›
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        /* =====================================================
+           CURRENT DATE
+        ===================================================== */
+
+        const dateElement =
+            document.getElementById("currentDate");
+
+        const today = new Date();
+
+        if (dateElement) {
+
+            dateElement.textContent =
+                today.toLocaleDateString("en-IN", {
+                    weekday: "short",
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric"
+                });
+
+        }
+
+
+        /* =====================================================
+           FILTER SEARCH
+        ===================================================== */
+
+        const activitySearch =
+            document.getElementById("activitySearch");
+
+        if (activitySearch) {
+
+            activitySearch.addEventListener(
+                "input",
+                function () {
+
+                    const searchValue =
+                        this.value.toLowerCase();
+
+                    const rows =
+                        document.querySelectorAll(
+                            "#activityTable tr"
+                        );
+
+                    rows.forEach(function (row) {
+
+                        const text =
+                            row.textContent.toLowerCase();
+
+                        if (text.includes(searchValue)) {
+
+                            row.style.display = "";
+
+                        } else {
+
+                            row.style.display = "none";
+
+                        }
+
+                    });
+
+                }
+            );
+
+        }
+
+
+        /* =====================================================
+           CLEAR FILTERS
+        ===================================================== */
+
+        function clearFilters() {
+
+            const search =
+                document.getElementById("activitySearch");
+
+            const activityType =
+                document.getElementById("activityType");
+
+            const statusFilter =
+                document.getElementById("statusFilter");
+
+
+            if (search) {
+                search.value = "";
+            }
+
+
+            if (activityType) {
+                activityType.value = "all";
+            }
+
+
+            if (statusFilter) {
+                statusFilter.value = "all";
+            }
+
+
+            loadLoginActivity();
+
+        }
+
+
+        /* =====================================================
+           VIEW ACTIVITY
+        ===================================================== */
+
+        function viewActivity(id) {
+
+            console.log(
+                "View activity:",
+                id
+            );
+
+            alert(
+                "Activity ID: " + id
+            );
+
+        }
+
+
+        /* =====================================================
+           LOAD LOGIN ACTIVITY
+        ===================================================== */
+
+        async function loadLoginActivity() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        "/admin/login-activities"
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "API Error: " +
+                        response.status
+                    );
+
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                console.log(
+                    "Login Activity Data:",
+                    data
+                );
+
+
+                if (!data.success) {
+
+                    console.error(
+                        "Failed to load login activities:",
+                        data.message
+                    );
+
+                    return;
+
+                }
+
+
+                /* =================================================
+                   TODAY'S UNIQUE LOGIN USERS
+                ================================================= */
+
+                const todayLogins =
+                    document.getElementById(
+                        "todayLogins"
+                    );
+
+
+                if (todayLogins) {
+
+                    todayLogins.textContent =
+                        data.todayLoginCount;
+
+                }
+
+                const successfulLogins =
+                    document.getElementById("successfulLogins");
+
+                if (successfulLogins) {
+                    successfulLogins.textContent =
+                        data.todaySuccessfulLogins;
+                }
+
+                const todayLogouts =
+                    document.getElementById("todayLogouts");
+
+                if (todayLogouts) {
+                    todayLogouts.textContent =
+                        data.todayLogouts;
+                }
+
+                /* =================================================
+                   RENDER TABLE
+                ================================================= */
+
+                renderActivities(
+                    data.activities
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Login Activity Error:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           RENDER LOGIN ACTIVITIES
+        ===================================================== */
+
+        function renderActivities(activities) {
+
+            const activityTable =
+                document.getElementById(
+                    "activityTable"
+                );
+
+
+            console.log(
+                "Activity Table:",
+                activityTable
+            );
+
+
+            console.log(
+                "Activities received:",
+                activities
+            );
+
+
+            /* TABLE NOT FOUND */
+
+            if (!activityTable) {
+
+                console.error(
+                    "activityTable not found."
+                );
+
+                return;
+
+            }
+
+
+            /* =================================================
+               NO DATA
+            ================================================= */
+
+            if (
+                !activities ||
+                activities.length === 0
+            ) {
+
+                activityTable.innerHTML = `
+
+            <tr>
+
+                <td colspan="6">
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            🕒
+                        </div>
+
+                        <h3>
+                            No login activity yet
+                        </h3>
+
+                        <p>
+                            Login and logout records
+                            will appear here when users
+                            start using Keep Notes.
+                        </p>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        `;
+
+                return;
+
+            }
+
+
+            /* =================================================
+               CLEAR OLD DATA
+            ================================================= */
+
+            activityTable.innerHTML = "";
+
+
+            /* =================================================
+               CREATE TABLE ROWS
+            ================================================= */
+
+            activities.forEach(function (activity) {
+
+
+                /* DATE & TIME */
+
+                const dateTime =
+                    activity.loginTime
+                        ? new Date(activity.loginTime)
+                        : null;
+
+
+                const date =
+                    dateTime
+                        ? dateTime.toLocaleDateString(
+                            "en-IN"
+                        )
+                        : "--";
+
+
+                const time =
+                    dateTime
+                        ? dateTime.toLocaleTimeString(
+                            "en-IN",
+                            {
+                                hour: "2-digit",
+                                minute: "2-digit"
+                            }
+                        )
+                        : "--";
+
+
+                /* USER INITIAL */
+
+                const initial =
+                    activity.name
+                        ? activity.name
+                            .charAt(0)
+                            .toUpperCase()
+                        : "U";
+
+
+                /* =================================================
+                   CREATE ROW
+                ================================================= */
+
+                const row =
+                    document.createElement("tr");
+
+
+                row.innerHTML = `
+
+            <!-- USER -->
+
+            <td>
+
+                <div class="user">
+
+                    <div class="user-avatar">
+                        ${initial}
+                    </div>
+
+                    <div>
+
+                        <span class="user-name">
+                            ${activity.name || "Unknown User"}
+                        </span>
+
+                        <span class="user-email">
+                            ${activity.email || "--"}
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </td>
+
+
+            <!-- ACTIVITY -->
+
+            <td>
+                Login
+            </td>
+
+
+            <!-- STATUS -->
+
+            <td>
+
+                <span class="status active">
+                    Success
+                </span>
+
+            </td>
+
+
+            <!-- IP ADDRESS -->
+
+            <td>
+                --
+            </td>
+
+
+            <!-- DATE & TIME -->
+
+            <td>
+
+                ${date}
+
+                <br>
+
+                ${time}
+
+            </td>
+
+
+            <!-- ACTION -->
+
+            <td>
+
+                <button
+                    class="action manage"
+                    onclick="viewActivity('${activity._id}')">
+
+                    View
+
+                </button>
+
+            </td>
+
+        `;
+
+
+                activityTable.appendChild(row);
+
+            });
+
+        }
+
+
+        /* =====================================================
+           START PAGE
+        ===================================================== */
+
+        loadLoginActivity();
+
+    </script>
+
+    </script>
+
+</body>
+
+</html>

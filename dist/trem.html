@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - Keep Notes</title>
+    <link rel="stylesheet" href="../assets/css/index.css">
+    <style>
+        /* =====================================================
+           HERO
+           ===================================================== */
+        .terms-hero {
+            padding: 105px 20px 80px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 10%,
+                    rgba(244, 180, 0, 0.15),
+                    transparent 35%),
+                linear-gradient(180deg,
+                    #fffdf5,
+                    #ffffff);
+        }
+
+        .terms-hero-container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .terms-hero h1 {
+            margin: 15px 0 20px;
+            font-size:
+                clamp(42px, 6vw, 65px);
+            line-height: 1.05;
+            letter-spacing: -3px;
+        }
+
+        .terms-hero h1 span {
+            color: #c58a00;
+        }
+
+        .terms-hero p {
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           TERMS SECTION
+           ===================================================== */
+        .terms-section {
+            padding: 90px 0;
+            background: #ffffff;
+        }
+
+        .terms-container {
+            width: min(92%, 1100px);
+            margin: auto;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        /* =====================================================
+           SIDEBAR
+           ===================================================== */
+        .terms-sidebar {
+            position: sticky;
+            top: 30px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+
+        .sidebar-title {
+            margin-bottom: 15px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .terms-sidebar a {
+            display: block;
+            padding: 8px 0;
+            color: var(--text-light);
+            font-size: 10px;
+            line-height: 1.4;
+            transition: 0.2s ease;
+        }
+
+        .terms-sidebar a:hover {
+            padding-left: 4px;
+            color: #b27b00;
+        }
+
+        /* =====================================================
+           CONTENT
+           ===================================================== */
+        .terms-content {
+            max-width: 760px;
+        }
+
+        .terms-intro {
+            margin-bottom: 55px;
+            padding: 25px;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 10px 10px 0;
+            background: #fffaf0;
+        }
+
+        .terms-intro p {
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .terms-intro p:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-content section {
+            scroll-margin-top: 30px;
+            padding-bottom: 45px;
+            margin-bottom: 45px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .terms-content section:last-of-type {
+            border-bottom: 0;
+        }
+
+        .terms-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 24px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background: #fff3c4;
+            color: #a57400;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .terms-content h2 {
+            margin-bottom: 17px;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .terms-content p {
+            margin-bottom: 14px;
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.85;
+        }
+
+        .terms-content ul {
+            margin: 15px 0 20px;
+            padding-left: 22px;
+        }
+
+        .terms-content li {
+            margin-bottom: 9px;
+            color: var(--text-light);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+           WARNING
+           ===================================================== */
+        .terms-warning {
+            margin-top: 25px;
+            padding: 18px 20px;
+            border: 1px solid #f6d365;
+            border-radius: 10px;
+            background: #fffaf0;
+        }
+
+        .terms-warning strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #9b7100;
+            font-size: 12px;
+        }
+
+        .terms-warning p {
+            margin: 0;
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           CONTACT BOX
+           ===================================================== */
+        .contact-box {
+            margin-top: 25px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fafafa;
+        }
+
+        .contact-box strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .contact-box p {
+            margin-bottom: 10px;
+            font-size: 11px;
+        }
+
+        .contact-box a {
+            color: #a57400;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* =====================================================
+           FINAL MESSAGE
+           ===================================================== */
+        .terms-final {
+            margin-top: 20px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            background:
+                linear-gradient(135deg,
+                    #fffaf0,
+                    #fffdf5);
+        }
+
+        .final-icon {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 15px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #202124;
+            font-weight: 800;
+        }
+
+        .terms-final h3 {
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .terms-final p {
+            margin: 0;
+            font-size: 11px;
+        }
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+        @media (max-width: 850px) {
+            .terms-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .terms-sidebar {
+                position: static;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 20px;
+            }
+
+            .sidebar-title {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .terms-hero {
+                padding: 75px 20px;
+            }
+
+            .terms-hero h1 {
+                font-size: 42px;
+                letter-spacing: -2px;
+            }
+
+            .terms-section {
+                padding: 65px 0;
+            }
+
+            .terms-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .terms-content h2 {
+                font-size: 21px;
+            }
+
+            .terms-content p,
+            .terms-content li {
+                font-size: 12px;
+            }
+
+            .terms-final {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">K</span>
+                <span class="logo-text">Keep Notes</span>
+            </a>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="about.html">about</a>
+                <a href="contact.html">contact</a>
+            </nav>
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-login">Login</a>
+                <a href="register.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                ☰
+            </button>
+        </div>
+    </header>
+    <!-- =====================================================
+         MAIN CONTENT
+         ===================================================== -->
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="terms-hero">
+            <div class="terms-hero-container">
+                <span class="section-label">
+                    LEGAL INFORMATION
+                </span>
+                <h1>
+                    Terms &
+                    <span>Conditions</span>
+                </h1>
+                <p>
+                    Please read these terms carefully before using
+                    Keep Notes.
+                </p>
+            </div>
+        </section>
+        <!-- ================= TERMS CONTENT ================= -->
+        <section class="terms-section">
+            <div class="terms-container">
+                <!-- SIDEBAR -->
+                <aside class="terms-sidebar">
+                    <div class="sidebar-title">
+                        On this page
+                    </div>
+                    <a href="#acceptance">
+                        1. Acceptance of Terms
+                    </a>
+                    <a href="#service">
+                        2. Description of Service
+                    </a>
+                    <a href="#account">
+                        3. User Accounts
+                    </a>
+                    <a href="#content">
+                        4. User Content
+                    </a>
+                    <a href="#acceptable">
+                        5. Acceptable Use
+                    </a>
+                    <a href="#privacy">
+                        6. Privacy
+                    </a>
+                    <a href="#availability">
+                        7. Service Availability
+                    </a>
+                    <a href="#termination">
+                        8. Account Termination
+                    </a>
+                    <a href="#disclaimer">
+                        9. Disclaimer
+                    </a>
+                    <a href="#liability">
+                        10. Limitation of Liability
+                    </a>
+                    <a href="#changes">
+                        11. Changes to Terms
+                    </a>
+                    <a href="#contact">
+                        12. Contact
+                    </a>
+                </aside>
+                <!-- CONTENT -->
+                <article class="terms-content">
+                    <!-- INTRO -->
+                    <div class="terms-intro">
+                        <p>
+                            Welcome to <strong>Keep Notes</strong>.
+                            These Terms & Conditions govern your use
+                            of the Keep Notes website and application.
+                        </p>
+                        <p>
+                            By creating an account or using Keep Notes,
+                            you agree to follow these Terms & Conditions.
+                            If you do not agree with these terms, please
+                            do not use the service.
+                        </p>
+                    </div>
+                    <!-- 1 -->
+                    <section id="acceptance">
+                        <span class="terms-number">
+                            01
+                        </span>
+                        <h2>
+                            Acceptance of Terms
+                        </h2>
+                        <p>
+                            By accessing or using Keep Notes, you
+                            acknowledge that you have read, understood,
+                            and agreed to these Terms & Conditions.
+                        </p>
+                        <p>
+                            These terms apply to all visitors, registered
+                            users, and anyone who accesses or uses
+                            the service.
+                        </p>
+                    </section>
+                    <!-- 2 -->
+                    <section id="service">
+                        <span class="terms-number">
+                            02
+                        </span>
+                        <h2>
+                            Description of Service
+                        </h2>
+                        <p>
+                            Keep Notes is a digital note-taking platform
+                            designed to help users create, edit, organize,
+                            search, and manage personal notes.
+                        </p>
+                        <p>
+                            The service may include features such as:
+                        </p>
+                        <ul>
+                            <li>
+                                Creating and editing notes
+                            </li>
+                            <li>
+                                Organizing personal information
+                            </li>
+                            <li>
+                                Searching saved notes
+                            </li>
+                            <li>
+                                Managing user accounts
+                            </li>
+                            <li>
+                                Accessing notes through a personal dashboard
+                            </li>
+                        </ul>
+                    </section>
+                    <!-- 3 -->
+                    <section id="account">
+                        <span class="terms-number">
+                            03
+                        </span>
+                        <h2>
+                            User Accounts
+                        </h2>
+                        <p>
+                            Some features of Keep Notes require you
+                            to create an account.
+                        </p>
+                        <p>
+                            When creating an account, you agree to provide
+                            accurate and up-to-date information.
+                        </p>
+                        <p>
+                            You are responsible for keeping your login
+                            credentials confidential and for all activity
+                            performed through your account.
+                        </p>
+                        <div class="terms-warning">
+                            <strong>
+                                Important
+                            </strong>
+                            <p>
+                                Never share your password with another
+                                person. Keep Notes will never ask you
+                                to provide your password through an
+                                unsolicited message.
+                            </p>
+                        </div>
+                    </section>
+                    <!-- 4 -->
+                    <section id="content">
+                        <span class="terms-number">
+                            04
+                        </span>
+                        <h2>
+                            User Content
+                        </h2>
+                        <p>
+                            You retain ownership of the notes and other
+                            content that you create and store using
+                            Keep Notes.
+                        </p>
+                        <p>
+                            You are responsible for the content you
+                            choose to store on the platform.
+                        </p>
+                        <p>
+                            You agree not to use Keep Notes to store,
+                            distribute, or transmit content that is
+                            illegal, harmful, abusive, or violates the
+                            rights of another person.
+                        </p>
+                    </section>
+                    <!-- 5 -->
+                    <section id="acceptable">
+                        <span class="terms-number">
+                            05
+                        </span>
+                        <h2>
+                            Acceptable Use
+                        </h2>
+                        <p>
+                            You agree to use Keep Notes responsibly
+                            and only for lawful purposes.
+                        </p>
+                        <p>
+                            You must not:
+                        </p>
+                        <ul>
+                            <li>
+                                Attempt to gain unauthorized access
+                                to another user's account.
+                            </li>
+                            <li>
+                                Attempt to damage or disrupt the service.
+                            </li>
+                            <li>
+                                Upload malicious software or harmful code.
+                            </li>
+                            <li>
+                                Abuse, attack, or overload the application.
+                            </li>
+                            <li>
+                                Use the service for illegal activities.
+                            </li>
+                        </ul>
+                    </section>
+                    <!-- 6 -->
+                    <section id="privacy">
+                        <span class="terms-number">
+                            06
+                        </span>
+                        <h2>
+                            Privacy
+                        </h2>
+                        <p>
+                            Your privacy is important to us. Information
+                            associated with your account may be processed
+                            to provide and improve Keep Notes.
+                        </p>
+                        <p>
+                            We recommend reviewing the application's
+                            privacy information before using the service.
+                        </p>
+                    </section>
+                    <!-- 7 -->
+                    <section id="availability">
+                        <span class="terms-number">
+                            07
+                        </span>
+                        <h2>
+                            Service Availability
+                        </h2>
+                        <p>
+                            We aim to keep Keep Notes available and
+                            functional, but we cannot guarantee that
+                            the service will always be available.
+                        </p>
+                        <p>
+                            The service may occasionally be unavailable
+                            because of maintenance, updates, technical
+                            problems, network issues, or circumstances
+                            outside our control.
+                        </p>
+                    </section>
+                    <!-- 8 -->
+                    <section id="termination">
+                        <span class="terms-number">
+                            08
+                        </span>
+                        <h2>
+                            Account Termination
+                        </h2>
+                        <p>
+                            You may stop using Keep Notes at any time.
+                        </p>
+                        <p>
+                            We may suspend or terminate accounts that
+                            violate these Terms & Conditions or misuse
+                            the service.
+                        </p>
+                    </section>
+                    <!-- 9 -->
+                    <section id="disclaimer">
+                        <span class="terms-number">
+                            09
+                        </span>
+                        <h2>
+                            Disclaimer
+                        </h2>
+                        <p>
+                            Keep Notes is provided on an
+                            "as available" basis.
+                        </p>
+                        <p>
+                            While we try to provide a reliable service,
+                            we do not guarantee that the application
+                            will always be error-free, uninterrupted,
+                            or completely secure.
+                        </p>
+                    </section>
+                    <!-- 10 -->
+                    <section id="liability">
+                        <span class="terms-number">
+                            10
+                        </span>
+                        <h2>
+                            Limitation of Liability
+                        </h2>
+                        <p>
+                            To the maximum extent permitted by applicable
+                            law, Keep Notes and its developers will not
+                            be responsible for indirect, incidental,
+                            special, or consequential damages resulting
+                            from your use of the service.
+                        </p>
+                        <p>
+                            Users are responsible for maintaining
+                            appropriate backups of important information.
+                        </p>
+                    </section>
+                    <!-- 11 -->
+                    <section id="changes">
+                        <span class="terms-number">
+                            11
+                        </span>
+                        <h2>
+                            Changes to These Terms
+                        </h2>
+                        <p>
+                            We may update these Terms & Conditions from
+                            time to time to reflect changes to the
+                            application or applicable requirements.
+                        </p>
+                        <p>
+                            When changes are made, the updated version
+                            will be published on this page with a new
+                            "Last updated" date.
+                        </p>
+                    </section>
+                    <!-- 12 -->
+                    <section id="contact">
+                        <span class="terms-number">
+                            12
+                        </span>
+                        <h2>
+                            Contact Us
+                        </h2>
+                        <p>
+                            If you have any questions about these
+                            Terms & Conditions, please contact us.
+                        </p>
+                        <div class="contact-box">
+                            <strong>
+                                Keep Notes Support
+                            </strong>
+                            <p>
+                                Email:
+                                support@keepnotes.com
+                            </p>
+                            <a href="contact.html">
+                                Contact Support →
+                            </a>
+                        </div>
+                    </section>
+                    <!-- FINAL -->
+                    <div class="terms-final">
+                        <div class="final-icon">
+                            ✓
+                        </div>
+                        <h3>
+                            Thank you for using Keep Notes.
+                        </h3>
+                        <p>
+                            We appreciate you choosing Keep Notes
+                            to organize your ideas and information.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <a class="logo">
+                    <span class="logo-icon">K</span>
+                    <span class="logo-text">Keep Notes</span>
+                </a>
+                <p>
+                    A simple and organized place for your ideas,
+                    tasks and notes.
+                </p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>company</h4>
+                    <a href="trem.html">trem condition</a>
+                    <a href="privcay.html">privcay policy</a>
+                </div>
+                <div>
+                    <h4>for customer</h4>
+                    <a href="how.html">How It Works</a>
+                    <a href="blog.html">Blog</a>
+                </div>
+                <div>
+                    <h4>for partner</h4>
+                    <a href="partner.html">partner policy</a>
+                    <a href="agreement.html">agreement policy</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>
+                © 2026 Keep Notes. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <!-- =====================================================
+         MOBILE MENU
+         ===================================================== -->
+    <!-- <script>
+        const menuBtn =
+            document.getElementById("menuBtn");
+        const navLinks =
+            document.querySelector(".nav-links");
+        const navButtons =
+            document.querySelector(".nav-buttons");
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("active");
+            navButtons.classList.toggle("active");
+        });
+    </script> -->
+</body>
+</html>

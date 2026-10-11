@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | Keep Notes</title>
+
+    <style>
+        @import url("/css/mobile-responsive.css");
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8f9fa;
+            color: #202124;
+        }
+
+        button,
+        input,
+        select {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            width: 245px;
+
+            background: #ffffff;
+
+            border-right: 1px solid #e7e7e7;
+
+            padding: 22px 15px;
+
+            z-index: 100;
+        }
+
+
+        /* BRAND */
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            padding: 5px 10px 28px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+
+            background: #f4b400;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            box-shadow:
+                0 5px 15px rgba(244, 180, 0, 0.25);
+        }
+
+        .brand-text {
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .admin-label {
+            margin-left: auto;
+
+            background: #202124;
+            color: white;
+
+            font-size: 9px;
+            font-weight: 700;
+
+            padding: 4px 7px;
+
+            border-radius: 6px;
+        }
+
+
+        /* SIDEBAR TITLE */
+
+        .sidebar-title {
+            color: #9aa0a6;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: .8px;
+
+            padding: 0 12px;
+
+            margin: 12px 0 9px;
+        }
+
+
+        /* MENU */
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+
+            gap: 4px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 13px;
+
+            border-radius: 10px;
+
+            color: #5f6368;
+
+            font-size: 14px;
+
+            transition: .2s;
+        }
+
+        .menu-item:hover {
+            background: #fff8df;
+            color: #202124;
+        }
+
+        .menu-item.active {
+            background: #fff4cc;
+
+            color: #202124;
+
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 23px;
+
+            text-align: center;
+
+            font-size: 17px;
+        }
+
+
+        /* SIDEBAR BOTTOM */
+
+        .sidebar-bottom {
+            position: absolute;
+
+            bottom: 18px;
+
+            left: 15px;
+            right: 15px;
+
+            padding-top: 15px;
+
+            border-top: 1px solid #eeeeee;
+        }
+
+
+        /* =========================================
+           MAIN
+        ========================================= */
+
+        .main {
+            margin-left: 245px;
+
+            min-height: 100vh;
+        }
+
+
+        /* =========================================
+           TOPBAR
+        ========================================= */
+
+        .topbar {
+            height: 72px;
+
+            background: rgba(255, 255, 255, .96);
+
+            border-bottom: 1px solid #e7e7e7;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 32px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 50;
+        }
+
+
+        /* SEARCH */
+
+        .top-search {
+            width: 330px;
+            height: 40px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 13px;
+
+            gap: 9px;
+        }
+
+        .top-search input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+
+            font-size: 13px;
+        }
+
+
+        /* TOP RIGHT */
+
+        .top-right {
+            display: flex;
+            align-items: center;
+
+            gap: 16px;
+        }
+
+        .notification {
+            width: 38px;
+            height: 38px;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 10px;
+
+            background: white;
+
+            cursor: pointer;
+
+            position: relative;
+        }
+
+        .notification::after {
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            background: #f4b400;
+
+            border-radius: 50%;
+
+            position: absolute;
+
+            right: 7px;
+            top: 7px;
+
+            border: 2px solid white;
+        }
+
+
+        /* PROFILE */
+
+        .profile {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            padding-left: 15px;
+
+            border-left: 1px solid #eeeeee;
+        }
+
+        .profile-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #202124;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .profile-info strong {
+            display: block;
+
+            font-size: 13px;
+        }
+
+        .profile-info span {
+            display: block;
+
+            color: #80868b;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+        }
+
+
+        /* =========================================
+           CONTENT
+        ========================================= */
+
+        .content {
+            padding: 30px 32px 45px;
+        }
+
+
+        /* PAGE HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+
+            letter-spacing: -.5px;
+        }
+
+        .page-header p {
+            color: #80868b;
+
+            font-size: 13px;
+
+            margin-top: 7px;
+        }
+
+        .add-user-btn {
+            border: none;
+
+            background: #f4b400;
+
+            color: #202124;
+
+            padding: 11px 17px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 14px rgba(244, 180, 0, .22);
+
+            transition: .2s;
+        }
+
+        .add-user-btn:hover {
+            background: #d99d00;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =========================================
+           STATISTICS
+        ========================================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            padding: 19px;
+
+            min-height: 112px;
+
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, .025);
+
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 9px 25px rgba(0, 0, 0, .06);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 10px;
+
+            background: #fff4cc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        .stat-card p {
+            color: #80868b;
+
+            font-size: 11px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+
+            margin-top: 10px;
+        }
+
+
+        /* =========================================
+           USER MANAGEMENT CARD
+        ========================================= */
+
+        .users-card {
+            background: white;
+
+            border: 1px solid #e9e9e9;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 3px 12px rgba(0, 0, 0, .025);
+
+            overflow: hidden;
+        }
+
+
+        /* CARD HEADER */
+
+        .users-header {
+            padding: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .users-header h2 {
+            font-size: 17px;
+        }
+
+        .users-header p {
+            color: #9aa0a6;
+
+            font-size: 11px;
+
+            margin-top: 4px;
+        }
+
+
+        /* FILTER AREA */
+
+        .filters {
+            padding: 15px 20px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            border-bottom: 1px solid #eeeeee;
+
+            background: #fcfcfc;
+        }
+
+        .filter-search {
+            flex: 1;
+
+            max-width: 400px;
+
+            height: 38px;
+
+            background: white;
+
+            border: 1px solid #dddddd;
+
+            border-radius: 8px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 11px;
+
+            gap: 8px;
+        }
+
+        .filter-search input {
+            border: none;
+            outline: none;
+
+            width: 100%;
+
+            font-size: 12px;
+        }
+
+        .status-filter {
+            height: 38px;
+
+            padding: 0 12px;
+
+            border: 1px solid #dddddd;
+
+            background: white;
+
+            border-radius: 8px;
+
+            outline: none;
+
+            color: #5f6368;
+
+            font-size: 12px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================================
+           TABLE
+        ========================================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+
+            border-collapse: collapse;
+
+            min-width: 850px;
+        }
+
+        th {
+            background: #fafafa;
+
+            color: #9aa0a6;
+
+            text-transform: uppercase;
+
+            font-size: 9px;
+
+            letter-spacing: .5px;
+
+            text-align: left;
+
+            padding: 13px 18px;
+        }
+
+        td {
+            padding: 15px 18px;
+
+            border-top: 1px solid #f0f0f0;
+
+            font-size: 12px;
+
+            vertical-align: middle;
+        }
+
+        tbody tr {
+            transition: .15s;
+        }
+
+        tbody tr:hover {
+            background: #fffdf7;
+        }
+
+
+        /* USER */
+
+        .user {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #fff4cc;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            color: #8a6500;
+        }
+
+        .user-name {
+            display: block;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .user-email {
+            display: block;
+
+            font-size: 10px;
+
+            color: #9aa0a6;
+
+            margin-top: 3px;
+        }
+
+
+        /* STATUS */
+
+        .status {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 5px;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 700;
+        }
+
+        .status::before {
+            content: "";
+
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+        }
+
+        .status.active {
+            background: #e8f5e9;
+
+            color: #137333;
+        }
+
+        .status.active::before {
+            background: #34a853;
+        }
+
+        .status.inactive {
+            background: #fce8e6;
+
+            color: #c5221f;
+        }
+
+        .status.inactive::before {
+            background: #ea4335;
+        }
+
+
+        /* TIME */
+
+        .time {
+            color: #5f6368;
+
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           ACTIONS
+        ========================================= */
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 230px;
+            width: 230px;
+        }
+
+        .action {
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+            min-width: 65px;
+            width: auto;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            overflow: visible;
+        }
+
+        .manage {
+            background: #fff4cc;
+
+            color: #8a6500;
+        }
+
+        .manage:hover {
+            background: #f4b400;
+
+            color: #202124;
+        }
+
+        .deactivate {
+            background: #fce8e6;
+
+            color: #c5221f;
+        }
+
+        .activate {
+            background: #e8f5e9;
+
+            color: #137333;
+        }
+
+        .delete {
+            background: #202124;
+
+            color: white;
+        }
+
+        .action:hover {
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================
+           EMPTY STATE
+        ========================================= */
+
+        .empty {
+            text-align: center;
+
+            padding: 50px 20px;
+
+            color: #9aa0a6;
+
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+
+            margin-bottom: 10px;
+        }
+
+        .empty h3 {
+            color: #5f6368;
+
+            font-size: 15px;
+
+            margin-bottom: 5px;
+        }
+
+        .empty p {
+            font-size: 11px;
+        }
+
+
+        /* =========================================
+           MODAL
+        ========================================= */
+
+        .modal-overlay {
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(32, 33, 36, .45);
+
+            backdrop-filter: blur(4px);
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            z-index: 999;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 430px;
+
+            max-width: calc(100% - 30px);
+
+            background: white;
+
+            border-radius: 16px;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .2);
+
+            overflow: hidden;
+
+            animation: modalIn .2s ease;
+        }
+
+        @keyframes modalIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        .modal-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 19px 20px;
+
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .modal-header h2 {
+            font-size: 17px;
+        }
+
+        .close-btn {
+            width: 30px;
+            height: 30px;
+
+            border: none;
+
+            background: #f1f3f4;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .modal-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .modal-avatar {
+            width: 52px;
+            height: 52px;
+
+            border-radius: 50%;
+
+            background: #f4b400;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-weight: 800;
+        }
+
+        .modal-user h3 {
+            font-size: 16px;
+        }
+
+        .modal-user p {
+            color: #80868b;
+
+            font-size: 11px;
+
+            margin-top: 3px;
+        }
+
+        .detail-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 11px 0;
+
+            border-bottom: 1px solid #f1f1f1;
+
+            font-size: 12px;
+        }
+
+        .detail-row span:first-child {
+            color: #80868b;
+        }
+
+        .modal-actions {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 20px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+
+            border: none;
+
+            padding: 11px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .modal-deactivate {
+            background: #fce8e6;
+
+            color: #c5221f;
+        }
+
+        .modal-delete {
+            background: #202124;
+
+            color: white;
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 1100px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .sidebar {
+                width: 70px;
+
+                padding: 18px 8px;
+            }
+
+            .brand {
+                justify-content: center;
+
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .brand-text,
+            .admin-label,
+            .sidebar-title,
+            .menu-text {
+                display: none;
+            }
+
+            .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .menu-item {
+                justify-content: center;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .top-search {
+                width: 230px;
+            }
+
+            .content {
+                padding: 25px 18px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .top-search {
+                display: none;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .page-header {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+            .filter-search {
+                max-width: none;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- BRAND -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                K
+            </div>
+
+            <div class="brand-text">
+                Keep Notes
+            </div>
+
+            <span class="admin-label">
+                ADMIN
+            </span>
+
+        </div>
+
+
+        <!-- OVERVIEW -->
+
+        <div class="sidebar-title">
+            Overview
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="/admin/dashboard.html" class="menu-item">
+
+                <span class="menu-icon">
+                    ▦
+                </span>
+
+                <span class="menu-text">
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="/admin/manage.html" class="menu-item active">
+
+                <span class="menu-icon">
+                    👥
+                </span>
+
+                <span class="menu-text">
+                    Manage Users
+                </span>
+
+            </a>
+
+
+            <a href="/admin/loginactivity.html" class="menu-item">
+
+                <span class="menu-icon">
+                    ◷
+                </span>
+
+                <span class="menu-text">
+                    Login Activity
+                </span>
+
+            </a>
+
+
+            <a href="/admin/feedback.html" class="menu-item">
+
+                <span class="menu-icon">
+                    💬
+                </span>
+
+                <span class="menu-text">
+                    Feedback
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- MANAGEMENT -->
+
+        <div class="sidebar-title">
+            Management
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="/admin/deleted-users.html" class="menu-item">
+
+                <span class="menu-icon">
+                    🗑
+                </span>
+
+                <span class="menu-text">
+                    Deleted Users
+                </span>
+
+            </a>
+
+
+            <a href="/admin/settings.html" class="menu-item">
+
+                <span class="menu-icon">
+                    ⚙
+                </span>
+
+                <span class="menu-text">
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <a href="/index.html" class="menu-item">
+
+                <span class="menu-icon">
+                    ↗
+                </span>
+
+                <span class="menu-text">
+                    View Website
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+     MAIN
+====================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+
+            <div class="top-search">
+
+                <span>
+                    🔍
+                </span>
+
+                <input type="text" placeholder="Search users..." id="topSearch">
+
+            </div>
+
+
+            <div class="top-right">
+
+
+                <button class="notification">
+                    🔔
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="profile-avatar">
+                        A
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <span>
+                            Super Admin
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+        <div class="content">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="page-header">
+
+                <div>
+
+                    <h1>
+                        Manage Users
+                    </h1>
+
+                    <p>
+                        View, manage and control registered
+                        Keep Notes users.
+                    </p>
+
+                </div>
+
+
+                <button class="add-user-btn" onclick="addUser()">
+
+                    + Add User
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+             STAT CARDS
+        ================================================== -->
+
+            <section class="stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>
+                                Total Users
+                            </p>
+
+                            <h2 id="totalUsers">
+                                0
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            👥
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>
+                                Active Users
+                            </p>
+
+                            <h2 id="activeUsers">
+                                0
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🟢
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>
+                                Deactivated
+                            </p>
+
+                            <h2 id="inactiveUsers">
+                                0
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            🔴
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <p>
+                                New Users
+                            </p>
+
+                            <h2 id="newUsers">
+                                0
+                            </h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+                            ✨
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+             USERS CARD
+        ================================================== -->
+
+            <section class="users-card">
+
+
+                <!-- HEADER -->
+
+                <div class="users-header">
+
+                    <div>
+
+                        <h2>
+                            All Users
+                        </h2>
+
+                        <p>
+                            Manage registered accounts
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTER -->
+
+                <div class="filters">
+
+
+                    <div class="filter-search">
+
+                        <span>
+                            🔍
+                        </span>
+
+                        <input type="text" id="userSearch" placeholder="Search by name or email...">
+
+                    </div>
+
+
+                    <select class="status-filter" id="statusFilter">
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="inactive">
+                            Deactivated
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- TABLE -->
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    User
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Last Login
+                                </th>
+
+                                <th>
+                                    Last Logout
+                                </th>
+
+                                <th>
+                                    Joined
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="usersTable">
+
+                            <!-- USERS WILL LOAD HERE -->
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- EMPTY -->
+
+                    <div class="empty" id="emptyState">
+
+                        <div class="empty-icon">
+                            👥
+                        </div>
+
+                        <h3>
+                            No users found
+                        </h3>
+
+                        <p>
+                            Try changing your search or filter.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =====================================================
+     USER DETAILS MODAL
+====================================================== -->
+
+    <div class="modal-overlay" id="userModal">
+
+
+        <div class="modal">
+
+
+            <div class="modal-header">
+
+                <h2>
+                    User Details
+                </h2>
+
+                <button class="close-btn" onclick="closeModal()">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <div class="modal-user">
+
+                    <div class="modal-avatar" id="modalAvatar">
+
+                        U
+
+                    </div>
+
+                    <div>
+
+                        <h3 id="modalName">
+                            User
+                        </h3>
+
+                        <p id="modalEmail">
+                            user@email.com
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>
+                        Status
+                    </span>
+
+                    <strong id="modalStatus">
+                        Active
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>
+                        Last Login
+                    </span>
+
+                    <strong id="modalLogin">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>
+                        Last Logout
+                    </span>
+
+                    <strong id="modalLogout">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <span>
+                        Joined
+                    </span>
+
+                    <strong id="modalJoined">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button class="modal-deactivate" id="modalToggleBtn">
+
+                        Deactivate
+
+                    </button>
+
+
+                    <button class="modal-delete" id="modalDeleteBtn">
+
+                        Delete User
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* =====================================================
+           TEMPORARY USER DATA
+           
+           This is only for UI testing.
+           Later this will come from MongoDB API.
+        ====================================================== */
+        let users = [];
+        let selectedUserId = null;
+
+        async function loadUsers() {
+            try {
+                const response = await fetch("/admin/users");
+
+                const data = await response.json();
+
+                console.log("Users from MongoDB:", data);
+
+                if (!data.success) {
+                    alert(data.message || "Failed to load users.");
+                    return;
+                }
+
+                users = data.users.map(function (user) {
+                    return {
+                        id: user._id,
+                        name: user.name,
+                        email: user.email,
+                        status: "active",
+                        login: "--",
+                        logout: "--",
+                        joined: user.createdAt
+                            ? new Date(user.createdAt).toLocaleDateString("en-IN")
+                            : "--"
+                    };
+                });
+
+                renderUsers();
+
+
+            } catch (error) {
+                console.error("Load Users Error:", error);
+            }
+        }
+
+        loadUsers();
+
+
+
+        /* =====================================================
+           GET INITIALS
+        ====================================================== */
+
+        function getInitials(name) {
+
+            return name
+                .split(" ")
+                .map(word => word[0])
+                .join("")
+                .substring(0, 2)
+                .toUpperCase();
+
+        }
+
+
+
+        /* =====================================================
+           RENDER USERS
+        ====================================================== */
+
+        function renderUsers() {
+
+            const table =
+                document.getElementById("usersTable");
+
+            const search =
+                document.getElementById("userSearch")
+                    .value
+                    .toLowerCase()
+                    .trim();
+
+            const filter =
+                document.getElementById("statusFilter")
+                    .value;
+
+
+            const filteredUsers =
+                users.filter(user => {
+
+                    const matchesSearch =
+                        user.name
+                            .toLowerCase()
+                            .includes(search) ||
+
+                        user.email
+                            .toLowerCase()
+                            .includes(search);
+
+
+                    const matchesStatus =
+                        filter === "all" ||
+                        user.status === filter;
+
+
+                    return matchesSearch &&
+                        matchesStatus;
+
+                });
+
+
+            table.innerHTML = "";
+
+
+            if (filteredUsers.length === 0) {
+
+                document
+                    .getElementById("emptyState")
+                    .style.display = "block";
+
+            } else {
+
+                document
+                    .getElementById("emptyState")
+                    .style.display = "none";
+
+            }
+
+
+            filteredUsers.forEach(user => {
+
+                const row =
+                    document.createElement("tr");
+
+
+                const statusHTML =
+                    user.status === "active"
+
+                        ? `<span class="status active">
+                           Active
+                       </span>`
+
+                        : `<span class="status inactive">
+                           Deactivated
+                       </span>`;
+
+
+                const toggleButton =
+                    user.status === "active"
+
+                        ? `<button
+                            class="action deactivate"
+                            onclick="toggleUser('${user.id}')">
+                            Deactivate
+                       </button>`
+
+                        : `<button
+                            class="action activate"
+                            onclick="toggleUser('${user.id}')">
+                            Activate
+                       </button>`;
+
+
+                row.innerHTML = `
+
+                <td>
+
+                    <div class="user">
+
+                        <div class="user-avatar">
+                            ${getInitials(user.name)}
+                        </div>
+
+                        <div>
+
+                            <span class="user-name">
+                                ${user.name}
+                            </span>
+
+                            <span class="user-email">
+                                ${user.email}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+                    ${statusHTML}
+                </td>
+
+
+                <td>
+                    <span class="time">
+                        ${user.login}
+                    </span>
+                </td>
+
+
+                <td>
+                    <span class="time">
+                        ${user.logout}
+                    </span>
+                </td>
+
+
+                <td>
+                    <span class="time">
+                        ${user.joined}
+                    </span>
+                </td>
+
+
+                <td>
+
+                    <div class="actions">
+
+                        <button
+                            class="action manage"
+                            onclick="openUser('${user.id}')">
+
+                            Manage
+
+                        </button>
+
+                        ${toggleButton}
+
+                        <button
+                            class="action delete"
+                            onclick="deleteUser('${user.id}')">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </td>
+
+            `;
+
+
+                table.appendChild(row);
+
+            });
+
+
+            updateStats();
+
+        }
+
+
+
+        /* =====================================================
+           UPDATE STATISTICS
+        ====================================================== */
+
+        function updateStats() {
+
+            const total =
+                users.length;
+
+            const active =
+                users.filter(
+                    user => user.status === "active"
+                ).length;
+
+            const inactive =
+                users.filter(
+                    user => user.status === "inactive"
+                ).length;
+
+
+            document.getElementById(
+                "totalUsers"
+            ).textContent = total;
+
+
+            document.getElementById(
+                "activeUsers"
+            ).textContent = active;
+
+
+            document.getElementById(
+                "inactiveUsers"
+            ).textContent = inactive;
+
+
+            document.getElementById(
+                "newUsers"
+            ).textContent = total;
+
+        }
+
+
+
+        /* =====================================================
+           SEARCH
+        ====================================================== */
+
+        document
+            .getElementById("userSearch")
+            .addEventListener(
+                "input",
+                renderUsers
+            );
+
+
+        document
+            .getElementById("statusFilter")
+            .addEventListener(
+                "change",
+                renderUsers
+            );
+
+
+        document
+            .getElementById("topSearch")
+            .addEventListener(
+                "input",
+                function () {
+
+                    document
+                        .getElementById("userSearch")
+                        .value = this.value;
+
+                    renderUsers();
+
+                }
+            );
+
+
+
+        /* =====================================================
+           MANAGE USER
+        ====================================================== */
+
+        function openUser(id) {
+
+            const user =
+                users.find(
+                    user => user.id === id
+                );
+
+
+            if (!user) {
+                return;
+            }
+
+
+            selectedUserId = id;
+
+
+            document.getElementById(
+                "modalAvatar"
+            ).textContent =
+                getInitials(user.name);
+
+
+            document.getElementById(
+                "modalName"
+            ).textContent =
+                user.name;
+
+
+            document.getElementById(
+                "modalEmail"
+            ).textContent =
+                user.email;
+
+
+            document.getElementById(
+                "modalStatus"
+            ).textContent =
+                user.status === "active"
+                    ? "Active"
+                    : "Deactivated";
+
+
+            document.getElementById(
+                "modalLogin"
+            ).textContent =
+                user.login;
+
+
+            document.getElementById(
+                "modalLogout"
+            ).textContent =
+                user.logout;
+
+
+            document.getElementById(
+                "modalJoined"
+            ).textContent =
+                user.joined;
+
+
+            const toggleButton =
+                document.getElementById(
+                    "modalToggleBtn"
+                );
+
+
+            toggleButton.textContent =
+                user.status === "active"
+                    ? "Deactivate User"
+                    : "Activate User";
+
+
+            toggleButton.onclick =
+                function () {
+
+                    toggleUser(selectedUserId);
+
+                    closeModal();
+
+                };
+
+
+            document.getElementById(
+                "modalDeleteBtn"
+            ).onclick =
+                function () {
+
+                    deleteUser(selectedUserId);
+
+                    closeModal();
+
+                };
+
+
+            document
+                .getElementById("userModal")
+                .classList.add("show");
+
+        }
+
+
+
+        /* =====================================================
+           CLOSE MODAL
+        ====================================================== */
+
+        function closeModal() {
+
+            document
+                .getElementById("userModal")
+                .classList.remove("show");
+
+        }
+
+
+
+        /* =====================================================
+           DEACTIVATE / ACTIVATE
+        ====================================================== */
+
+        function toggleUser(id) {
+
+            const user =
+                users.find(
+                    user => user.id === id
+                );
+
+
+            if (!user) {
+                return;
+            }
+
+
+            if (user.status === "active") {
+
+                const confirmAction =
+                    confirm(
+                        `Deactivate ${user.name}?`
+                    );
+
+
+                if (!confirmAction) {
+                    return;
+                }
+
+
+                user.status = "inactive";
+
+            } else {
+
+                const confirmAction =
+                    confirm(
+                        `Activate ${user.name}?`
+                    );
+
+
+                if (!confirmAction) {
+                    return;
+                }
+
+
+                user.status = "active";
+
+            }
+
+
+            renderUsers();
+
+        }
+
+
+
+        /* =====================================================
+           DELETE USER
+        ====================================================== */
+        async function deleteUser(id) {
+
+            const user = users.find(function (user) {
+                return user.id === id;
+            });
+
+            if (!user) {
+                alert("User not found.");
+                return;
+            }
+
+            const confirmDelete = confirm(
+                `Are you sure you want to delete ${user.name}?`
+            );
+
+            if (!confirmDelete) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `/admin/users/${id}`,
+                    {
+                        method: "DELETE"
+                    }
+                );
+
+                const data = await response.json();
+
+                console.log("Delete Response:", data);
+
+                if (!response.ok || !data.success) {
+
+                    alert(
+                        data.message ||
+                        "Failed to delete user."
+                    );
+
+                    return;
+                }
+
+                alert("User deleted successfully.");
+
+                // Remove user from current page
+                users = users.filter(function (user) {
+                    return user.id !== id;
+                });
+
+                // Refresh users table
+                renderUsers();
+
+                // Close modal
+                const modal =
+                    document.getElementById("userModal");
+
+                if (modal) {
+                    modal.classList.remove("show");
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Delete User Error:",
+                    error
+                );
+
+                alert("Server error while deleting user.");
+            }
+        }
+
+
+        /* =====================================================
+           ADD USER
+        ====================================================== */
+
+        function addUser() {
+
+            alert(
+                "Add User functionality will be connected to the Admin API."
+            );
+
+        }
+
+
+
+        /* =====================================================
+           INITIAL LOAD
+        ====================================================== */
+
+        renderUsers();
+    </script>
+</body>
+
+</html>renderUsers();
