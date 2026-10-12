@@ -3,6 +3,7 @@
 A Google Keep–style note-taking web app with a public website, a user dashboard and a separate admin panel.
 Built with **Node.js, Express, MongoDB (Mongoose)** and **JWT authentication**.
 live demo : https://keep-notes-full-stack.onrender.com/
+
 admin live demo : https://keep-notes-full-stack.onrender.com/admin/admin-login.html
 ---
 
