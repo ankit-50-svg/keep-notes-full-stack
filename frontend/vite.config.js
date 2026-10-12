@@ -2,6 +2,7 @@ const { defineConfig } = require("vite");
 const path = require("node:path");
 
 module.exports = defineConfig({
+    root: __dirname,
     build: {
         rollupOptions: {
             input: {

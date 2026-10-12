@@ -5,7 +5,7 @@ const connectDB = require("./config/db");
 
 const adminRoutes = require("./routes/adminRoutes");
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, "../.env") });
 
 const app = express();
 
@@ -27,20 +27,20 @@ app.use("/api/labels", labelRoutes);
 app.use("/api/reminders", reminderRoutes);
 
 // Public folder
-app.use(express.static(path.join(__dirname, "dist")));
-app.use("/assets", express.static(path.join(__dirname, "assets")));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
+app.use("/assets", express.static(path.join(__dirname, "../frontend/assets")));
+app.use(express.static(path.join(__dirname, "../frontend/public")));
 
 // User folder
-app.use("/user", express.static(path.join(__dirname, "user")));
+app.use("/user", express.static(path.join(__dirname, "../frontend/user")));
 
 // admin folder
-app.use("/admin", express.static(path.join(__dirname, "admin")));
+app.use("/admin", express.static(path.join(__dirname, "../admin")));
 app.use("/admin", adminRoutes);
 
 // Home
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "dist", "index.html"));
+    res.sendFile(path.join(__dirname, "../frontend/dist", "index.html"));
 });
 
 // Server
