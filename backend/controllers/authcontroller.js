@@ -4,6 +4,7 @@ const Label = require("../models/label");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { randomUUID } = require("node:crypto");
+const SESSION_LEASE_MS = 3 * 60 * 1000;
 
 // =========================
 // REGISTER
@@ -106,15 +107,14 @@ const login = async (req, res) => {
         }
 
         const sessionId = randomUUID();
-        const sessionExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+        const sessionExpiresAt = new Date(Date.now() + SESSION_LEASE_MS);
         const sessionUser = await User.findOneAndUpdate(
             {
                 _id: user._id,
                 $or: [
                     { activeSessionId: null },
                     { activeSessionId: { $exists: false } },
-                    { activeSessionExpiresAt: { $lte: new Date() } },
-                    { activeSessionExpiresAt: null }
+                    { activeSessionExpiresAt: { $lte: new Date() } }
                 ]
             },
             {
@@ -129,7 +129,7 @@ const login = async (req, res) => {
         if (!sessionUser) {
             return res.status(409).json({
                 success: false,
-                message: "This Gmail account is already logged in on another device. Log out there first or wait for the session to expire."
+                message: "This account is already logged in on another device. Log out there first."
             });
         }
 
@@ -186,31 +186,52 @@ const login = async (req, res) => {
     }
 };
 
+const heartbeat = async (req, res) => {
+    try {
+        const sessionExpiresAt = new Date(Date.now() + SESSION_LEASE_MS);
+        const result = await User.updateOne(
+            { _id: req.user.id, activeSessionId: req.user.sessionId },
+            { $set: { activeSessionExpiresAt: sessionExpiresAt } }
+        );
+
+        if (result.matchedCount === 0) {
+            return res.status(401).json({
+                success: false,
+                message: "This session is no longer active. Please log in again."
+            });
+        }
+
+        return res.status(200).json({ success: true });
+    } catch (error) {
+        console.error("Session Heartbeat Error:", error);
+        return res.status(500).json({ success: false, message: "Could not refresh session." });
+    }
+};
+
 // LOGOUT
 const logout = async (req, res) => {
     try {
 
-        const userId = req.user.id;
-
-        // Find latest active login
-        const activity = await LoginActivity.findOne({
-            userId: userId,
-            logoutTime: null
-        }).sort({
-            loginTime: -1
-        });
-
-        if (activity) {
-
-            activity.logoutTime = new Date();
-
-            await activity.save();
-        }
-
-        await User.updateOne(
-            { _id: userId, activeSessionId: req.user.sessionId },
+        const sessionResult = await User.updateOne(
+            { _id: req.user.id, activeSessionId: req.user.sessionId },
             { $set: { activeSessionId: null, activeSessionExpiresAt: null } }
         );
+
+        if (sessionResult.modifiedCount > 0) {
+            try {
+                const activity = await LoginActivity.findOne({
+                    userId: req.user.id,
+                    logoutTime: null
+                }).sort({ loginTime: -1 });
+
+                if (activity) {
+                    activity.logoutTime = new Date();
+                    await activity.save();
+                }
+            } catch (activityError) {
+                console.error("Logout activity update error:", activityError);
+            }
+        }
 
         res.status(200).json({
             success: true,
@@ -261,6 +282,7 @@ const deleteAccount = async (req, res) => {
 module.exports = {
     register,
     login,
+    heartbeat,
     logout,
     deleteAccount
 };
