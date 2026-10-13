@@ -1005,7 +1005,7 @@ body {
             </a>
 
 
-            <a href="/index.html" id="logoutBtn">
+            <a href="/logout.html" id="logoutBtn">
                 Logout
             </a>
 
@@ -1920,16 +1920,8 @@ body {
         document
             .getElementById("logoutBtn")
             .addEventListener("click", function(event) {
-
                 event.preventDefault();
-
-                localStorage.removeItem("token");
-
-                localStorage.removeItem("user");
-
-                window.location.href =
-                    "../login.html";
-
+                window.location.href = "/logout.html";
             });
 
 
@@ -1943,6 +1935,7 @@ body {
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>
