@@ -629,7 +629,7 @@ body {
 
         <nav class="top-menu">
             <a href="dashboard.html">Home</a>
-            <a href="/index.html" id="logoutButton">Logout</a>
+            <a href="/logout.html" id="logoutButton">Logout</a>
         </nav>
 
     </header>
@@ -759,6 +759,7 @@ body {
     </div>
 
 <script src="/js/keep-notes-settings.js"></script>
+<script src="/js/session-lifecycle.js"></script>
 </body>
 <script>
 
@@ -806,13 +807,9 @@ body {
 
     document
         .getElementById("logoutButton")
-        .addEventListener("click", function () {
-
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-
-            window.location.href = "/login.html";
-
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+            window.location.href = "/logout.html";
         });
 
 
