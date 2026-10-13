@@ -989,7 +989,7 @@ input {
                     Home
                 </a>
 
-                <a href="/index.html" id="logoutBtn" onclick="logoutUser()">
+                <a href="/logout.html" id="logoutBtn">
     Logout
 </a>
 
@@ -1661,19 +1661,6 @@ input {
 
 
         /* ================================================
-           LOGOUT
-        ================================================= */
-
-        function logoutUser() {
-
-            localStorage.removeItem("token");
-
-            localStorage.removeItem("user");
-
-        }
-
-
-        /* ================================================
            LOAD
         ================================================= */
 
@@ -1725,6 +1712,7 @@ input {
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>
