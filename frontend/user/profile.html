@@ -506,7 +506,7 @@
 
         <nav class="top-menu">
 
-            <a href="/index.html" id="logoutBtn">
+            <a href="/logout.html" id="logoutBtn">
                 Logout
             </a>
 
@@ -937,18 +937,12 @@
     document
         .getElementById("logoutBtn")
         .addEventListener("click", function(event) {
-
             event.preventDefault();
-
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-
-            window.location.href =
-                "../login.html";
-
+            window.location.href = "/logout.html";
         });
 
 </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 </html>
