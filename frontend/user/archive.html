@@ -693,7 +693,7 @@
                     Home
                 </a>
 
-                <a href="/index.html" id="logoutBtn">
+                <a href="/logout.html" id="logoutBtn">
                     Logout
                 </a>
 
@@ -1176,19 +1176,6 @@
 
 
         /* =========================================
-           LOGOUT
-        ========================================= */
-
-        function logoutUser() {
-
-            localStorage.removeItem("token");
-
-            localStorage.removeItem("user");
-
-        }
-
-
-        /* =========================================
            START
         ========================================= */
 
@@ -1214,6 +1201,7 @@
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>
