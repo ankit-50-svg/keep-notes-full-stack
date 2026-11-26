@@ -8,6 +8,10 @@
     <title>Reminders - Keep Notes</title>
 
     <!-- <link rel="stylesheet" href="../assets/css/reminder.css"> -->
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
+    <link rel="stylesheet" href="/css/mobile-responsive.css">
 </head>
 <style>
     /* ==========================================
@@ -118,7 +122,7 @@ body {
 ========================================== */
 
 .sidebar {
-    width: 270px;
+    width: 245px;
 
     flex-shrink: 0;
 
@@ -450,6 +454,7 @@ body {
     align-items: center;
 
     gap: 16px;
+    cursor: pointer;
 
     padding: 18px;
 
@@ -460,6 +465,11 @@ body {
     border-radius: 12px;
 
     transition: 0.2s;
+}
+
+.reminder-card.selected {
+    border-color: #f4b400;
+    box-shadow: 0 0 0 2px rgba(244, 180, 0, 0.2);
 }
 
 .reminder-card:hover {
@@ -502,6 +512,9 @@ body {
     font-size: 14px;
 
     font-weight: 700;
+    font-family: inherit;
+    padding: 0;
+    background: transparent;
 }
 
 .reminder-card.completed .reminder-check {
@@ -542,22 +555,30 @@ body {
 }
 
 
-/* DELETE */
-
-.delete-reminder {
-    border: none;
-
-    background: transparent;
-
-    cursor: pointer;
-
-    opacity: 0.5;
-
-    font-size: 15px;
+.reminder-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
 }
 
-.delete-reminder:hover {
-    opacity: 1;
+.reminder-actions[hidden] {
+    display: none;
+}
+
+.reminder-actions button {
+    padding: 8px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #5f6368;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.reminder-actions .delete-reminder {
+    border-color: #f1c7c3;
+    color: #d93025;
 }
 
 
@@ -722,23 +743,37 @@ body {
     border-color: #f4b400;
 }
 
-.sms-fallback-option {
+.notification-options {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.notification-method-option {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 14px;
     color: #202124;
     font-size: 12px;
 }
 
-.sms-fallback-option input {
+.notification-method-option input {
     width: 16px;
     height: 16px;
     accent-color: #b27b00;
 }
 
 .sms-phone-input {
+    width: 100%;
+    padding: 12px;
     margin-top: 10px;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.sms-phone-input[hidden] {
+    display: none;
 }
 
 .sms-phone-input:disabled {
@@ -750,6 +785,13 @@ body {
     display: block;
     margin-top: 8px;
     line-height: 1.5;
+}
+
+.reminder-sync-status {
+    display: block;
+    margin: -8px 0 14px;
+    color: #b3261e;
+    font-size: 12px;
 }
 
 .form-row {
@@ -808,97 +850,29 @@ body {
 
 
 /* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 800px) {
-
-    .top-navbar {
-        padding: 0 18px;
-    }
-
-    .sidebar {
-        width: 220px;
-    }
-
-    .main-content {
-        padding: 30px 20px;
-    }
-
-    .page-header {
-        align-items: flex-start;
-
-        flex-direction: column;
-    }
-
-    .reminder-stats {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-/* ==========================================
    SMALL MOBILE
 ========================================== */
 
 @media (max-width: 600px) {
 
-    .top-navbar {
-        height: 60px;
-    }
-
-    .logo {
-        font-size: 17px;
-    }
-
-    .logo-icon {
-        width: 34px;
-        height: 34px;
-    }
-
-    .top-menu {
-        gap: 12px;
-    }
-
-    .top-menu a {
-        font-size: 11px;
-    }
-
-    .dashboard {
-        display: block;
-    }
-
-    .sidebar {
-        width: 100%;
-
-        display: flex;
-
-        overflow-x: auto;
-
-        padding: 10px;
-
-        border-right: none;
-
-        border-bottom: 1px solid #dadce0;
-    }
-
-    .sidebar-item {
-        min-width: max-content;
-
-        margin: 0 3px;
-
-        padding: 10px 12px;
-
-        font-size: 11px;
-    }
-
-    .main-content {
-        padding: 25px 15px;
-    }
-
     .page-header h1 {
         font-size: 28px;
+        letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+        line-height: 1.5;
+    }
+
+    .stat-card {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .stat-icon {
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
     }
 
     .create-reminder-btn {
@@ -911,67 +885,66 @@ body {
 
     .reminder-card {
         align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .reminder-content {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .reminder-actions {
+        flex: 1 0 100%;
+        justify-content: flex-end;
     }
 
     .reminder-meta {
         flex-direction: column;
-
         gap: 5px;
     }
 
+    .section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .empty-state {
+        min-height: 240px;
+        padding: 24px 16px;
+    }
+
+    .modal-overlay {
+        padding: 12px;
+    }
+
     .modal {
-        padding: 25px 20px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 24px 16px;
     }
 
 }
 
 @media (max-width: 850px) {
-    body:has(.sidebar-item) .dashboard {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: stretch;
-        min-height: 0;
-    }
-
-    body:has(.sidebar-item) .sidebar {
-        position: relative !important;
-        display: flex !important;
-        flex: 0 0 clamp(112px, 28vw, 145px) !important;
-        flex-direction: column !important;
-        align-items: stretch;
-        gap: 4px;
-        width: clamp(112px, 28vw, 145px) !important;
-        max-width: clamp(112px, 28vw, 145px) !important;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
-        padding: 10px 6px !important;
-        border-right: 1px solid #dadce0 !important;
-        border-bottom: 0 !important;
-    }
-
-    body:has(.sidebar-item) .sidebar-item {
-        flex: 0 0 auto;
-        min-width: 0;
-        width: 100%;
-        white-space: normal;
-        line-height: 1.2;
-        margin: 0 !important;
-        padding: 10px 7px !important;
-        gap: 7px;
-        font-size: 11px;
-    }
-
-    body:has(.sidebar-item) .main-content {
-        width: auto !important;
-        max-width: none;
-        min-width: 0;
-        flex: 1 1 auto;
-        padding: 18px 12px !important;
+    .top-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
     }
 
     .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
         margin-bottom: 24px;
+    }
+
+    .create-reminder-btn {
+        width: 100%;
     }
 
     .reminder-stats {
@@ -981,7 +954,124 @@ body {
     }
 
     .reminder-section {
+        width: 100%;
         max-width: 100%;
+        margin: 24px auto;
+    }
+}
+
+@media (max-width: 800px) {
+    .dashboard .sidebar {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        scrollbar-width: none;
+    }
+
+    .dashboard .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .create-reminder-btn {
+        width: min(100%, 300px);
+        align-self: center;
+    }
+
+    .reminder-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+    .stat-card {
+        min-width: 0;
+        gap: 9px;
+        padding: 12px;
+    }
+
+    .stat-icon {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+    }
+
+    .stat-number {
+        font-size: 20px;
+    }
+
+    .stat-title {
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    .reminder-stats .stat-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .empty-state {
+        width: min(100%, 300px);
+        margin: 0 auto;
+    }
+
+    .reminder-card {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        align-items: start;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .reminder-check {
+        width: 40px;
+        height: 40px;
+    }
+
+    .reminder-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .reminder-content h3,
+    .reminder-content p {
+        overflow-wrap: anywhere;
+    }
+
+    .reminder-meta {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+    }
+
+    .reminder-actions {
+        grid-column: 1 / -1;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .reminder-actions button {
+        flex: 1 1 100px;
+        min-height: 40px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 430px) {
+    .reminder-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reminder-stats .stat-card:last-child {
+        grid-column: auto;
     }
 }
 </style>
@@ -1005,7 +1095,7 @@ body {
             </a>
 
 
-            <a href="/index.html" id="logoutBtn">
+            <a href="/logout.html" id="logoutBtn">
                 Logout
             </a>
 
@@ -1184,6 +1274,7 @@ body {
 
                 </div>
 
+                <span class="reminder-sync-status" id="reminderSyncStatus" role="status" aria-live="polite"></span>
 
                 <!-- Empty State -->
 
@@ -1265,6 +1356,7 @@ body {
                         id="reminderTitle"
                         rows="2"
                         placeholder="e.g. Complete project documentation"
+                        maxlength="300"
                         required
                     ></textarea>
 
@@ -1315,18 +1407,24 @@ body {
                         id="reminderDescription"
                         rows="4"
                         placeholder="Add some details..."
+                        maxlength="2000"
                     ></textarea>
 
                 </div>
 
                 <div class="notification-help">
-                    Browser notification appears on this device after saving. If it is unavailable or denied, choose SMS fallback. SMS sends immediately after saving and requires server-side Twilio setup.
-                    <br>
-                    <button type="button" id="enableNotificationsBtn">Enable notifications</button>
-                    <label class="sms-fallback-option" for="smsFallback">
-                        <input type="checkbox" id="smsFallback">
-                        <span>Send an SMS if browser notifications are off</span>
-                    </label>
+                    Choose where to receive a notification at the reminder's scheduled date and time:
+                    Email/SMS delivery requires SMTP or Twilio to be configured on the server.
+                    <div class="notification-options" role="radiogroup" aria-label="Reminder notification method">
+                        <label class="notification-method-option" for="notificationEmail">
+                            <input type="radio" name="notificationMethod" id="notificationEmail" value="email" checked>
+                            <span>Email: <span id="emailNotificationTarget"></span></span>
+                        </label>
+                        <label class="notification-method-option" for="notificationSms">
+                            <input type="radio" name="notificationMethod" id="notificationSms" value="sms">
+                            <span>SMS to a mobile number</span>
+                        </label>
+                    </div>
                     <input
                         class="sms-phone-input"
                         type="tel"
@@ -1335,8 +1433,11 @@ body {
                         autocomplete="tel"
                         pattern="\+[1-9][0-9]{7,14}"
                         title="Use international format, for example +14155552671"
+                        hidden
                         disabled
                     >
+                    <br>
+                    <button type="button" id="enableNotificationsBtn">Enable browser notifications on this device</button>
                     <span class="notification-status" id="notificationStatus" role="status" aria-live="polite"></span>
                 </div>
 
@@ -1386,6 +1487,21 @@ body {
 
         }
 
+        let currentUser = null;
+        try {
+            currentUser = JSON.parse(localStorage.getItem("user") || "null");
+        } catch (error) {
+            console.error("Could not read the signed-in user for reminders:", error);
+        }
+
+        const currentUserId = currentUser && (currentUser._id || currentUser.id);
+        if (!currentUserId) {
+            window.location.replace("../login.html");
+            throw new Error("Signed-in user information is missing.");
+        }
+
+        const reminderStorageKey = `keepNotesReminders_${String(currentUserId)}`;
+
 
         // ==========================================
         // ELEMENTS
@@ -1427,33 +1543,164 @@ body {
         const completedReminders =
             document.getElementById("completedReminders");
 
-        const smsFallbackCheckbox = document.getElementById("smsFallback");
         const smsPhoneNumber = document.getElementById("smsPhoneNumber");
+        const notificationEmailRadio = document.getElementById("notificationEmail");
+        const notificationSmsRadio = document.getElementById("notificationSms");
+        const emailNotificationTarget = document.getElementById("emailNotificationTarget");
+        const notificationStatus = document.getElementById("notificationStatus");
+        const reminderSyncStatus = document.getElementById("reminderSyncStatus");
+        const reminderDateInput = document.getElementById("reminderDate");
+        const modalTitle = modal.querySelector(".modal-header h2");
+        const modalLabel = modal.querySelector(".modal-label");
+        const modalDescription = modal.querySelector(".modal-header p");
+        const saveReminderBtn = reminderForm.querySelector(".save-btn");
+        createReminderBtn.disabled = true;
+        emptyAddBtn.disabled = true;
 
 
         // ==========================================
         // REMINDER DATA
         // ==========================================
 
-        let reminders =
-            JSON.parse(
-                localStorage.getItem("keepNotesReminders")
-            ) || [];
+        let reminders = [];
+        const localReminders = JSON.parse(localStorage.getItem(reminderStorageKey) || "[]");
+        let selectedReminderId = null;
+        let editingReminderId = null;
+        let editingReminderOriginalDate = null;
+
+        emailNotificationTarget.textContent = currentUser.email || "your signed-in email";
+
+        function updateNotificationFields() {
+            const useSms = notificationSmsRadio.checked;
+            smsPhoneNumber.hidden = !useSms;
+            smsPhoneNumber.disabled = !useSms;
+            smsPhoneNumber.required = useSms;
+        }
+
+        function reminderPayload(reminder) {
+            return {
+                title: reminder.title,
+                description: reminder.description || "",
+                date: reminder.date,
+                time: reminder.time,
+                scheduledAt: new Date(`${reminder.date}T${reminder.time}`).toISOString(),
+                notificationMethod: reminder.notificationMethod || "email",
+                phone: reminder.phone || "",
+                completed: Boolean(reminder.completed)
+            };
+        }
+
+        async function reminderRequest(url, options) {
+            const response = await fetch(url, {
+                ...options,
+                headers: {
+                    "Authorization": `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                    ...(options && options.headers)
+                }
+            });
+            const contentType = response.headers.get("content-type") || "";
+            if (!contentType.toLowerCase().includes("application/json")) {
+                if (response.status === 404) {
+                    throw new Error("Reminder API not found. Restart the backend server, then refresh this page.");
+                }
+                throw new Error("The reminder server returned an invalid response. Restart the backend and try again.");
+            }
+
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.message || "The reminder request failed.");
+            }
+            return result;
+        }
+
+        async function saveReminderToServer(reminder) {
+            const result = await reminderRequest(
+                `/api/reminders/${encodeURIComponent(reminder.id)}`,
+                {
+                    method: "PUT",
+                    body: JSON.stringify(reminderPayload(reminder))
+                }
+            );
+            return result.reminder;
+        }
+
+        async function loadReminders() {
+            try {
+                let result = await reminderRequest("/api/reminders", { method: "GET" });
+                const serverIds = new Set(result.reminders.map(reminder => String(reminder.id)));
+                const localOnlyReminders = localReminders.filter(
+                    reminder => !serverIds.has(String(reminder.id))
+                );
+
+                for (const reminder of localOnlyReminders) {
+                    await saveReminderToServer({
+                        ...reminder,
+                        notificationMethod: reminder.notificationMethod || "email"
+                    });
+                }
+
+                if (localOnlyReminders.length > 0) {
+                    result = await reminderRequest("/api/reminders", { method: "GET" });
+                }
+
+                reminders = result.reminders;
+                localStorage.setItem(reminderStorageKey, JSON.stringify(reminders));
+            } catch (error) {
+                reminders = localReminders;
+                reminderSyncStatus.textContent = `${error.message} Local reminders are shown, but scheduled email/SMS delivery needs the reminder API.`;
+            }
+
+            createReminderBtn.disabled = false;
+            emptyAddBtn.disabled = false;
+            renderReminders();
+            checkDueReminders();
+        }
 
 
         // ==========================================
         // OPEN MODAL
         // ==========================================
 
-        function openModal() {
+        function openModal(reminder) {
+            reminderForm.reset();
+            smsPhoneNumber.value = "";
+            notificationEmailRadio.checked = true;
+            notificationStatus.textContent = "";
+            updateNotificationFields();
+            editingReminderId = reminder ? reminder.id : null;
+            editingReminderOriginalDate = reminder ? reminder.date : null;
+            const today = getLocalDateString();
+            reminderDateInput.min = today;
+            reminderDateInput.setCustomValidity("");
 
-            modal.classList.add("show");
-
-            const dateInput = document.getElementById("reminderDate");
-            if (!dateInput.value) {
-                dateInput.value = getLocalDateString();
+            if (reminder) {
+                if (reminder.date < today) {
+                    reminderDateInput.min = reminder.date;
+                }
+                document.getElementById("reminderTitle").value = reminder.title;
+                reminderDateInput.value = reminder.date;
+                document.getElementById("reminderTime").value = reminder.time;
+                document.getElementById("reminderDescription").value = reminder.description || "";
+                if (reminder.notificationMethod === "sms") {
+                    notificationSmsRadio.checked = true;
+                    smsPhoneNumber.value = reminder.phone || "";
+                } else {
+                    notificationEmailRadio.checked = true;
+                }
+                updateNotificationFields();
+                modalLabel.textContent = "EDIT REMINDER";
+                modalTitle.textContent = "Edit Reminder";
+                modalDescription.textContent = "Update this reminder.";
+                saveReminderBtn.textContent = "Save Changes";
+            } else {
+                reminderDateInput.value = today;
+                modalLabel.textContent = "NEW REMINDER";
+                modalTitle.textContent = "Create Reminder";
+                modalDescription.textContent = "Add a reminder for an important task.";
+                saveReminderBtn.textContent = "Save Reminder";
             }
-
+            modal.classList.add("show");
         }
 
 
@@ -1485,57 +1732,19 @@ body {
         }
 
 
-        async function notifyReminderSaved(reminder) {
-            if (!window.KeepNotesSettings.load().browserNotifications) return false;
-            if (!("Notification" in window)) return;
-
-            try {
-                let permission = Notification.permission;
-                if (permission === "default") {
-                    permission = await Notification.requestPermission();
-                }
-
-                if (permission !== "granted") return false;
-
-                new Notification("Reminder saved", {
-                    body: reminder.title.replace(/\s+/g, " ")
-                });
-                return true;
-            } catch (error) {
-                return false;
-            }
-        }
-
-
-        async function sendReminderSms(reminder, recipient) {
-            const response = await fetch("/api/reminders/sms", {
-                method: "POST",
-                headers: {
-                    "Authorization": `Bearer ${token}`,
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    recipient,
-                    title: reminder.title,
-                    date: reminder.date,
-                    time: reminder.time
-                })
-            });
-
-            const result = await response.json();
-            return { ok: response.ok, message: result.message };
-        }
-
-
         createReminderBtn.addEventListener(
             "click",
-            openModal
+            function () {
+                openModal();
+            }
         );
 
 
         emptyAddBtn.addEventListener(
             "click",
-            openModal
+            function () {
+                openModal();
+            }
         );
 
 
@@ -1543,10 +1752,10 @@ body {
             .getElementById("enableNotificationsBtn")
             .addEventListener("click", enableNotifications);
 
-        smsFallbackCheckbox.addEventListener("change", function () {
-            smsPhoneNumber.disabled = !this.checked;
-            smsPhoneNumber.required = this.checked;
-            if (this.checked) smsPhoneNumber.focus();
+        notificationEmailRadio.addEventListener("change", updateNotificationFields);
+        notificationSmsRadio.addEventListener("change", function () {
+            updateNotificationFields();
+            smsPhoneNumber.focus();
         });
 
 
@@ -1559,6 +1768,9 @@ body {
             modal.classList.remove("show");
 
             reminderForm.reset();
+            editingReminderId = null;
+            editingReminderOriginalDate = null;
+            reminderDateInput.setCustomValidity("");
 
         }
 
@@ -1593,9 +1805,17 @@ body {
                         .trim();
 
                 const date =
-                    document
-                        .getElementById("reminderDate")
-                        .value;
+                    reminderDateInput.value;
+
+                const isUnchangedPastDate =
+                    editingReminderId !== null &&
+                    date === editingReminderOriginalDate;
+                if (date < getLocalDateString() && !isUnchangedPastDate) {
+                    reminderDateInput.setCustomValidity("Please choose today or a future date.");
+                    reminderDateInput.reportValidity();
+                    reminderDateInput.setCustomValidity("");
+                    return;
+                }
 
                 const time =
                     document
@@ -1608,49 +1828,46 @@ body {
                         .value
                         .trim();
 
-                const useSmsFallback = smsFallbackCheckbox.checked;
-                const smsRecipient = smsPhoneNumber.value.trim();
-
+                const isNewReminder = editingReminderId === null;
+                const existingReminder = reminders.find(item => item.id === editingReminderId);
+                if (!isNewReminder && !existingReminder) {
+                    closeReminderModal();
+                    renderReminders();
+                    alert("This reminder is no longer available. Please select it again.");
+                    return;
+                }
 
                 const reminder = {
-
-                    id: Date.now(),
-
-                    title: title,
-
-                    date: date,
-
-                    time: time,
-
-                    description: description,
-
-                    completed: false
-
+                    ...(existingReminder || {}),
+                    id: isNewReminder ? Date.now() : editingReminderId,
+                    title,
+                    date,
+                    time,
+                    description,
+                    notificationMethod: notificationSmsRadio.checked ? "sms" : "email",
+                    phone: notificationSmsRadio.checked ? smsPhoneNumber.value.trim() : "",
+                    completed: existingReminder ? existingReminder.completed : false
                 };
 
-
-                reminders.push(reminder);
-
-
-                localStorage.setItem(
-                    "keepNotesReminders",
-                    JSON.stringify(reminders)
-                );
-
-
-                closeReminderModal();
-
-                renderReminders();
-
-                const browserNotified = await notifyReminderSaved(reminder);
-
-                if (useSmsFallback && !browserNotified) {
-                    try {
-                        const smsResult = await sendReminderSms(reminder, smsRecipient);
-                        alert(smsResult.message);
-                    } catch (error) {
-                        alert("Reminder saved, but SMS could not be sent. Check the server connection and SMS setup.");
+                saveReminderBtn.disabled = true;
+                try {
+                    const savedReminder = await saveReminderToServer(reminder);
+                    if (isNewReminder) {
+                        reminders.push(savedReminder);
+                    } else {
+                        reminders = reminders.map(item =>
+                            item.id === editingReminderId ? savedReminder : item
+                        );
                     }
+                    localStorage.setItem(reminderStorageKey, JSON.stringify(reminders));
+                    reminderSyncStatus.textContent = "";
+                    closeReminderModal();
+                    renderReminders();
+                } catch (error) {
+                    notificationStatus.textContent = error.message;
+                    alert(error.message);
+                } finally {
+                    saveReminderBtn.disabled = false;
                 }
 
             }
@@ -1661,16 +1878,28 @@ body {
         // DELETE REMINDER
         // ==========================================
 
-        function deleteReminder(id) {
+        async function deleteReminder(id) {
+            if (!window.confirm("Are you sure you want to delete this reminder?")) {
+                return;
+            }
 
-            reminders =
-                reminders.filter(
-                    reminder => reminder.id !== id
-                );
+            try {
+                await reminderRequest(`/api/reminders/${encodeURIComponent(id)}`, {
+                    method: "DELETE"
+                });
+            } catch (error) {
+                alert(error.message);
+                return;
+            }
 
+            reminders = reminders.filter(reminder => reminder.id !== id);
+
+            if (selectedReminderId === id) {
+                selectedReminderId = null;
+            }
 
             localStorage.setItem(
-                "keepNotesReminders",
+                reminderStorageKey,
                 JSON.stringify(reminders)
             );
 
@@ -1684,25 +1913,27 @@ body {
         // COMPLETE REMINDER
         // ==========================================
 
-        function completeReminder(id) {
+        async function completeReminder(id) {
+            const reminder = reminders.find(item => item.id === id);
+            if (!reminder) return;
+            const updatedReminder = {
+                ...reminder,
+                completed: !reminder.completed
+            };
 
-            reminders =
-                reminders.map(function(reminder) {
-
-                    if (reminder.id === id) {
-
-                        reminder.completed =
-                            !reminder.completed;
-
-                    }
-
-                    return reminder;
-
-                });
+            try {
+                const savedReminder = await saveReminderToServer(updatedReminder);
+                reminders = reminders.map(item =>
+                    item.id === id ? savedReminder : item
+                );
+            } catch (error) {
+                alert(error.message);
+                return;
+            }
 
 
             localStorage.setItem(
-                "keepNotesReminders",
+                reminderStorageKey,
                 JSON.stringify(reminders)
             );
 
@@ -1710,6 +1941,30 @@ body {
             renderReminders();
 
         }
+
+        reminderList.addEventListener("click", function (event) {
+            const card = event.target.closest(".reminder-card");
+            if (!card) return;
+
+            const reminderId = Number(card.dataset.reminderId);
+            const action = event.target.closest("[data-reminder-action]");
+
+            if (action) {
+                if (action.dataset.reminderAction === "complete") {
+                    void completeReminder(reminderId);
+                } else if (action.dataset.reminderAction === "edit") {
+                    const reminder = reminders.find(item => item.id === reminderId);
+                    if (reminder) openModal(reminder);
+                } else if (action.dataset.reminderAction === "delete") {
+                    deleteReminder(reminderId);
+                }
+                return;
+            }
+
+            selectedReminderId =
+                selectedReminderId === reminderId ? null : reminderId;
+            renderReminders();
+        });
 
 
         // ==========================================
@@ -1790,17 +2045,24 @@ body {
                     "reminder-card" +
                     (reminder.completed
                         ? " completed"
+                        : "") +
+                    (selectedReminderId === reminder.id
+                        ? " selected"
                         : "");
+                card.dataset.reminderId = String(reminder.id);
 
 
                 card.innerHTML = `
 
-                    <div class="reminder-check"
-                         onclick="completeReminder(${reminder.id})">
+                    <button
+                        type="button"
+                        class="reminder-check"
+                        data-reminder-action="complete"
+                        aria-label="${reminder.completed ? "Mark as incomplete" : "Mark as complete"}">
 
                         ${reminder.completed ? "✓" : ""}
 
-                    </div>
+                    </button>
 
 
                     <div class="reminder-content">
@@ -1824,19 +2086,20 @@ body {
                             <span>
                                 ⏰ ${reminder.time}
                             </span>
+                            <span>
+                                ${reminder.notificationMethod === "sms" ? "SMS" : "Email"} notification · ${escapeHTML(reminder.deliveryStatus || "pending")}
+                            </span>
 
                         </div>
+                        ${reminder.deliveryError ? `<small class="notification-status">${escapeHTML(reminder.deliveryError)}</small>` : ""}
 
                     </div>
 
 
-                    <button
-                        class="delete-reminder"
-                        onclick="deleteReminder(${reminder.id})"
-                        title="Delete reminder"
-                    >
-                        🗑
-                    </button>
+                    <div class="reminder-actions" ${selectedReminderId === reminder.id ? "" : "hidden"}>
+                        <button type="button" data-reminder-action="edit">Edit</button>
+                        <button type="button" class="delete-reminder" data-reminder-action="delete">Delete</button>
+                    </div>
 
                 `;
 
@@ -1912,6 +2175,40 @@ body {
             localStorage.setItem(notifiedKey, JSON.stringify([...notifiedIds]));
         }
 
+        async function refreshReminderDeliveryStatuses() {
+            if (reminders.length === 0) return;
+
+            try {
+                const result = await reminderRequest("/api/reminders", { method: "GET" });
+                const latestById = new Map(
+                    result.reminders.map(reminder => [reminder.id, reminder])
+                );
+                let changed = false;
+                reminders = reminders.map(reminder => {
+                    const latest = latestById.get(reminder.id);
+                    if (!latest || (latest.deliveryStatus === reminder.deliveryStatus &&
+                        latest.deliveryError === reminder.deliveryError)) {
+                        return reminder;
+                    }
+                    changed = true;
+                    return {
+                        ...reminder,
+                        deliveryStatus: latest.deliveryStatus,
+                        deliveryError: latest.deliveryError
+                    };
+                });
+
+                if (changed) {
+                    localStorage.setItem(reminderStorageKey, JSON.stringify(reminders));
+                    renderReminders();
+                }
+                reminderSyncStatus.textContent = "";
+            } catch (error) {
+                console.error("Could not refresh reminder delivery status:", error.message);
+                reminderSyncStatus.textContent = `Reminder delivery status could not be refreshed: ${error.message}`;
+            }
+        }
+
 
         // ==========================================
         // LOGOUT
@@ -1920,16 +2217,8 @@ body {
         document
             .getElementById("logoutBtn")
             .addEventListener("click", function(event) {
-
                 event.preventDefault();
-
-                localStorage.removeItem("token");
-
-                localStorage.removeItem("user");
-
-                window.location.href =
-                    "../login.html";
-
+                window.location.href = "/logout.html";
             });
 
 
@@ -1937,12 +2226,13 @@ body {
         // INITIAL LOAD
         // ==========================================
 
-        renderReminders();
-        checkDueReminders();
+        void loadReminders();
         window.setInterval(checkDueReminders, 15000);
+        window.setInterval(refreshReminderDeliveryStatuses, 15000);
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>

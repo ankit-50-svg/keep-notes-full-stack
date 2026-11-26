@@ -4,7 +4,6 @@
 
 <head>
 
-    ```
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -230,6 +229,7 @@
 
         .topbar {
             height: 72px;
+            width: 100%;
 
             background: rgba(255, 255, 255, 0.95);
 
@@ -239,7 +239,7 @@
 
             align-items: center;
 
-            justify-content: space-between;
+            justify-content: flex-end;
 
             padding: 0 32px;
 
@@ -1147,7 +1147,6 @@
 
         }
     </style>
-    ```
 
 </head>
 
@@ -1155,7 +1154,6 @@
 
     <div class="app">
 
-        ```
         <!-- =====================================================
      SIDEBAR
 ====================================================== -->
@@ -1298,6 +1296,11 @@
 
                 </a>
 
+                <a href="/admin/admin-login.html" class="menu-item admin-logout" id="adminLogoutButton" aria-label="Log out">
+                    <span class="menu-icon">↪</span>
+                    <span class="menu-text">Log out</span>
+                </a>
+
             </div>
 
         </aside>
@@ -1314,17 +1317,6 @@
             <!-- TOPBAR -->
 
             <header class="topbar">
-
-
-                <div class="search-box">
-
-                    <span class="search-icon">
-                        🔍
-                    </span>
-
-                    <input type="text" id="topSearch" placeholder="Search users, activity...">
-
-                </div>
 
 
                 <div class="top-right">
@@ -1768,41 +1760,80 @@
 
         const activitySearch =
             document.getElementById("activitySearch");
+        const activityTypeFilter =
+            document.getElementById("activityType");
+        const activityStatusFilter =
+            document.getElementById("statusFilter");
+
+        function filterLoginActivity() {
+            const query = activitySearch
+                ? activitySearch.value.trim().toLowerCase()
+                : "";
+            const type = activityTypeFilter ? activityTypeFilter.value : "all";
+            const status = activityStatusFilter ? activityStatusFilter.value : "all";
+            const hasActiveFilters =
+                Boolean(query) || type !== "all" || status !== "all";
+            const activityTable =
+                document.getElementById("activityTable");
+
+            if (!activityTable) return;
+
+            const oldEmptyRow =
+                activityTable.querySelector(".activity-search-empty");
+            if (oldEmptyRow) oldEmptyRow.remove();
+
+            const rows = Array.from(activityTable.querySelectorAll("tr"));
+            let hasMatchingRecord = false;
+            let visibleRecords = 0;
+
+            rows.forEach(function (row) {
+                if (row.querySelector(".empty-state")) {
+                    row.style.display = hasActiveFilters ? "none" : "";
+                    if (!hasActiveFilters) hasMatchingRecord = true;
+                    return;
+                }
+
+                const searchMatch =
+                    !query || row.textContent.toLowerCase().includes(query);
+                const typeMatch =
+                    type === "all" || row.dataset.activityType === type;
+                const statusMatch =
+                    status === "all" || row.dataset.activityStatus === status;
+                const matches = searchMatch && typeMatch && statusMatch;
+                row.style.display = matches ? "" : "none";
+                if (matches) {
+                    hasMatchingRecord = true;
+                    visibleRecords += 1;
+                }
+            });
+
+            if (hasActiveFilters && !hasMatchingRecord) {
+                const row = document.createElement("tr");
+                row.className = "activity-search-empty";
+                row.innerHTML =
+                    '<td colspan="6" style="text-align:center;padding:25px;">No matching activity records found.</td>';
+                activityTable.appendChild(row);
+            }
+
+            const recordCount = document.getElementById("recordCount");
+            const paginationInfo = document.getElementById("paginationInfo");
+            if (recordCount) {
+                recordCount.textContent =
+                    `${visibleRecords} ${visibleRecords === 1 ? "record" : "records"}`;
+            }
+            if (paginationInfo) {
+                paginationInfo.textContent = `Showing ${visibleRecords} records`;
+            }
+        }
 
         if (activitySearch) {
-
-            activitySearch.addEventListener(
-                "input",
-                function () {
-
-                    const searchValue =
-                        this.value.toLowerCase();
-
-                    const rows =
-                        document.querySelectorAll(
-                            "#activityTable tr"
-                        );
-
-                    rows.forEach(function (row) {
-
-                        const text =
-                            row.textContent.toLowerCase();
-
-                        if (text.includes(searchValue)) {
-
-                            row.style.display = "";
-
-                        } else {
-
-                            row.style.display = "none";
-
-                        }
-
-                    });
-
-                }
-            );
-
+            activitySearch.addEventListener("input", filterLoginActivity);
+        }
+        if (activityTypeFilter) {
+            activityTypeFilter.addEventListener("change", filterLoginActivity);
+        }
+        if (activityStatusFilter) {
+            activityStatusFilter.addEventListener("change", filterLoginActivity);
         }
 
 
@@ -1826,7 +1857,6 @@
                 search.value = "";
             }
 
-
             if (activityType) {
                 activityType.value = "all";
             }
@@ -1837,7 +1867,7 @@
             }
 
 
-            loadLoginActivity();
+            filterLoginActivity();
 
         }
 
@@ -1939,13 +1969,24 @@
                         data.todayLogouts;
                 }
 
+                const failedAttemptsElement =
+                    document.getElementById("failedAttempts");
+                if (failedAttemptsElement) {
+                    failedAttemptsElement.textContent =
+                        Array.isArray(data.failedAttempts)
+                            ? data.failedAttempts.length
+                            : 0;
+                }
+
                 /* =================================================
                    RENDER TABLE
                 ================================================= */
 
                 renderActivities(
-                    data.activities
+                    data.activities,
+                    data.failedAttempts
                 );
+                filterLoginActivity();
 
 
             } catch (error) {
@@ -1964,7 +2005,17 @@
            RENDER LOGIN ACTIVITIES
         ===================================================== */
 
-        function renderActivities(activities) {
+        function escapeActivityHtml(value) {
+            return String(value || "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function renderActivities(activities, failedAttempts) {
 
             const activityTable =
                 document.getElementById(
@@ -2001,10 +2052,43 @@
                NO DATA
             ================================================= */
 
-            if (
-                !activities ||
-                activities.length === 0
-            ) {
+            const events = [];
+            (activities || []).forEach(function (activity) {
+                if (activity.loginTime) {
+                    events.push({
+                        ...activity,
+                        eventType: "login",
+                        eventStatus: "success",
+                        eventTime: activity.loginTime
+                    });
+                }
+
+                if (activity.logoutTime) {
+                    events.push({
+                        ...activity,
+                        eventType: "logout",
+                        eventStatus: "logout",
+                        eventTime: activity.logoutTime
+                    });
+                }
+            });
+
+            (failedAttempts || []).forEach(function (attempt) {
+                events.push({
+                    _id: attempt._id,
+                    name: "Unknown user",
+                    email: "Identity unavailable",
+                    eventType: "failed",
+                    eventStatus: "failed",
+                    eventTime: attempt.createdAt
+                });
+            });
+
+            events.sort(function (left, right) {
+                return new Date(right.eventTime) - new Date(left.eventTime);
+            });
+
+            if (events.length === 0) {
 
                 activityTable.innerHTML = `
 
@@ -2052,14 +2136,14 @@
                CREATE TABLE ROWS
             ================================================= */
 
-            activities.forEach(function (activity) {
+            events.forEach(function (activity) {
 
 
                 /* DATE & TIME */
 
                 const dateTime =
-                    activity.loginTime
-                        ? new Date(activity.loginTime)
+                    activity.eventTime
+                        ? new Date(activity.eventTime)
                         : null;
 
 
@@ -2099,6 +2183,21 @@
 
                 const row =
                     document.createElement("tr");
+                row.dataset.activityType = activity.eventType;
+                row.dataset.activityStatus = activity.eventStatus;
+                const activityLabels = {
+                    login: "Login",
+                    logout: "Logout",
+                    failed: "Failed Login"
+                };
+                const statusLabels = {
+                    success: "Success",
+                    logout: "Logged Out",
+                    failed: "Failed"
+                };
+                const safeName = escapeActivityHtml(activity.name || "Unknown User");
+                const safeEmail = escapeActivityHtml(activity.email || "--");
+                const statusClass = activity.eventStatus === "success" ? "active" : "";
 
 
                 row.innerHTML = `
@@ -2110,17 +2209,17 @@
                 <div class="user">
 
                     <div class="user-avatar">
-                        ${initial}
+                        ${escapeActivityHtml(initial)}
                     </div>
 
                     <div>
 
                         <span class="user-name">
-                            ${activity.name || "Unknown User"}
+                            ${safeName}
                         </span>
 
                         <span class="user-email">
-                            ${activity.email || "--"}
+                            ${safeEmail}
                         </span>
 
                     </div>
@@ -2133,7 +2232,7 @@
             <!-- ACTIVITY -->
 
             <td>
-                Login
+                ${activityLabels[activity.eventType]}
             </td>
 
 
@@ -2141,8 +2240,8 @@
 
             <td>
 
-                <span class="status active">
-                    Success
+                <span class="status ${statusClass}">
+                    ${statusLabels[activity.eventStatus]}
                 </span>
 
             </td>
@@ -2176,7 +2275,7 @@
                     class="action manage"
                     onclick="viewActivity('${activity._id}')">
 
-                    View
+                    ${activity.eventType === "failed" ? "—" : "View"}
 
                 </button>
 
@@ -2202,6 +2301,10 @@
 
     </script>
 
+    <script src="/admin/admin-appearance.js" defer></script>
+    <script src="/admin/admin-notifications.js" defer></script>
+    <script src="/admin/admin-system.js" defer></script>
+    <script src="/admin/admin-logout.js" defer></script>
 </body>
 
 </html>

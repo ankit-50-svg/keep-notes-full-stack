@@ -4,7 +4,6 @@
 
 <head>
 
-```
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -218,6 +217,7 @@
 
     .topbar {
         height: 72px;
+        width: 100%;
 
         background: rgba(255, 255, 255, 0.95);
 
@@ -225,7 +225,7 @@
 
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-end;
 
         padding: 0 32px;
 
@@ -779,6 +779,8 @@
 
         align-items: center;
 
+        flex-wrap: wrap;
+
         gap: 10px;
     }
 
@@ -1083,7 +1085,6 @@
     }
 
 </style>
-```
 
 </head>
 
@@ -1091,7 +1092,6 @@
 
 <div class="app">
 
-```
 <!-- =====================================================
      SIDEBAR
 ====================================================== -->
@@ -1241,6 +1241,11 @@
 
         </a>
 
+        <a href="/admin/admin-login.html" class="menu-item admin-logout" id="adminLogoutButton" aria-label="Log out">
+            <span class="menu-icon">↪</span>
+            <span class="menu-text">Log out</span>
+        </a>
+
     </div>
 
 </aside>
@@ -1257,21 +1262,6 @@
     <!-- TOPBAR -->
 
     <header class="topbar">
-
-
-        <div class="search-box">
-
-            <span class="search-icon">
-                🔍
-            </span>
-
-            <input
-                type="text"
-                id="topSearch"
-                placeholder="Search users, activity..."
-            >
-
-        </div>
 
 
         <div class="top-right">
@@ -1666,7 +1656,6 @@
     </div>
 
 </main>
-```
 
 </div>
 
@@ -1702,27 +1691,135 @@
        SEARCH
     ===================================================== */
 
-    const feedbackSearch =
-        document.getElementById("feedbackSearch");
+    const feedbackSearch = document.getElementById("feedbackSearch");
+    const ratingFilter = document.getElementById("ratingFilter");
+    const categoryFilter = document.getElementById("categoryFilter");
+    let feedbackItems = [];
 
+    function hasActiveFeedbackFilters() {
+        return feedbackSearch.value.trim() !== "" ||
+            ratingFilter.value !== "all" ||
+            categoryFilter.value !== "all";
+    }
 
-    feedbackSearch.addEventListener(
-        "input",
-        function () {
+    function renderFeedback(items) {
+        const list = document.getElementById("feedbackList");
+        list.textContent = "";
 
-            console.log(
-                "Searching feedback:",
-                this.value
-            );
+        const ratedItems = items.filter(item => Number(item.rating) >= 1);
+        const averageRating = ratedItems.length
+            ? ratedItems.reduce((total, item) => total + Number(item.rating), 0) / ratedItems.length
+            : 0;
 
-            /*
-                FUTURE API:
+        document.getElementById("feedbackCount").textContent =
+            `${items.length} ${items.length === 1 ? "feedback" : "feedbacks"}`;
+        document.getElementById("totalFeedback").textContent = items.length;
+        document.getElementById("averageRating").textContent = averageRating.toFixed(1);
+        document.getElementById("fiveStar").textContent =
+            ratedItems.filter(item => Number(item.rating) === 5).length;
+        document.getElementById("newFeedback").textContent = items.length;
+        document.getElementById("paginationInfo").textContent =
+            `Showing ${items.length} feedback`;
 
-                GET /api/admin/feedback?search=value
-            */
-
+        if (items.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            const hasActiveFilters = feedbackItems.length > 0 &&
+                hasActiveFeedbackFilters();
+            empty.innerHTML = `
+                <div class="empty-icon">💬</div>
+                <h3>${hasActiveFilters ? "No matching feedback found" : "No feedback yet"}</h3>
+                <p>${hasActiveFilters ? "Try changing or clearing the filters." : "User feedback will appear here after users submit it."}</p>
+            `;
+            list.appendChild(empty);
+            return;
         }
-    );
+
+        items.forEach(item => {
+            const card = document.createElement("article");
+            card.className = "feedback-item";
+
+            const top = document.createElement("div");
+            top.className = "feedback-top";
+            const user = document.createElement("div");
+            user.className = "feedback-user";
+            const avatar = document.createElement("div");
+            avatar.className = "feedback-avatar";
+            avatar.textContent = String(item.userName || "U")
+                .trim()
+                .split(/\s+/)
+                .map(part => part[0] || "")
+                .join("")
+                .slice(0, 2)
+                .toUpperCase();
+            const identity = document.createElement("div");
+            const name = document.createElement("strong");
+            name.textContent = item.userName || "User";
+            const email = document.createElement("span");
+            email.textContent = item.email || "";
+            identity.append(name, email);
+            user.append(avatar, identity);
+            top.appendChild(user);
+
+            const message = document.createElement("p");
+            message.className = "feedback-message";
+            message.textContent = item.message || "";
+
+            const bottom = document.createElement("div");
+            bottom.className = "feedback-bottom";
+            const meta = document.createElement("div");
+            meta.className = "feedback-meta";
+            const date = document.createElement("span");
+            date.className = "feedback-date";
+            const createdAt = item.createdAt ? new Date(item.createdAt) : null;
+            date.textContent = createdAt && !Number.isNaN(createdAt.getTime())
+                ? createdAt.toLocaleString("en-IN")
+                : "Recently";
+            const tag = document.createElement("span");
+            tag.className = "feedback-tag";
+            const categories = {
+                general: "General",
+                bug: "Bug Report",
+                feature: "Feature Request",
+                design: "Design"
+            };
+            tag.textContent = `Category: ${categories[item.category] || "General"}`;
+            const rating = document.createElement("span");
+            rating.className = "feedback-tag";
+            rating.textContent = item.rating
+                ? `Rating: ${item.rating}/5 ★`
+                : "Rating: Not provided";
+            meta.append(date, tag, rating);
+            bottom.appendChild(meta);
+
+            card.append(top, message, bottom);
+            list.appendChild(card);
+        });
+    }
+
+    function filterFeedback() {
+        const query = feedbackSearch.value.trim().toLowerCase();
+        const rating = ratingFilter.value;
+        const category = categoryFilter.value;
+        const visibleItems = feedbackItems.filter(item => {
+            const searchMatch =
+                !query ||
+                `${item.userName || ""} ${item.email || ""} ${item.message || ""}`
+                    .toLowerCase()
+                    .includes(query);
+            const ratingMatch =
+                rating === "all" || String(item.rating || "") === rating;
+            const categoryMatch =
+                category === "all" || (item.category || "general") === category;
+
+            return searchMatch && ratingMatch && categoryMatch;
+        });
+        renderFeedback(visibleItems);
+    }
+
+    feedbackSearch.addEventListener("input", filterFeedback);
+    ratingFilter.addEventListener("change", filterFeedback);
+    categoryFilter.addEventListener("change", filterFeedback);
 
 
 
@@ -1731,21 +1828,10 @@
     ===================================================== */
 
     function clearFilters() {
-
-        document.getElementById(
-            "feedbackSearch"
-        ).value = "";
-
-
-        document.getElementById(
-            "ratingFilter"
-        ).value = "all";
-
-
-        document.getElementById(
-            "categoryFilter"
-        ).value = "all";
-
+        feedbackSearch.value = "";
+        ratingFilter.value = "all";
+        categoryFilter.value = "all";
+        filterFeedback();
     }
 
 
@@ -1808,75 +1894,28 @@
     ===================================================== */
 
     async function loadFeedback() {
-
-        const token =
-            localStorage.getItem("token");
-
-
-        if (!token) {
-
-            console.log(
-                "Admin token not found."
-            );
-
-            return;
-
-        }
-
-
-        /*
-            FUTURE API:
-
-            GET /api/admin/feedback
-
-            Expected response:
-
-            {
-                success: true,
-
-                feedback: [
-
-                    {
-                        id: "...",
-                        userName: "User",
-                        email: "user@email.com",
-                        rating: 5,
-                        category: "general",
-                        message: "Great notes app!",
-                        date: "21 Sep 2026"
-                    }
-
-                ]
+        try {
+            const response = await fetch("/admin/feedback");
+            if (!response.ok) {
+                throw new Error(`Could not load feedback (HTTP ${response.status}).`);
             }
-        */
 
+            const data = await response.json();
+            if (!data.success || !Array.isArray(data.feedback)) {
+                throw new Error(data.message || "Could not load feedback.");
+            }
 
-        /*
-        const response =
-            await fetch(
-                "/api/admin/feedback",
-                {
-                    headers: {
-                        "Authorization":
-                            `Bearer ${token}`
-                    }
-                }
-            );
-
-
-        const data =
-            await response.json();
-
-
-        if (data.success) {
-
-            renderFeedback(
-                data.feedback
-            );
-
+            feedbackItems = data.feedback;
+            filterFeedback();
+        } catch (error) {
+            console.error("Load Feedback Error:", error);
+            const list = document.getElementById("feedbackList");
+            list.textContent = "";
+            const errorMessage = document.createElement("p");
+            errorMessage.className = "empty-state";
+            errorMessage.textContent = error.message || "Could not load feedback.";
+            list.appendChild(errorMessage);
         }
-        */
-
     }
 
 
@@ -1890,6 +1929,10 @@
 
 </script>
 
+<script src="/admin/admin-appearance.js" defer></script>
+<script src="/admin/admin-notifications.js" defer></script>
+<script src="/admin/admin-system.js" defer></script>
+<script src="/admin/admin-logout.js" defer></script>
 </body>
 
 </html>

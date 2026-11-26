@@ -208,14 +208,15 @@
 
         .topbar {
             height: 72px;
+            width: 100%;
 
-            background: rgba(255, 255, 255, .96);
+            background: rgba(255, 255, 255, 0.95);
 
             border-bottom: 1px solid #e7e7e7;
 
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
 
             padding: 0 32px;
 
@@ -264,7 +265,7 @@
             display: flex;
             align-items: center;
 
-            gap: 16px;
+            gap: 17px;
         }
 
         .notification {
@@ -327,7 +328,6 @@
             align-items: center;
             justify-content: center;
 
-            font-size: 13px;
             font-weight: 700;
         }
 
@@ -342,9 +342,9 @@
 
             color: #80868b;
 
-            font-size: 10px;
+            font-size: 11px;
 
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
 
@@ -1013,6 +1013,64 @@
             font-weight: 700;
         }
 
+        .add-user-form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .add-user-form label {
+            display: grid;
+            gap: 6px;
+            color: #5f6368;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .add-user-form input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            font: inherit;
+            color: #202124;
+        }
+
+        .add-user-form input:focus {
+            outline: 2px solid rgba(244, 180, 0, .35);
+            border-color: #d99d00;
+        }
+
+        .add-user-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            margin-top: 5px;
+        }
+
+        .add-user-actions button {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .add-user-cancel {
+            background: #f1f3f4;
+            color: #3c4043;
+        }
+
+        .add-user-submit {
+            background: #f4b400;
+            color: #202124;
+        }
+
+        .add-user-submit:disabled {
+            cursor: wait;
+            opacity: .65;
+        }
+
         .modal-deactivate {
             background: #fce8e6;
 
@@ -1272,6 +1330,11 @@
 
             </a>
 
+            <a href="/admin/admin-login.html" class="menu-item admin-logout" id="adminLogoutButton" aria-label="Log out">
+                <span class="menu-icon">↪</span>
+                <span class="menu-text">Log out</span>
+            </a>
+
         </div>
 
     </aside>
@@ -1288,17 +1351,6 @@
         <!-- TOPBAR -->
 
         <header class="topbar">
-
-
-            <div class="top-search">
-
-                <span>
-                    🔍
-                </span>
-
-                <input type="text" placeholder="Search users..." id="topSearch">
-
-            </div>
 
 
             <div class="top-right">
@@ -1745,6 +1797,36 @@
     </div>
 
 
+    <div class="modal-overlay" id="addUserModal" role="dialog" aria-modal="true" aria-labelledby="addUserTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="addUserTitle">Add User</h2>
+                <button class="close-btn" type="button" aria-label="Close" onclick="closeAddUserModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form class="add-user-form" id="addUserForm">
+                    <label>
+                        Full name
+                        <input type="text" name="name" autocomplete="name" required maxlength="100">
+                    </label>
+                    <label>
+                        Email address
+                        <input type="email" name="email" autocomplete="email" required maxlength="254">
+                    </label>
+                    <label>
+                        Temporary password
+                        <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+                    </label>
+                    <div class="add-user-actions">
+                        <button class="add-user-cancel" type="button" onclick="closeAddUserModal()">Cancel</button>
+                        <button class="add-user-submit" id="addUserSubmit" type="submit">Create User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
 
     <script>
 
@@ -1757,10 +1839,14 @@
         ====================================================== */
         let users = [];
         let selectedUserId = null;
+        const userSearch = document.getElementById("userSearch");
 
         async function loadUsers() {
             try {
                 const response = await fetch("/admin/users");
+                if (!response.ok) {
+                    throw new Error(`Failed to load users (HTTP ${response.status}).`);
+                }
 
                 const data = await response.json();
 
@@ -1773,10 +1859,10 @@
 
                 users = data.users.map(function (user) {
                     return {
-                        id: user._id,
+                        id: String(user._id),
                         name: user.name,
                         email: user.email,
-                        status: "active",
+                        status: user.status || "active",
                         login: "--",
                         logout: "--",
                         joined: user.createdAt
@@ -1790,6 +1876,7 @@
 
             } catch (error) {
                 console.error("Load Users Error:", error);
+                alert(error.message || "Could not load users. Please try again.");
             }
         }
 
@@ -1824,10 +1911,7 @@
                 document.getElementById("usersTable");
 
             const search =
-                document.getElementById("userSearch")
-                    .value
-                    .toLowerCase()
-                    .trim();
+                userSearch ? userSearch.value.trim().toLowerCase() : "";
 
             const filter =
                 document.getElementById("statusFilter")
@@ -1837,14 +1921,9 @@
             const filteredUsers =
                 users.filter(user => {
 
-                    const matchesSearch =
-                        user.name
-                            .toLowerCase()
-                            .includes(search) ||
-
-                        user.email
-                            .toLowerCase()
-                            .includes(search);
+                    const searchableText =
+                        `${user.name || ""} ${user.email || ""}`.toLowerCase();
+                    const matchesSearch = searchableText.includes(search);
 
 
                     const matchesStatus =
@@ -2050,12 +2129,9 @@
            SEARCH
         ====================================================== */
 
-        document
-            .getElementById("userSearch")
-            .addEventListener(
-                "input",
-                renderUsers
-            );
+        if (userSearch) {
+            userSearch.addEventListener("input", renderUsers);
+        }
 
 
         document
@@ -2066,23 +2142,6 @@
             );
 
 
-        document
-            .getElementById("topSearch")
-            .addEventListener(
-                "input",
-                function () {
-
-                    document
-                        .getElementById("userSearch")
-                        .value = this.value;
-
-                    renderUsers();
-
-                }
-            );
-
-
-
         /* =====================================================
            MANAGE USER
         ====================================================== */
@@ -2091,7 +2150,7 @@
 
             const user =
                 users.find(
-                    user => user.id === id
+                    user => String(user.id) === String(id)
                 );
 
 
@@ -2159,26 +2218,16 @@
                     : "Activate User";
 
 
-            toggleButton.onclick =
-                function () {
-
-                    toggleUser(selectedUserId);
-
+            toggleButton.onclick = async function () {
+                if (await toggleUser(selectedUserId)) {
                     closeModal();
+                }
+            };
 
-                };
 
-
-            document.getElementById(
-                "modalDeleteBtn"
-            ).onclick =
-                function () {
-
-                    deleteUser(selectedUserId);
-
-                    closeModal();
-
-                };
+            document.getElementById("modalDeleteBtn").onclick = async function () {
+                await deleteUser(selectedUserId);
+            };
 
 
             document
@@ -2207,54 +2256,43 @@
            DEACTIVATE / ACTIVATE
         ====================================================== */
 
-        function toggleUser(id) {
-
-            const user =
-                users.find(
-                    user => user.id === id
-                );
-
-
+        async function toggleUser(id) {
+            const user = users.find(item => String(item.id) === String(id));
             if (!user) {
-                return;
+                alert("User not found.");
+                return false;
             }
 
-
-            if (user.status === "active") {
-
-                const confirmAction =
-                    confirm(
-                        `Deactivate ${user.name}?`
-                    );
-
-
-                if (!confirmAction) {
-                    return;
-                }
-
-
-                user.status = "inactive";
-
-            } else {
-
-                const confirmAction =
-                    confirm(
-                        `Activate ${user.name}?`
-                    );
-
-
-                if (!confirmAction) {
-                    return;
-                }
-
-
-                user.status = "active";
-
+            const status = user.status === "active" ? "inactive" : "active";
+            const action = status === "active" ? "Activate" : "Deactivate";
+            if (!confirm(`${action} ${user.name}?`)) {
+                return false;
             }
 
+            try {
+                const response = await fetch(
+                    `/admin/users/${encodeURIComponent(user.id)}/status`,
+                    {
+                        method: "PATCH",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ status })
+                    }
+                );
+                const data = await response.json();
 
-            renderUsers();
+                if (!response.ok || !data.success) {
+                    alert(data.message || `Failed to ${action.toLowerCase()} user.`);
+                    return false;
+                }
 
+                user.status = data.user.status;
+                renderUsers();
+                return true;
+            } catch (error) {
+                console.error("Update User Status Error:", error);
+                alert(`Could not ${action.toLowerCase()} user. Please try again.`);
+                return false;
+            }
         }
 
 
@@ -2265,7 +2303,7 @@
         async function deleteUser(id) {
 
             const user = users.find(function (user) {
-                return user.id === id;
+                return String(user.id) === String(id);
             });
 
             if (!user) {
@@ -2284,9 +2322,9 @@
             try {
 
                 const response = await fetch(
-                    `/admin/users/${id}`,
+                    `/admin/users/${encodeURIComponent(user.id)}/delete`,
                     {
-                        method: "DELETE"
+                        method: "PATCH"
                     }
                 );
 
@@ -2304,11 +2342,11 @@
                     return;
                 }
 
-                alert("User deleted successfully.");
+                alert("User moved to Deleted Users.");
 
                 // Remove user from current page
                 users = users.filter(function (user) {
-                    return user.id !== id;
+                    return String(user.id) !== String(id);
                 });
 
                 // Refresh users table
@@ -2339,12 +2377,61 @@
         ====================================================== */
 
         function addUser() {
-
-            alert(
-                "Add User functionality will be connected to the Admin API."
-            );
-
+            document.getElementById("addUserForm").reset();
+            document.getElementById("addUserModal").classList.add("show");
         }
+
+        function closeAddUserModal() {
+            document.getElementById("addUserModal").classList.remove("show");
+        }
+
+        document.getElementById("addUserForm").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const form = event.currentTarget;
+            const submitButton = document.getElementById("addUserSubmit");
+            const token = localStorage.getItem("adminToken");
+            if (!token) {
+                alert("Admin login is required. Please sign in again.");
+                return;
+            }
+
+            const formData = new FormData(form);
+            submitButton.disabled = true;
+            submitButton.textContent = "Creating...";
+
+            try {
+                const response = await fetch("/admin/users", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        name: formData.get("name"),
+                        email: formData.get("email"),
+                        password: formData.get("password")
+                    })
+                });
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+                    alert(data.message || "Failed to create user.");
+                    return;
+                }
+
+                closeAddUserModal();
+                form.reset();
+                alert(data.message || "User created successfully.");
+                await loadUsers();
+            } catch (error) {
+                console.error("Create User Error:", error);
+                alert("Could not create user. Please try again.");
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Create User";
+            }
+        });
 
 
 
@@ -2354,6 +2441,10 @@
 
         renderUsers();
     </script>
+    <script src="/admin/admin-appearance.js" defer></script>
+    <script src="/admin/admin-notifications.js" defer></script>
+    <script src="/admin/admin-system.js" defer></script>
+    <script src="/admin/admin-logout.js" defer></script>
 </body>
 
-</html>renderUsers();
+</html>

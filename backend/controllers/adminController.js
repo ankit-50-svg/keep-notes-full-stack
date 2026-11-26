@@ -1,6 +1,10 @@
 const Admin = require("../models/Admin");
 const User = require("../models/User");
 const LoginActivity = require("../models/LoginActivity");
+const Feedback = require("../models/Feedback");
+const FailedLoginAttempt = require("../models/FailedLoginAttempt");
+const bcrypt = require("bcryptjs");
+const { notifyAdmins } = require("../services/adminNotifications");
 
 
 // ==========================================
@@ -145,7 +149,7 @@ const getAllUsers = async (req, res) => {
     try {
 
         const users =
-            await User.find()
+            await User.find({ deletedAt: null })
 
                 .select("-password")
 
@@ -183,6 +187,92 @@ const getAllUsers = async (req, res) => {
 
     }
 
+};
+
+const createUser = async (req, res) => {
+    try {
+        const { name, email, password } = req.body || {};
+
+        if (
+            typeof name !== "string" ||
+            typeof email !== "string" ||
+            typeof password !== "string" ||
+            !name.trim() ||
+            !email.trim() ||
+            !password
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Name, email and password are required."
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({
+                success: false,
+                message: "Enter a valid email address."
+            });
+        }
+
+        if (password.length < 6) {
+            return res.status(400).json({
+                success: false,
+                message: "Password must be at least 6 characters."
+            });
+        }
+
+        const existingUser = await User.findOne({ email: normalizedEmail });
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already registered."
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const user = await User.create({
+            name: name.trim(),
+            email: normalizedEmail,
+            password: hashedPassword
+        });
+
+        try {
+            await notifyAdmins(
+                "newUser",
+                "New user added",
+                "A user account was created by an administrator."
+            );
+        } catch (notificationError) {
+            console.error("Admin-created User Notification Error:", notificationError);
+        }
+
+        return res.status(201).json({
+            success: true,
+            message: "User created successfully.",
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                status: user.status,
+                createdAt: user.createdAt
+            }
+        });
+    } catch (error) {
+        console.error("Create User Error:", error);
+
+        if (error.code === 11000) {
+            return res.status(409).json({
+                success: false,
+                message: "Email already registered."
+            });
+        }
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error while creating user."
+        });
+    }
 };
 
 
@@ -268,149 +358,6 @@ const getTodayLogins = async (req, res) => {
 // ADMIN LOGIN
 // ==========================================
 
-const loginAdmin = async (req, res) => {
-
-    try {
-
-        const {
-            email,
-            password
-        } = req.body;
-
-
-        // Check required fields
-
-        if (!email || !password) {
-
-            return res.status(400).json({
-
-                success: false,
-
-                message:
-                    "Email and password are required."
-
-            });
-
-        }
-
-
-        // Find admin
-
-        const admin =
-            await Admin.findOne({
-
-                email:
-                    email.toLowerCase()
-
-            });
-
-
-        // Admin not found
-
-        if (!admin) {
-
-            return res.status(401).json({
-
-                success: false,
-
-                message:
-                    "Invalid admin email or password."
-
-            });
-
-        }
-
-
-        // Check admin status
-
-        if (admin.status !== "active") {
-
-            return res.status(403).json({
-
-                success: false,
-
-                message:
-                    "This admin account is inactive."
-
-            });
-
-        }
-
-
-        // Compare password
-
-        const isPasswordCorrect =
-            await admin.comparePassword(
-                password
-            );
-
-
-        if (!isPasswordCorrect) {
-
-            return res.status(401).json({
-
-                success: false,
-
-                message:
-                    "Invalid admin email or password."
-
-            });
-
-        }
-
-
-        // Login successful
-
-        return res.status(200).json({
-
-            success: true,
-
-            message:
-                "Admin login successful.",
-
-            admin: {
-
-                id:
-                    admin._id,
-
-                name:
-                    admin.name,
-
-                email:
-                    admin.email,
-
-                role:
-                    admin.role,
-
-                status:
-                    admin.status
-
-            }
-
-        });
-
-
-    } catch (error) {
-
-        console.error(
-            "Admin Login Error:",
-            error
-        );
-
-        return res.status(500).json({
-
-            success: false,
-
-            message:
-                "Server error during admin login."
-
-        });
-
-    }
-
-};
-
-
 // ==========================================
 // DELETE USER
 // ==========================================
@@ -424,7 +371,18 @@ const deleteUser = async (req, res) => {
 
 
         const deletedUser =
-            await User.findByIdAndDelete(id);
+            await User.findOneAndUpdate(
+                { _id: id, deletedAt: null },
+                {
+                    $set: {
+                        deletedAt: new Date(),
+                        deletionReason: "admin",
+                        activeSessionId: null,
+                        activeSessionExpiresAt: null
+                    }
+                },
+                { new: true }
+            );
 
 
         if (!deletedUser) {
@@ -434,7 +392,7 @@ const deleteUser = async (req, res) => {
                 success: false,
 
                 message:
-                    "User not found."
+                    "Active user not found."
 
             });
 
@@ -446,7 +404,7 @@ const deleteUser = async (req, res) => {
             success: true,
 
             message:
-                "User deleted successfully."
+                "User moved to deleted users."
 
         });
 
@@ -471,6 +429,167 @@ const deleteUser = async (req, res) => {
 
 };
 
+const getDeletedUsers = async (req, res) => {
+    try {
+        const users = await User.find({ deletedAt: { $ne: null } })
+            .select("-password")
+            .sort({ deletedAt: -1 });
+
+        return res.status(200).json({
+            success: true,
+            count: users.length,
+            users
+        });
+    } catch (error) {
+        console.error("Get Deleted Users Error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error while fetching deleted users."
+        });
+    }
+};
+
+const restoreUser = async (req, res) => {
+    try {
+        const user = await User.findOneAndUpdate(
+            { _id: req.params.id, deletedAt: { $ne: null } },
+            { $set: { deletedAt: null, deletionReason: null } },
+            { new: true, runValidators: true }
+        ).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Deleted user not found."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User restored successfully.",
+            user
+        });
+    } catch (error) {
+        console.error("Restore User Error:", error);
+        const isInvalidId = error.name === "CastError";
+        return res.status(isInvalidId ? 400 : 500).json({
+            success: false,
+            message: isInvalidId ? "Invalid user ID." : "Server error while restoring user."
+        });
+    }
+};
+
+const permanentlyDeleteUser = async (req, res) => {
+    try {
+        const user = await User.findOneAndDelete({
+            _id: req.params.id,
+            deletedAt: { $ne: null }
+        });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "Deleted user not found."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "User permanently deleted."
+        });
+    } catch (error) {
+        console.error("Permanently Delete User Error:", error);
+        const isInvalidId = error.name === "CastError";
+        return res.status(isInvalidId ? 400 : 500).json({
+            success: false,
+            message: isInvalidId ? "Invalid user ID." : "Server error while permanently deleting user."
+        });
+    }
+};
+
+// ==========================================
+// UPDATE USER STATUS
+// ==========================================
+
+const updateUserStatus = async (req, res) => {
+    try {
+        const { status } = req.body;
+        if (!["active", "inactive"].includes(status)) {
+            return res.status(400).json({
+                success: false,
+                message: "Status must be active or inactive."
+            });
+        }
+
+        const update = { status };
+        if (status === "inactive") {
+            update.activeSessionId = null;
+            update.activeSessionExpiresAt = null;
+        }
+
+        const user = await User.findByIdAndUpdate(
+            req.params.id,
+            { $set: update },
+            { new: true, runValidators: true }
+        ).select("-password");
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found."
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: `User ${status === "active" ? "activated" : "deactivated"} successfully.`,
+            user: {
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                status: user.status || "active",
+                createdAt: user.createdAt
+            }
+        });
+    } catch (error) {
+        console.error("Update User Status Error:", error);
+        const isInvalidId = error.name === "CastError";
+        return res.status(isInvalidId ? 400 : 500).json({
+            success: false,
+            message: isInvalidId
+                ? "Invalid user ID."
+                : "Server error while updating user status."
+        });
+    }
+};
+
+const getAllFeedback = async (req, res) => {
+    try {
+        const feedback = await Feedback.find()
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.status(200).json({
+            success: true,
+            feedback: feedback.map(item => ({
+                id: String(item._id),
+                userName: item.userName,
+                email: item.email,
+                message: item.message,
+                rating: item.rating || null,
+                category: item.category || "general",
+                createdAt: item.createdAt
+            }))
+        });
+    } catch (error) {
+        console.error("Get Feedback Error:", error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error while fetching feedback."
+        });
+    }
+};
+
 
 // ==========================================
 // GET LOGIN ACTIVITIES
@@ -488,6 +607,15 @@ const getLoginActivities = async (req, res) => {
                 .sort({
                     loginTime: -1
                 });
+
+        const failedAttempts = await FailedLoginAttempt.find({
+            createdAt: {
+                $gte: new Date(Date.now() - 15 * 60 * 1000)
+            }
+        })
+            .sort({ createdAt: -1 })
+            .select("_id createdAt")
+            .lean();
 
 
         // ==========================================
@@ -632,7 +760,10 @@ const getLoginActivities = async (req, res) => {
             // All login activities
 
             activities:
-                activities
+                activities,
+
+            failedAttempts:
+                failedAttempts
 
         });
 
@@ -670,11 +801,21 @@ module.exports = {
 
     createAdmin,
 
-    loginAdmin,
+    createUser,
 
     getAllUsers,
 
     deleteUser,
+
+    getDeletedUsers,
+
+    restoreUser,
+
+    permanentlyDeleteUser,
+
+    updateUserStatus,
+
+    getAllFeedback,
 
     getLoginActivities,
 

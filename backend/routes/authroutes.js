@@ -3,7 +3,11 @@ const express = require("express");
 const {
     register,
     login,
+    heartbeat,
     logout,
+    changePassword,
+    requestPasswordReset,
+    resetPassword,
     deleteAccount
 } = require("../controllers/authcontroller");
 
@@ -18,7 +22,11 @@ router.post("/register", register);
 
 // LOGIN
 router.post("/login", login);
+router.post("/forgot-password", requestPasswordReset);
+router.post("/reset-password", resetPassword);
 
+router.post("/heartbeat", authMiddleware, heartbeat);
+router.post("/change-password", authMiddleware, changePassword);
 
 // LOGOUT
 router.post("/logout", authMiddleware, logout);

@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,79 +25,96 @@
 
         .sidebar {
             position: fixed;
-            top: 0;
             left: 0;
+            top: 0;
+            bottom: 0;
+
             width: 245px;
-            height: 100vh;
+
             background: #ffffff;
             border-right: 1px solid #e7e7e7;
+
             padding: 22px 15px;
-            display: flex;
-            flex-direction: column;
-            z-index: 1000;
+
+            z-index: 100;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 0 8px;
-            margin-bottom: 28px;
+
+            gap: 11px;
+
+            padding: 5px 10px 28px;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
+
+            border-radius: 12px;
+
             background: #f4b400;
-            border-radius: 10px;
+
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 21px;
-            font-weight: bold;
-            color: #ffffff;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            box-shadow: 0 5px 15px rgba(244, 180, 0, 0.25);
         }
 
         .brand-name {
-            font-size: 20px;
+            font-size: 21px;
             font-weight: 700;
         }
 
         .admin-badge {
-            font-size: 9px;
+            font-size: 10px;
+            font-weight: 700;
+
             background: #202124;
-            color: #ffffff;
-            padding: 3px 6px;
-            border-radius: 4px;
-            margin-left: 2px;
-            letter-spacing: .5px;
+            color: white;
+
+            padding: 4px 7px;
+
+            border-radius: 6px;
+
+            margin-left: auto;
         }
 
         .sidebar-title {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
             color: #9aa0a6;
             text-transform: uppercase;
             padding: 0 12px;
-            margin: 12px 0 8px;
-            letter-spacing: .7px;
+            margin: 12px 0 9px;
+            letter-spacing: 0.8px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
         }
 
         .menu-item {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 13px;
             text-decoration: none;
             color: #5f6368;
-            padding: 11px 13px;
-            border-radius: 9px;
-            margin-bottom: 3px;
+            padding: 12px 13px;
+            border-radius: 10px;
             font-size: 14px;
-            transition: .2s;
+            transition: 0.2s;
         }
 
         .menu-item:hover {
-            background: #f8f9fa;
+            background: #fff8df;
             color: #202124;
         }
 
@@ -109,13 +125,21 @@
         }
 
         .menu-icon {
-            width: 20px;
+            width: 23px;
             text-align: center;
             font-size: 17px;
         }
 
         .sidebar-bottom {
-            margin-top: auto;
+            position: absolute;
+
+            left: 15px;
+            right: 15px;
+            bottom: 18px;
+
+            border-top: 1px solid #eeeeee;
+
+            padding-top: 15px;
         }
 
         /* ================= MAIN ================= */
@@ -129,15 +153,16 @@
 
         .topbar {
             height: 72px;
-            background: #ffffff;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
             border-bottom: 1px solid #e7e7e7;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
             padding: 0 32px;
             position: sticky;
             top: 0;
-            z-index: 900;
+            z-index: 50;
         }
 
         .search-box {
@@ -166,52 +191,56 @@
             color: #202124;
         }
 
-        .topbar-right {
+        .top-right {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 17px;
         }
 
         .notification {
-            width: 40px;
-            height: 40px;
-            border: 1px solid #e5e7eb;
+            width: 38px;
+            height: 38px;
+            border: 1px solid #eeeeee;
             background: #ffffff;
-            border-radius: 9px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 17px;
+            position: relative;
         }
 
         .profile {
             display: flex;
             align-items: center;
             gap: 10px;
+            padding-left: 15px;
+            border-left: 1px solid #eeeeee;
         }
 
         .profile-avatar {
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: #fff4cc;
+            background: #202124;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #b27c00;
-            font-weight: bold;
+            color: white;
+            font-weight: 700;
         }
 
         .profile-info {
             line-height: 1.3;
         }
 
-        .profile-name {
+        .profile-info strong {
+            display: block;
             font-size: 13px;
-            font-weight: 700;
         }
 
-        .profile-role {
+        .profile-info span {
+            display: block;
             font-size: 11px;
-            color: #9aa0a6;
+            color: #80868b;
+            margin-top: 2px;
         }
 
         /* ================= CONTENT ================= */
@@ -666,6 +695,8 @@
 
 <body>
 
+    <div class="app">
+
     <!-- ================= SIDEBAR ================= -->
 
     <aside class="sidebar">
@@ -673,47 +704,55 @@
         <div class="brand">
             <div class="brand-icon">K</div>
             <div class="brand-name">Keep Notes</div>
-            <div class="admin-badge">ADMIN</div>
+            <span class="admin-badge">ADMIN</span>
         </div>
 
         <div class="sidebar-title">Overview</div>
 
-        <a href="/admin/dashboard.html" class="menu-item">
-            <span class="menu-icon">▦</span>
-            <span>Dashboard</span>
-        </a>
+        <nav class="menu">
+            <a href="/admin/dashboard.html" class="menu-item">
+                <span class="menu-icon">▦</span>
+                <span class="menu-text">Dashboard</span>
+            </a>
 
-        <a href="/admin/manage.html" class="menu-item">
-            <span class="menu-icon">👥</span>
-            <span>Manage Users</span>
-        </a>
+            <a href="/admin/manage.html" class="menu-item">
+                <span class="menu-icon">👥</span>
+                <span class="menu-text">Manage Users</span>
+            </a>
 
-        <a href="/admin/loginactivity.html" class="menu-item">
-            <span class="menu-icon">↪</span>
-            <span>Login Activity</span>
-        </a>
+            <a href="/admin/loginactivity.html" class="menu-item">
+                <span class="menu-icon">◷</span>
+                <span class="menu-text">Login Activity</span>
+            </a>
 
-        <a href="/admin/feedback.html" class="menu-item">
-            <span class="menu-icon">💬</span>
-            <span>Feedback</span>
-        </a>
+            <a href="/admin/feedback.html" class="menu-item">
+                <span class="menu-icon">💬</span>
+                <span class="menu-text">Feedback</span>
+            </a>
+        </nav>
 
         <div class="sidebar-title">Management</div>
 
-        <a href="/admin/deleted-users.html" class="menu-item active">
-            <span class="menu-icon">🗑</span>
-            <span>Deleted Users</span>
-        </a>
+        <nav class="menu">
+            <a href="/admin/deleted-users.html" class="menu-item active">
+                <span class="menu-icon">🗑</span>
+                <span class="menu-text">Deleted Users</span>
+            </a>
 
-        <a href="/admin/settings.html" class="menu-item">
-            <span class="menu-icon">⚙</span>
-            <span>Settings</span>
-        </a>
+            <a href="/admin/settings.html" class="menu-item">
+                <span class="menu-icon">⚙</span>
+                <span class="menu-text">Settings</span>
+            </a>
+        </nav>
 
         <div class="sidebar-bottom">
             <a href="../index.html" class="menu-item">
                 <span class="menu-icon">↗</span>
-                <span>View Website</span>
+                <span class="menu-text">View Website</span>
+            </a>
+            <a href="/admin/admin-login.html" class="menu-item admin-logout" id="adminLogoutButton" aria-label="Log out">
+                <span class="menu-icon">↪</span>
+                <span class="menu-text">Log out</span>
             </a>
         </div>
 
@@ -728,16 +767,7 @@
 
         <header class="topbar">
 
-            <div class="search-box">
-                <span>⌕</span>
-                <input
-                    type="text"
-                    id="globalSearch"
-                    placeholder="Search users..."
-                >
-            </div>
-
-            <div class="topbar-right">
+            <div class="top-right">
 
                 <button class="notification" title="Notifications">
                     🔔
@@ -750,13 +780,8 @@
                     </div>
 
                     <div class="profile-info">
-                        <div class="profile-name">
-                            Administrator
-                        </div>
-
-                        <div class="profile-role">
-                            Admin
-                        </div>
+                        <strong>Administrator</strong>
+                        <span>Super Admin</span>
                     </div>
 
                 </div>
@@ -973,139 +998,6 @@
                         </thead>
 
                         <tbody id="deletedUsersTable">
-
-                            <!-- Example rows.
-                                 Replace with API data later. -->
-
-                            <tr>
-
-                                <td>
-                                    <div class="user-cell">
-
-                                        <div class="user-avatar">
-                                            RK
-                                        </div>
-
-                                        <div>
-                                            <div class="user-name">
-                                                Rahul Kumar
-                                            </div>
-
-                                            <div class="user-email">
-                                                rahul@example.com
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </td>
-
-                                <td>
-                                    <span class="reason-badge">
-                                        User Deleted Account
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="date-text">
-                                        20 Sep 2026, 10:35 AM
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="date-text">
-                                        18 Sep 2026, 08:20 PM
-                                    </span>
-                                </td>
-
-                                <td>
-
-                                    <div class="action-buttons">
-
-                                        <button
-                                            class="action-btn restore-btn"
-                                            onclick="restoreUser('user001')"
-                                        >
-                                            Restore
-                                        </button>
-
-                                        <button
-                                            class="action-btn delete-btn"
-                                            onclick="permanentDeleteUser('user001')"
-                                        >
-                                            Delete
-                                        </button>
-
-                                    </div>
-
-                                </td>
-
-                            </tr>
-
-
-                            <tr>
-
-                                <td>
-                                    <div class="user-cell">
-
-                                        <div class="user-avatar">
-                                            AS
-                                        </div>
-
-                                        <div>
-                                            <div class="user-name">
-                                                Amit Shah
-                                            </div>
-
-                                            <div class="user-email">
-                                                amit@example.com
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                </td>
-
-                                <td>
-                                    <span class="reason-badge">
-                                        Deleted by Admin
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="date-text">
-                                        19 Sep 2026, 04:15 PM
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <span class="date-text">
-                                        15 Sep 2026, 09:40 AM
-                                    </span>
-                                </td>
-
-                                <td>
-
-                                    <div class="action-buttons">
-
-                                        <button
-                                            class="action-btn restore-btn"
-                                            onclick="restoreUser('user002')"
-                                        >
-                                            Restore
-                                        </button>
-
-                                        <button
-                                            class="action-btn delete-btn"
-                                            onclick="permanentDeleteUser('user002')"
-                                        >
-                                            Delete
-                                        </button>
-
-                                    </div>
-
-                                </td>
-
-                            </tr>
-
                         </tbody>
 
                     </table>
@@ -1136,8 +1028,8 @@
 
                 <div class="pagination">
 
-                    <div class="pagination-info">
-                        Showing 1–2 of 2 deleted users
+                    <div class="pagination-info" id="paginationInfo">
+                        Showing 0 of 0 deleted users
                     </div>
 
                     <div class="page-buttons">
@@ -1168,213 +1060,228 @@
     <!-- ================= JAVASCRIPT ================= -->
 
     <script>
+        let deletedUsers = [];
+        let restoredCount = 0;
+        let permanentDeleteCount = 0;
 
-        /*
-         * Restore User
-         *
-         * Currently frontend only.
-         * Later connect this function with:
-         *
-         * PATCH /api/admin/users/:id/restore
-         */
+        const userSearch = document.getElementById("userSearch");
+        const reasonFilter = document.getElementById("reasonFilter");
+        const dateFilter = document.getElementById("dateFilter");
 
-        function restoreUser(userId) {
-
-            const confirmRestore = confirm(
-                "Are you sure you want to restore this user?"
-            );
-
-            if (!confirmRestore) {
-                return;
-            }
-
-            console.log("Restore user:", userId);
-
-            alert(
-                "Restore request created for user: " + userId
-            );
-
-            // Later:
-            // fetch(`/api/admin/users/${userId}/restore`, {
-            //     method: "PATCH"
-            // });
-
+        function formatDate(value) {
+            if (!value) return "--";
+            const date = new Date(value);
+            return Number.isNaN(date.getTime())
+                ? "--"
+                : date.toLocaleString("en-IN");
         }
 
-
-        /*
-         * Permanently Delete User
-         *
-         * This action should be connected to backend later.
-         */
-
-        function permanentDeleteUser(userId) {
-
-            const confirmDelete = confirm(
-                "WARNING!\n\n" +
-                "This will permanently delete the user account.\n" +
-                "This action cannot be undone.\n\n" +
-                "Do you want to continue?"
-            );
-
-            if (!confirmDelete) {
-                return;
-            }
-
-            console.log(
-                "Permanent delete user:",
-                userId
-            );
-
-            alert(
-                "Permanent delete request created for user: " +
-                userId
-            );
-
-            // Later:
-            // fetch(`/api/admin/users/${userId}/permanent`, {
-            //     method: "DELETE"
-            // });
-
+        function getDeletionReason(reason) {
+            const labels = {
+                admin: "Deleted by Admin",
+                user: "User Deleted Account",
+                inactive: "Inactive Account"
+            };
+            return labels[reason] || "Deleted by Admin";
         }
 
+        function renderDeletedUsers() {
+            const search = userSearch.value.trim().toLowerCase();
+            const reason = reasonFilter.value;
+            const dateRange = dateFilter.value;
+            const cutoff = dateRange === "today"
+                ? new Date(new Date().setHours(0, 0, 0, 0))
+                : dateRange === "all"
+                    ? null
+                    : new Date(Date.now() - Number(dateRange) * 24 * 60 * 60 * 1000);
 
-        /* ================= SEARCH ================= */
-
-        const userSearch =
-            document.getElementById("userSearch");
-
-        userSearch.addEventListener("input", function () {
-
-            const searchValue =
-                this.value.toLowerCase().trim();
-
-            const rows =
-                document.querySelectorAll(
-                    "#deletedUsersTable tr"
-                );
-
-            rows.forEach(function (row) {
-
-                const text =
-                    row.textContent.toLowerCase();
-
-                row.style.display =
-                    text.includes(searchValue)
-                        ? ""
-                        : "none";
-
+            const visibleUsers = deletedUsers.filter(user => {
+                const searchMatch = `${user.name} ${user.email}`.toLowerCase().includes(search);
+                const reasonMatch = reason === "all" || user.deletionReason === reason;
+                const deletedAt = user.deletedAt ? new Date(user.deletedAt) : null;
+                const dateMatch = !cutoff || (deletedAt && deletedAt >= cutoff);
+                return searchMatch && reasonMatch && dateMatch;
             });
 
+            const table = document.getElementById("deletedUsersTable");
+            table.textContent = "";
+            const emptyState = document.getElementById("emptyState");
+            emptyState.style.display = visibleUsers.length ? "none" : "block";
+            if (!visibleUsers.length) {
+                emptyState.querySelector("h3").textContent = deletedUsers.length
+                    ? "No deleted users match these filters"
+                    : "No deleted users found";
+                emptyState.querySelector("p").textContent = deletedUsers.length
+                    ? "Try changing or clearing the filters."
+                    : "Deleted accounts will appear here.";
+            }
+
+            visibleUsers.forEach(user => {
+                const row = document.createElement("tr");
+                const userCell = document.createElement("td");
+                const userInfo = document.createElement("div");
+                userInfo.className = "user-cell";
+
+                const avatar = document.createElement("div");
+                avatar.className = "user-avatar";
+                avatar.textContent = String(user.name || "U")
+                    .trim()
+                    .split(/\s+/)
+                    .map(part => part[0] || "")
+                    .join("")
+                    .slice(0, 2)
+                    .toUpperCase();
+
+                const details = document.createElement("div");
+                const name = document.createElement("div");
+                name.className = "user-name";
+                name.textContent = user.name || "Unnamed user";
+                const email = document.createElement("div");
+                email.className = "user-email";
+                email.textContent = user.email || "";
+                details.append(name, email);
+                userInfo.append(avatar, details);
+                userCell.appendChild(userInfo);
+
+                const reasonCell = document.createElement("td");
+                const reasonBadge = document.createElement("span");
+                reasonBadge.className = "reason-badge";
+                reasonBadge.textContent = getDeletionReason(user.deletionReason);
+                reasonCell.appendChild(reasonBadge);
+
+                const deletedDate = document.createElement("td");
+                const deletedDateText = document.createElement("span");
+                deletedDateText.className = "date-text";
+                deletedDateText.textContent = formatDate(user.deletedAt);
+                deletedDate.appendChild(deletedDateText);
+
+                const lastLogin = document.createElement("td");
+                const lastLoginText = document.createElement("span");
+                lastLoginText.className = "date-text";
+                lastLoginText.textContent = "--";
+                lastLogin.appendChild(lastLoginText);
+
+                const actionsCell = document.createElement("td");
+                const actions = document.createElement("div");
+                actions.className = "action-buttons";
+                const restoreButton = document.createElement("button");
+                restoreButton.type = "button";
+                restoreButton.className = "action-btn restore-btn";
+                restoreButton.textContent = "Restore";
+                restoreButton.addEventListener("click", () => restoreUser(user.id));
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "action-btn delete-btn";
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", () => permanentDeleteUser(user.id));
+                actions.append(restoreButton, deleteButton);
+                actionsCell.appendChild(actions);
+
+                row.append(userCell, reasonCell, deletedDate, lastLogin, actionsCell);
+                table.appendChild(row);
+            });
+
+            const today = new Date().toDateString();
+            document.getElementById("deletedUsersCount").textContent = deletedUsers.length;
+            document.getElementById("deletedTodayCount").textContent =
+                deletedUsers.filter(user => user.deletedAt &&
+                    new Date(user.deletedAt).toDateString() === today).length;
+            document.getElementById("restoredCount").textContent = restoredCount;
+            document.getElementById("permanentDeleteCount").textContent = permanentDeleteCount;
+            document.getElementById("paginationInfo").textContent =
+                `Showing ${visibleUsers.length} of ${deletedUsers.length} deleted users`;
+        }
+
+        async function restoreUser(userId) {
+            const user = deletedUsers.find(item => item.id === String(userId));
+            if (!user || !confirm(`Restore ${user.name || "this user"}?`)) return;
+
+            try {
+                const response = await fetch(
+                    `/admin/users/${encodeURIComponent(user.id)}/restore`,
+                    { method: "PATCH" }
+                );
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not restore user.");
+                }
+
+                deletedUsers = deletedUsers.filter(item => item.id !== user.id);
+                restoredCount += 1;
+                renderDeletedUsers();
+                alert(data.message || "User restored successfully.");
+            } catch (error) {
+                console.error("Restore User Error:", error);
+                alert(error.message || "Could not restore user. Please try again.");
+            }
+        }
+
+        async function permanentDeleteUser(userId) {
+            const user = deletedUsers.find(item => item.id === String(userId));
+            if (!user || !confirm(
+                `Permanently delete ${user.name || "this user"}? This cannot be undone.`
+            )) return;
+
+            try {
+                const response = await fetch(
+                    `/admin/users/${encodeURIComponent(user.id)}/permanent`,
+                    { method: "DELETE" }
+                );
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Could not permanently delete user.");
+                }
+
+                deletedUsers = deletedUsers.filter(item => item.id !== user.id);
+                permanentDeleteCount += 1;
+                renderDeletedUsers();
+                alert(data.message || "User permanently deleted.");
+            } catch (error) {
+                console.error("Permanent Delete User Error:", error);
+                alert(error.message || "Could not delete user. Please try again.");
+            }
+        }
+
+        async function loadDeletedUsers() {
+            try {
+                const response = await fetch("/admin/deleted-users");
+                const data = await response.json();
+                if (!response.ok || !data.success || !Array.isArray(data.users)) {
+                    throw new Error(data.message || "Could not load deleted users.");
+                }
+
+                deletedUsers = data.users.map(user => ({
+                    id: String(user._id),
+                    name: user.name,
+                    email: user.email,
+                    deletedAt: user.deletedAt,
+                    deletionReason: user.deletionReason
+                }));
+                renderDeletedUsers();
+            } catch (error) {
+                console.error("Load Deleted Users Error:", error);
+                document.getElementById("emptyState").style.display = "block";
+                document.querySelector("#emptyState p").textContent =
+                    error.message || "Could not load deleted users.";
+            }
+        }
+
+        reasonFilter.addEventListener("change", renderDeletedUsers);
+        dateFilter.addEventListener("change", renderDeletedUsers);
+        document.getElementById("clearFilters").addEventListener("click", function() {
+            userSearch.value = "";
+            reasonFilter.value = "all";
+            dateFilter.value = "all";
+            renderDeletedUsers();
         });
+        userSearch.addEventListener("input", renderDeletedUsers);
 
-
-        /* ================= CLEAR FILTERS ================= */
-
-        document
-            .getElementById("clearFilters")
-            .addEventListener("click", function () {
-
-                document.getElementById("userSearch").value = "";
-                document.getElementById("reasonFilter").value = "all";
-                document.getElementById("dateFilter").value = "all";
-
-                const rows =
-                    document.querySelectorAll(
-                        "#deletedUsersTable tr"
-                    );
-
-                rows.forEach(function (row) {
-                    row.style.display = "";
-                });
-
-            });
-
-
-        /* ================= FILTER PLACEHOLDER ================= */
-
-        document
-            .getElementById("reasonFilter")
-            .addEventListener("change", function () {
-
-                console.log(
-                    "Reason filter:",
-                    this.value
-                );
-
-                // Backend/API filtering can be added later.
-            });
-
-
-        document
-            .getElementById("dateFilter")
-            .addEventListener("change", function () {
-
-                console.log(
-                    "Date filter:",
-                    this.value
-                );
-
-                // Backend/API filtering can be added later.
-            });
-
-
-        /* ================= API PLACEHOLDER ================= */
-
-        /*
-         * Future API:
-         *
-         * GET /api/admin/deleted-users
-         *
-         * Example response:
-         *
-         * [
-         *   {
-         *      "id": "user001",
-         *      "name": "Rahul Kumar",
-         *      "email": "rahul@example.com",
-         *      "reason": "User Deleted Account",
-         *      "deletedAt": "2026-09-20",
-         *      "lastLogin": "2026-09-18"
-         *   }
-         * ]
-         *
-         * After backend connection,
-         * remove the demo rows and generate
-         * the rows dynamically using JavaScript.
-         */
-
-
-        /* ================= GLOBAL SEARCH ================= */
-
-        document
-            .getElementById("globalSearch")
-            .addEventListener("input", function () {
-
-                const value =
-                    this.value.toLowerCase().trim();
-
-                const rows =
-                    document.querySelectorAll(
-                        "#deletedUsersTable tr"
-                    );
-
-                rows.forEach(function (row) {
-
-                    const text =
-                        row.textContent.toLowerCase();
-
-                    row.style.display =
-                        text.includes(value)
-                            ? ""
-                            : "none";
-
-                });
-
-            });
-
+        loadDeletedUsers();
     </script>
 
+    <script src="/admin/admin-appearance.js" defer></script>
+    <script src="/admin/admin-notifications.js" defer></script>
+    <script src="/admin/admin-system.js" defer></script>
+    <script src="/admin/admin-logout.js" defer></script>
 </body>
 </html>
-```

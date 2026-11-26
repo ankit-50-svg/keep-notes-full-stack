@@ -4,14 +4,37 @@ import "./logout.css";
 
 function Logout() {
     useEffect(() => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
+        let redirectTimer;
 
-        const redirectTimer = window.setTimeout(() => {
-            window.location.assign("/login.html");
-        }, 3000);
+        async function endSession() {
+            const token = localStorage.getItem("token");
 
-        return () => window.clearTimeout(redirectTimer);
+            try {
+                if (token) {
+                    const response = await fetch("/api/auth/logout", {
+                        method: "POST",
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+
+                    if (!response.ok) {
+                        console.error("Logout request failed:", response.status);
+                    }
+                }
+            } catch (error) {
+                console.error("Logout request failed:", error);
+            } finally {
+                localStorage.removeItem("token");
+                localStorage.removeItem("user");
+                redirectTimer = window.setTimeout(() => {
+                    window.location.assign("/login.html");
+                }, 3000);
+            }
+        }
+
+        endSession();
+        return () => {
+            if (redirectTimer) window.clearTimeout(redirectTimer);
+        };
     }, []);
 
     return (

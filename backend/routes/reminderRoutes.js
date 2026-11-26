@@ -1,7 +1,142 @@
 const express = require("express");
 const authMiddleware = require("../middleware/authmiddleware");
+const Reminder = require("../models/Reminder");
 
 const router = express.Router();
+
+const isValidDate = value =>
+    typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(new Date(`${value}T00:00:00Z`).getTime()) &&
+    new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
+
+const isValidTime = value =>
+    typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+
+function toClientReminder(reminder) {
+    return {
+        id: Number(reminder.externalId),
+        title: reminder.title,
+        description: reminder.description,
+        date: reminder.date,
+        time: reminder.time,
+        scheduledAt: reminder.scheduledAt,
+        notificationMethod: reminder.notificationMethod,
+        phone: reminder.phone,
+        completed: reminder.completed,
+        deliveryStatus: reminder.deliveryStatus,
+        deliveryError: reminder.deliveryError
+    };
+}
+
+router.get("/", authMiddleware, async (req, res) => {
+    try {
+        const reminders = await Reminder.find({ userId: req.user.id })
+            .sort({ scheduledAt: 1 })
+            .lean();
+        return res.json({
+            success: true,
+            reminders: reminders.map(toClientReminder)
+        });
+    } catch (error) {
+        console.error("Could not load reminders:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Could not load reminders. Please try again."
+        });
+    }
+});
+
+router.put("/:reminderId", authMiddleware, async (req, res) => {
+    const {
+        title,
+        description = "",
+        date,
+        time,
+        scheduledAt,
+        notificationMethod,
+        phone = "",
+        completed = false
+    } = req.body || {};
+    const externalId = String(req.params.reminderId || "");
+    const scheduledDate = new Date(scheduledAt);
+
+    if (!/^\d{1,15}$/.test(externalId) ||
+        typeof title !== "string" || !title.trim() || title.trim().length > 300 ||
+        typeof description !== "string" || description.length > 2000 ||
+        !isValidDate(date) || !isValidTime(time) ||
+        !scheduledAt || Number.isNaN(scheduledDate.getTime()) ||
+        !["email", "sms"].includes(notificationMethod) ||
+        typeof completed !== "boolean") {
+        return res.status(400).json({
+            success: false,
+            message: "Enter a valid reminder title, date, time, and notification option."
+        });
+    }
+
+    if (notificationMethod === "sms" &&
+        !/^\+[1-9]\d{7,14}$/.test(String(phone || ""))) {
+        return res.status(400).json({
+            success: false,
+            message: "Enter a phone number in international format, such as +14155552671."
+        });
+    }
+
+    try {
+        const reminder = await Reminder.findOneAndUpdate(
+            { userId: req.user.id, externalId },
+            {
+                $set: {
+                    title: title.trim(),
+                    description: description.trim(),
+                    date,
+                    time,
+                    scheduledAt: scheduledDate,
+                    notificationMethod,
+                    phone: notificationMethod === "sms" ? phone.trim() : "",
+                    completed,
+                    deliveryStatus: completed ? "cancelled" : "pending",
+                    deliveryError: ""
+                }
+            },
+            { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true }
+        ).lean();
+
+        return res.json({ success: true, reminder: toClientReminder(reminder) });
+    } catch (error) {
+        console.error("Could not save reminder:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Could not save the reminder. Please try again."
+        });
+    }
+});
+
+router.delete("/:reminderId", authMiddleware, async (req, res) => {
+    const externalId = String(req.params.reminderId || "");
+    if (!/^\d{1,15}$/.test(externalId)) {
+        return res.status(400).json({ success: false, message: "Invalid reminder." });
+    }
+
+    try {
+        const reminder = await Reminder.findOneAndDelete({
+            userId: req.user.id,
+            externalId
+        });
+        if (!reminder) {
+            return res.status(404).json({
+                success: false,
+                message: "This reminder is no longer available."
+            });
+        }
+        return res.json({ success: true });
+    } catch (error) {
+        console.error("Could not delete reminder:", error.message);
+        return res.status(500).json({
+            success: false,
+            message: "Could not delete the reminder. Please try again."
+        });
+    }
+});
 
 router.post("/sms", authMiddleware, async (req, res) => {
     const { recipient, title, date, time } = req.body;

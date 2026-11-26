@@ -122,7 +122,7 @@ input {
 ========================================== */
 
 .sidebar {
-    width: 270px;
+    width: 245px;
 
     background: #ffffff;
 
@@ -199,11 +199,11 @@ input {
         ===================================================== */
 
 .sidebar {
-    width: 280px;
+    width: 245px;
     background: var(--white);
     border-right: 1px solid var(--border);
 
-    padding: 30px 18px;
+    padding: 25px 15px;
 
     min-height: calc(100vh - 70px);
 }
@@ -592,7 +592,7 @@ input {
            MOBILE
         ===================================================== */
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
 
     .top-header {
         padding: 0 18px;
@@ -603,21 +603,32 @@ input {
     }
 
     .sidebar {
-        width: 75px;
-        padding: 25px 8px;
+        position: relative;
+        display: flex;
+        flex: 0 0 clamp(112px, 28vw, 145px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        width: clamp(112px, 28vw, 145px);
+        max-width: clamp(112px, 28vw, 145px);
+        height: auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 6px;
+        border-bottom: 0;
     }
 
-    .sidebar-title {
-        display: none;
-    }
-
-    .menu-item {
-        justify-content: center;
-        padding: 13px 5px;
-    }
-
-    .menu-text {
-        display: none;
+    .sidebar-item {
+        flex: 0 0 auto;
+        min-width: 0;
+        width: 100%;
+        white-space: normal;
+        line-height: 1.2;
+        margin: 0;
+        padding: 10px 7px;
+        gap: 7px;
+        font-size: 11px;
     }
 
     .main {
@@ -663,5 +674,91 @@ input {
 
     .label-item {
         padding: 12px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .main-header h1 {
+        font-size: 27px;
+    }
+
+    .folder-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .folder-actions .new-label-btn {
+        flex: 1 1 140px;
+    }
+
+    .labels-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .labels-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .labels-header-controls {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .labels-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .label-item,
+    .label-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .note-editor-backdrop {
+        padding: 12px;
+    }
+
+    .note-editor {
+        width: 100%;
+        min-height: 0;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 20px 16px;
+    }
+
+    .note-editor-body {
+        min-height: 120px;
+        font-size: 16px;
+    }
+
+    .note-editor-footer {
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .note-editor-actions {
+        display: flex;
+        flex: 1 1 100%;
+        gap: 8px;
+    }
+
+    .note-editor-actions button {
+        flex: 1 1 0;
+        min-width: 0;
     }
 }

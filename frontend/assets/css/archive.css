@@ -132,7 +132,7 @@
 ========================================== */
 
           .sidebar {
-              width: 270px;
+              width: 245px;
 
               background: #ffffff;
 
@@ -497,5 +497,63 @@
               .add-top,
               .logout {
                   font-size: 12px;
+              }
+          }
+
+          @media (max-width: 600px) {
+              .main-header {
+                  align-items: stretch;
+                  gap: 14px;
+                  margin-bottom: 22px;
+              }
+
+              .archive-container {
+                  width: 100%;
+                  min-width: 0;
+              }
+
+              .archive-header {
+                  align-items: flex-start;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 16px;
+              }
+
+              .note-item {
+                  width: 100%;
+                  min-width: 0;
+                  align-items: stretch;
+                  gap: 12px;
+                  padding: 16px;
+              }
+
+              .note-content {
+                  width: 100%;
+                  min-width: 0;
+                  max-width: 100%;
+                  overflow-wrap: anywhere;
+              }
+
+              .note-actions {
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 8px;
+                  width: 100%;
+              }
+
+              .action-btn {
+                  flex: 1 1 120px;
+                  min-width: 0;
+              }
+
+              .note-item.label-archive-card {
+                  width: auto;
+                  min-height: 0;
+                  margin: 8px 0;
+                  padding: 14px;
+              }
+
+              .empty-state {
+                  padding: 40px 16px;
               }
           }

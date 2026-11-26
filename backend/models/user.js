@@ -16,9 +16,44 @@ const userSchema = new mongoose.Schema(
             trim: true
         },
 
+        status: {
+            type: String,
+            enum: ["active", "inactive"],
+            default: "active"
+        },
+
+        role: {
+            type: String,
+            enum: ["user"],
+            default: "user"
+        },
+
+        deletedAt: {
+            type: Date,
+            default: null
+        },
+
+        deletionReason: {
+            type: String,
+            enum: ["admin", "user", "inactive", null],
+            default: null
+        },
+
         password: {
             type: String,
             required: true
+        },
+
+        passwordResetTokenHash: {
+            type: String,
+            default: null,
+            select: false
+        },
+
+        passwordResetExpiresAt: {
+            type: Date,
+            default: null,
+            select: false
         },
 
         activeSessionId: {

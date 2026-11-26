@@ -28,11 +28,25 @@ const authMiddleware = async (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        const user = await User.findById(decoded.id).select("activeSessionId");
+        const user = await User.findById(decoded.id).select("activeSessionId status deletedAt");
         if (!user) {
             return res.status(401).json({
                 success: false,
                 message: "Account not found. Please log in again."
+            });
+        }
+
+        if (user.deletedAt) {
+            return res.status(403).json({
+                success: false,
+                message: "This account has been deleted."
+            });
+        }
+
+        if (user.status === "inactive") {
+            return res.status(403).json({
+                success: false,
+                message: "This account has been deactivated."
             });
         }
 

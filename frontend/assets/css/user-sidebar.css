@@ -1,0 +1,9 @@
+@media (min-width: 851px) {
+    .sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: calc(100vh - 70px);
+        overflow-y: auto;
+    }
+}

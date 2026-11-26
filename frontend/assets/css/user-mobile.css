@@ -1,0 +1,114 @@
+@media (max-width: 850px) {
+    .top-navbar {
+        height: 60px !important;
+        min-height: 60px;
+        padding: 0 12px !important;
+        gap: 8px;
+    }
+
+    .logo {
+        gap: 8px;
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+    }
+
+    .top-menu {
+        flex: 0 0 auto;
+        gap: 12px !important;
+        white-space: nowrap;
+    }
+
+    .top-menu a {
+        font-size: 12px !important;
+    }
+
+    .app,
+    .dashboard,
+    .content-area {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .dashboard,
+    .content-area {
+        min-height: 0 !important;
+    }
+
+    .sidebar {
+        position: static !important;
+        display: flex !important;
+        flex: 0 0 auto !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 8px 12px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        border-right: 0 !important;
+        border-bottom: 1px solid #dadce0 !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        overscroll-behavior-x: contain;
+    }
+
+    .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sidebar-item {
+        display: flex;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: max-content !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        font-size: 12px !important;
+        line-height: 1.2;
+        white-space: nowrap !important;
+    }
+
+    main.main,
+    main.main-content {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+
+    main.main > .content {
+        max-width: none;
+        margin: 0;
+        padding: 0 !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .top-navbar {
+        padding: 0 10px !important;
+    }
+
+    .top-navbar .logo > span:last-child {
+        display: none !important;
+    }
+
+    .top-menu {
+        gap: 8px !important;
+    }
+}

@@ -16,11 +16,6 @@ function Login() {
         setErrors((current) => ({ ...current, [name]: "" }));
     }
 
-    function showRecoveryMessage(event) {
-        event.preventDefault();
-        setMessage({ text: "Password recovery will be available soon.", type: "info" });
-    }
-
     async function handleSubmit(event) {
         event.preventDefault();
         setMessage({ text: "", type: "" });
@@ -130,7 +125,7 @@ function Login() {
                         <div className="form-group">
                             <div className="password-label-row">
                                 <label htmlFor="password">Password</label>
-                                <a href="#forgot-password" onClick={showRecoveryMessage}>Forgot password?</a>
+                                <a href="/password-recovery.html">Forgot password?</a>
                             </div>
                             <div className="input-wrapper">
                                 <span className="input-icon">🔒</span>

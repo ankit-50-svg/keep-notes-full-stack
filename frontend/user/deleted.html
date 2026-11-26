@@ -6,6 +6,9 @@
 
     <title>Deleted - Keep Notes</title>
     <link rel="stylesheet" href="../assets/css/deleted.css">
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
 </head>
 <style>
     /* ==========================================
@@ -116,7 +119,7 @@ body {
 ========================================== */
 
 .sidebar {
-    width: 270px;
+    width: 245px;
 
     flex-shrink: 0;
 
@@ -629,7 +632,7 @@ body {
 
         <nav class="top-menu">
             <a href="dashboard.html">Home</a>
-            <a href="/index.html" id="logoutButton">Logout</a>
+            <a href="/logout.html" id="logoutButton">Logout</a>
         </nav>
 
     </header>
@@ -759,6 +762,8 @@ body {
     </div>
 
 <script src="/js/keep-notes-settings.js"></script>
+<script src="/js/folder-storage.js"></script>
+<script src="/js/session-lifecycle.js"></script>
 </body>
 <script>
 
@@ -806,13 +811,9 @@ body {
 
     document
         .getElementById("logoutButton")
-        .addEventListener("click", function () {
-
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
-
-            window.location.href = "/login.html";
-
+        .addEventListener("click", function (event) {
+            event.preventDefault();
+            window.location.href = "/logout.html";
         });
 
 
@@ -875,7 +876,7 @@ body {
 
             const deletedItems = JSON.parse(notes);
             const retainedItems = deletedItems.filter(function (item) {
-                if (item.source !== "label") return true;
+                if (!["label", "folder", "folder-note"].includes(item.source)) return true;
 
                 const deletedAt = Date.parse(item.deletedAt || "");
                 return !Number.isFinite(deletedAt) || Date.now() - deletedAt < labelTrashRetentionMs;
@@ -940,7 +941,7 @@ body {
             const card =
                 document.createElement("div");
 
-            card.className = note.source === "label"
+            card.className = ["label", "folder", "folder-note"].includes(note.source)
                 ? `deleted-card label-deleted theme-${note.color || note.labelData?.color || "white"}`
                 : "deleted-card";
 
@@ -964,7 +965,7 @@ body {
                             : "Recently"}
                     </div>
 
-                    ${note.source === "label" ? `
+                    ${["label", "folder", "folder-note"].includes(note.source) ? `
                         <div class="deleted-label-colors" aria-label="Label colors">
                             <span class="white"></span>
                             <span class="blue"></span>
@@ -1020,25 +1021,62 @@ body {
             return;
         }
 
-        deletedNotes.splice(index, 1);
-
-        saveDeletedNotes(deletedNotes);
-
-        if (note.source === "label" && note.labelData) {
-            const labelsKey = `keepNotesLabels_${getCurrentUserIdForDeleted()}`;
-            let labels = [];
-
+        const labelsKey = `keepNotesLabels_${getCurrentUserIdForDeleted()}`;
+        if (note.source === "folder" && Array.isArray(note.folderTree)) {
+            let existing = [];
             try {
-                labels = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+                existing = JSON.parse(localStorage.getItem(labelsKey) || "[]");
             } catch (error) {
-                labels = [];
+                existing = [];
             }
-
-            if (!labels.some(label => Number(label.id) === Number(note.labelData.id))) {
-                labels.push(note.labelData);
-                localStorage.setItem(labelsKey, JSON.stringify(labels));
+            const restored = window.KeepNotesFolders.mergeRestored(existing, note.folderTree);
+            localStorage.setItem(labelsKey, JSON.stringify(restored));
+        } else if (note.source === "folder-note" && note.noteData) {
+            let existing = [];
+            try {
+                existing = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+            } catch (error) {
+                existing = [];
             }
+            const normalized = window.KeepNotesFolders.normalize(existing);
+            const folder = normalized.folders.find(item =>
+                String(item.id) === String(note.folderId)
+            );
+            if (!folder) {
+                alert("Restore the parent folder first, then restore this note.");
+                return;
+            }
+            if (!folder.notes.some(item => String(item.id) === String(note.noteData.id))) {
+                folder.notes.push(note.noteData);
+            }
+            localStorage.setItem(labelsKey, JSON.stringify(normalized.folders));
+        } else if (note.source === "label" && note.labelData) {
+            let existing = [];
+            try {
+                existing = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+            } catch (error) {
+                existing = [];
+            }
+            const normalized = window.KeepNotesFolders.normalize(existing);
+            const restored = window.KeepNotesFolders.normalize([note.labelData]).folders[0];
+            if (!normalized.folders.some(label => String(label.id) === String(restored.id))) {
+                normalized.folders.push(restored);
+            }
+            localStorage.setItem(labelsKey, JSON.stringify(normalized.folders));
+        } else {
+            const notesKey = `keepNotesNotes_${getCurrentUserIdForDeleted()}`;
+            const notes = JSON.parse(localStorage.getItem(notesKey) || "[]");
+            if (!notes.some(item => String(item.id) === String(note.id))) {
+                notes.unshift({
+                    ...note,
+                    body: note.body || note.content || ""
+                });
+            }
+            localStorage.setItem(notesKey, JSON.stringify(notes));
         }
+
+        deletedNotes.splice(index, 1);
+        saveDeletedNotes(deletedNotes);
 
         renderDeletedNotes();
 

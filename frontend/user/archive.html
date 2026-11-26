@@ -7,6 +7,10 @@
 
     <title>Archive - Keep Notes</title>
     <link rel="stylesheet" href="../assets/css/archive.css">
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
+    <link rel="stylesheet" href="/css/mobile-responsive.css">
 
 </head>
 <style>
@@ -142,7 +146,7 @@
 ========================================== */
 
           .sidebar {
-              width: 270px;
+              width: 245px;
 
               background: #ffffff;
 
@@ -671,6 +675,80 @@
                   font-size: 12px;
               }
           }
+
+          @media (max-width: 600px) {
+              .main-header {
+                  align-items: stretch;
+                  gap: 14px;
+                  margin-bottom: 22px;
+              }
+
+              .archive-container {
+                  width: 100%;
+                  min-width: 0;
+              }
+
+              .archive-header {
+                  align-items: flex-start;
+                  flex-direction: column;
+                  gap: 8px;
+                  padding: 16px;
+              }
+
+              .note-item {
+                  width: 100%;
+                  min-width: 0;
+                  align-items: stretch;
+                  gap: 12px;
+                  padding: 16px;
+              }
+
+              .note-content {
+                  width: 100%;
+                  min-width: 0;
+                  max-width: 100%;
+                  overflow-wrap: anywhere;
+              }
+
+              .note-actions {
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 8px;
+                  width: 100%;
+              }
+
+              .action-btn {
+                  flex: 1 1 120px;
+                  min-width: 0;
+              }
+
+              .note-item.label-archive-card {
+                  width: auto;
+                  min-height: 0;
+                  margin: 8px 0;
+                  padding: 14px;
+              }
+
+              .empty-state {
+                  padding: 40px 16px;
+              }
+          }
+
+          @media (max-width: 800px) {
+              .content-area .sidebar {
+                  overflow-x: hidden !important;
+                  overflow-y: auto !important;
+                  scrollbar-width: none;
+              }
+
+              .content-area .sidebar::-webkit-scrollbar {
+                  display: none;
+              }
+
+              .top-navbar .logo > span:last-child {
+                  display: inline !important;
+              }
+          }
 </style>
 <body>
 
@@ -693,7 +771,7 @@
                     Home
                 </a>
 
-                <a href="/index.html" id="logoutBtn">
+                <a href="/logout.html" id="logoutBtn">
                     Logout
                 </a>
 
@@ -868,6 +946,7 @@
     ============================================== -->
 
     <script src="/js/keep-notes-settings.js"></script>
+    <script src="/js/folder-storage.js"></script>
     <script>
 
         /* =========================================
@@ -937,7 +1016,7 @@
                 const item =
                     document.createElement("div");
 
-                item.className = note.source === "label"
+                item.className = ["label", "folder"].includes(note.source)
                     ? `note-item label-archive-card theme-${note.color || note.labelData?.color || "white"}`
                     : "note-item";
 
@@ -947,7 +1026,7 @@
                     <div class="note-content">
 
                         <div class="note-title">
-                            ${escapeHTML(note.title)}
+                            ${escapeHTML(note.title || "Untitled")}
                         </div>
 
                         <div class="note-text">
@@ -960,7 +1039,7 @@
                 )}
                         </div>
 
-                        ${note.source === "label" ? `
+                        ${["label", "folder"].includes(note.source) ? `
                             <div class="label-archive-colors" aria-label="Label colors">
                                 <span class="label-archive-color white"></span>
                                 <span class="label-archive-color blue"></span>
@@ -1073,10 +1152,7 @@
             }
 
 
-            const confirmRestore =
-                confirm(
-                    `Restore "${note.title}"?`
-                );
+            const confirmRestore = confirm(`Restore "${note.title || "Untitled"}"?`);
 
 
             if (!confirmRestore) {
@@ -1084,25 +1160,30 @@
             }
 
 
-            /* Remove from archive */
-
-            archivedNotes =
-                archivedNotes.filter(
-                    item => item.id !== id
-                );
-
-
-            localStorage.setItem(
-                archiveStorageKey,
-                JSON.stringify(archivedNotes)
-            );
-
-
-            if (note.source === "label" && note.labelData) {
+            if (note.source === "folder" && Array.isArray(note.folderTree)) {
                 const labelsKey = `keepNotesLabels_${getCurrentUserIdForArchive()}`;
-                const labels = JSON.parse(localStorage.getItem(labelsKey) || "[]");
-                labels.push(note.labelData);
-                localStorage.setItem(labelsKey, JSON.stringify(labels));
+                let existing = [];
+                try {
+                    existing = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+                } catch (error) {
+                    existing = [];
+                }
+                const restored = window.KeepNotesFolders.mergeRestored(existing, note.folderTree);
+                localStorage.setItem(labelsKey, JSON.stringify(restored));
+            } else if (note.source === "label" && note.labelData) {
+                const labelsKey = `keepNotesLabels_${getCurrentUserIdForArchive()}`;
+                let existing = [];
+                try {
+                    existing = JSON.parse(localStorage.getItem(labelsKey) || "[]");
+                } catch (error) {
+                    existing = [];
+                }
+                const normalized = window.KeepNotesFolders.normalize(existing);
+                const restored = window.KeepNotesFolders.normalize([note.labelData]).folders[0];
+                if (!normalized.folders.some(label => String(label.id) === String(restored.id))) {
+                    normalized.folders.push(restored);
+                }
+                localStorage.setItem(labelsKey, JSON.stringify(normalized.folders));
             } else {
                 const notesKey = `keepNotesNotes_${getCurrentUserIdForArchive()}`;
                 const notes = JSON.parse(localStorage.getItem(notesKey) || "[]");
@@ -1110,6 +1191,8 @@
                 localStorage.setItem(notesKey, JSON.stringify(notes));
             }
 
+            archivedNotes = archivedNotes.filter(item => String(item.id) !== String(id));
+            localStorage.setItem(archiveStorageKey, JSON.stringify(archivedNotes));
 
             renderArchivedNotes();
 
@@ -1176,19 +1259,6 @@
 
 
         /* =========================================
-           LOGOUT
-        ========================================= */
-
-        function logoutUser() {
-
-            localStorage.removeItem("token");
-
-            localStorage.removeItem("user");
-
-        }
-
-
-        /* =========================================
            START
         ========================================= */
 
@@ -1214,6 +1284,7 @@
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>

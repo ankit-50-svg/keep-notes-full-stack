@@ -8,6 +8,9 @@
 
     <title>Settings - Keep Notes</title>
     <link rel="stylesheet" href="../assets/css/setting.css">
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
 
 </head>
 <style>
@@ -127,7 +130,7 @@
 ========================================== */
 
         .sidebar {
-            width: 270px;
+            width: 245px;
 
             background: #ffffff;
 
@@ -774,7 +777,7 @@
         </div>
 
         <nav class="top-menu">
-            <a href="/index.html" id="logoutBtn">
+            <a href="/logout.html" id="logoutBtn">
                 Logout
             </a>
 
@@ -807,15 +810,16 @@
                 <span>Labels</span>
             </a>
 
+            <a href="/user/deleted.html" class="sidebar-item">
+                <span class="sidebar-icon">🗑</span>
+                <span>Deleted</span>
+            </a>
+            
             <a href="/user/archive.html" class="sidebar-item">
                 <span class="sidebar-icon">📦</span>
                 <span>Archive</span>
             </a>
 
-            <a href="/user/deleted.html" class="sidebar-item">
-                <span class="sidebar-icon">🗑</span>
-                <span>Deleted</span>
-            </a>
 
             <a href="/user/setting.html" class="sidebar-item active" id="newNotesBtn">
                 <span class="sidebar-icon">⚙</span>
@@ -1682,12 +1686,13 @@
                 compactMode: document.getElementById("compactMode").checked,
                 defaultView: document.getElementById("defaultView").value
             };
-            window.KeepNotesSettings.apply(settings);
+            window.KeepNotesSettings.save(settings);
         });
     });
 
 </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>

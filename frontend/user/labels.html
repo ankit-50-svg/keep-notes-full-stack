@@ -8,6 +8,10 @@
     <title>Labels - Keep Notes</title>
 
     <link rel="stylesheet" href="../assets/css/labels.css">
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
+    <link rel="stylesheet" href="/css/mobile-responsive.css">
 </head>
 <style> 
     :root {
@@ -132,7 +136,7 @@ input {
 ========================================== */
 
 .sidebar {
-    width: 270px;
+    width: 245px;
 
     background: #ffffff;
 
@@ -209,11 +213,11 @@ input {
         ===================================================== */
 
 .sidebar {
-    width: 280px;
+    width: 245px;
     background: var(--white);
     border-right: 1px solid var(--border);
 
-    padding: 30px 18px;
+    padding: 25px 15px;
 
     min-height: calc(100vh - 70px);
 }
@@ -484,6 +488,72 @@ input {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
+}
+
+.labels-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.labels-view-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+}
+
+.labels-view-toggle button {
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 11px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.labels-view-toggle button[aria-pressed="true"] {
+    background: var(--yellow);
+    color: var(--dark);
+}
+
+.folder-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.folder-actions [hidden] {
+    display: none;
+}
+
+.folder-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.folder-breadcrumb button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #8c6900;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.folder-breadcrumb button:not(:last-child)::after {
+    content: "/";
+    margin-left: 6px;
+    color: #9aa0a6;
 }
 
 .labels-header h2 {
@@ -500,21 +570,35 @@ input {
         ===================================================== */
 
 .labels-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+    padding: 18px 22px;
 }
 
 .label-item {
-    min-height: 65px;
-    padding: 12px 22px;
-    border-bottom: 1px solid #eeeeee;
+    min-height: 0;
+    padding: 0;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    align-items: stretch;
     transition: 0.2s ease;
 }
 
-.label-item:last-child {
+html.kn-list-view #labelsList.labels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+}
+
+html.kn-list-view #labelsList .label-item {
+    min-height: 65px;
+    padding: 12px 22px;
+    border-bottom: 1px solid #eeeeee;
+    align-items: center;
+}
+
+html.kn-list-view #labelsList .label-item:last-child {
     border-bottom: none;
 }
 
@@ -531,6 +615,20 @@ input {
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.label-card.folder-note-card {
+    min-height: 150px;
+}
+
+.folder-card-summary {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.folder-note-card .label-card-body {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .label-card.theme-white {
@@ -895,7 +993,7 @@ input {
            MOBILE
         ===================================================== */
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
 
     .top-header {
         padding: 0 18px;
@@ -906,21 +1004,32 @@ input {
     }
 
     .sidebar {
-        width: 75px;
-        padding: 25px 8px;
+        position: relative;
+        display: flex;
+        flex: 0 0 clamp(112px, 28vw, 145px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        width: clamp(112px, 28vw, 145px);
+        max-width: clamp(112px, 28vw, 145px);
+        height: auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 10px 6px;
+        border-bottom: 0;
     }
 
-    .sidebar-title {
-        display: none;
-    }
-
-    .menu-item {
-        justify-content: center;
-        padding: 13px 5px;
-    }
-
-    .menu-text {
-        display: none;
+    .sidebar-item {
+        flex: 0 0 auto;
+        min-width: 0;
+        width: 100%;
+        white-space: normal;
+        line-height: 1.2;
+        margin: 0;
+        padding: 10px 7px;
+        gap: 7px;
+        font-size: 11px;
     }
 
     .main {
@@ -951,6 +1060,29 @@ input {
         font-size: 27px;
     }
 
+    .labels-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .labels-header-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .labels-view-toggle button {
+        padding: 7px 9px;
+    }
+
+    .labels-list {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    html.kn-list-view #labelsList .label-item {
+        padding: 12px 14px;
+    }
+
     .label-form {
         flex-direction: column;
     }
@@ -964,8 +1096,107 @@ input {
         height: 42px;
     }
 
-    .label-item {
-        padding: 12px 15px;
+}
+
+@media (max-width: 600px) {
+    .main-header {
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .main-header h1 {
+        font-size: 27px;
+    }
+
+    .folder-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .folder-actions .new-label-btn {
+        flex: 1 1 140px;
+    }
+
+    .labels-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .labels-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .labels-header-controls {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .labels-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .label-item,
+    .label-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .note-editor-backdrop {
+        padding: 12px;
+    }
+
+    .note-editor {
+        width: 100%;
+        min-height: 0;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 20px 16px;
+    }
+
+    .note-editor-body {
+        min-height: 120px;
+        font-size: 16px;
+    }
+
+    .note-editor-footer {
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .note-editor-actions {
+        display: flex;
+        flex: 1 1 100%;
+        gap: 8px;
+    }
+
+    .note-editor-actions button {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 800px) {
+    .content-area .sidebar {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        scrollbar-width: none;
+    }
+
+    .content-area .sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .top-navbar .logo > span:last-child {
+        display: inline !important;
     }
 }
 </style>
@@ -989,7 +1220,7 @@ input {
                     Home
                 </a>
 
-                <a href="/index.html" id="logoutBtn" onclick="logoutUser()">
+                <a href="/logout.html" id="logoutBtn">
     Logout
 </a>
 
@@ -1021,7 +1252,7 @@ input {
                 <span>Reminder</span>
             </a>
 
-            <a href="/user/labels.html" class="sidebar-item active" id="newNotesBtn"x>
+            <a href="/user/labels.html" class="sidebar-item active" id="newNotesBtn">
                 <span class="sidebar-icon">🏷</span>
                 <span>Labels</span>
             </a>
@@ -1073,16 +1304,19 @@ input {
                         </h1>
 
                         <p>
-                            Create labels to organize your notes easily.
+                            Create nested folders and keep separate notes inside them.
                         </p>
 
                     </div>
 
-                    <button class="new-label-btn" onclick="openCreateLabel()">
-
-                        + New Label
-
-                    </button>
+                    <div class="folder-actions">
+                        <button class="new-label-btn" id="newFolderBtn" type="button">
+                            + New Folder
+                        </button>
+                        <button class="new-label-btn" id="newFolderNoteBtn" type="button" hidden>
+                            + New Note
+                        </button>
+                    </div>
 
                 </div>
 
@@ -1095,10 +1329,8 @@ input {
 
                     <form class="label-form" id="labelForm">
 
-                        <div class="label-title">Title</div>
-                        <input type="text" id="labelTitleInput" class="label-title-input" placeholder="Title" maxlength="60">
-
-                        <textarea id="labelInput" class="label-input" placeholder="Take a note..." rows="3"></textarea>
+                        <div class="label-title">Folder name</div>
+                        <input type="text" id="labelTitleInput" class="label-title-input" placeholder="Folder name" maxlength="60" required>
 
                         <div class="label-toolbar">
                             <div class="color-picker" aria-label="Color picker">
@@ -1116,7 +1348,7 @@ input {
                                 </button>
 
                                 <button type="submit" class="save-label">
-                                    Save note
+                                    Save folder
                                 </button>
                             </div>
                         </div>
@@ -1157,17 +1389,17 @@ input {
                 <section class="labels-container">
 
                     <div class="labels-header">
-
-                        <h2>
-                            My Labels
-                        </h2>
-
-                        <span class="label-count" id="labelCount">
-
-                            0 labels
-
-                        </span>
-
+                        <div>
+                            <nav class="folder-breadcrumb" id="folderBreadcrumb" aria-label="Folder path"></nav>
+                            <h2 id="folderHeading">My Folders</h2>
+                        </div>
+                        <div class="labels-header-controls">
+                            <div class="labels-view-toggle" role="group" aria-label="Folder display style">
+                                <button type="button" id="labelsGridView" data-view="grid" aria-pressed="true">Grid</button>
+                                <button type="button" id="labelsListView" data-view="list" aria-pressed="false">List</button>
+                            </div>
+                            <span class="label-count" id="labelCount">0 folders</span>
+                        </div>
                     </div>
 
 
@@ -1179,17 +1411,9 @@ input {
 
                     <div class="empty-state" id="emptyState">
 
-                        <div class="empty-icon">
-                            🏷️
-                        </div>
-
-                        <h3>
-                            No labels yet
-                        </h3>
-
-                        <p>
-                            Create your first label to organize your notes.
-                        </p>
+                        <div class="empty-icon">📁</div>
+                        <h3 id="emptyTitle">No folders yet</h3>
+                        <p id="emptyDescription">Create a folder to organize notes.</p>
 
                     </div>
 
@@ -1212,6 +1436,7 @@ input {
     ===================================================== -->
 
     <script src="/js/keep-notes-settings.js"></script>
+    <script src="/js/folder-storage.js"></script>
     <script>
 
         /* ================================================
@@ -1240,40 +1465,50 @@ input {
         function loadLabelsForCurrentUser() {
             const key = getLabelsStorageKey();
             const saved = localStorage.getItem(key);
-            return saved ? JSON.parse(saved) : [];
+            if (!saved) return [];
+
+            try {
+                const parsed = JSON.parse(saved);
+                const normalized = window.KeepNotesFolders.normalize(parsed);
+                if (normalized.changed) {
+                    localStorage.setItem(key, JSON.stringify(normalized.folders));
+                }
+                return normalized.folders;
+            } catch (error) {
+                return [];
+            }
         }
 
         function saveLabelsForCurrentUser(list) {
             localStorage.setItem(getLabelsStorageKey(), JSON.stringify(list));
         }
 
+        function nextFolderId() {
+            let id = Date.now();
+            while (labels.some(folder => String(folder.id) === String(id))) id += 1;
+            return id;
+        }
+
         let labels = loadLabelsForCurrentUser();
-        let activeEditingLabelId = null;
+        const requestedFolderId = new URLSearchParams(window.location.search).get("folderId");
+        let selectedFolderId = requestedFolderId
+            ? labels.find(folder => String(folder.id) === requestedFolderId)?.id ?? null
+            : null;
+        let activeEditingNoteId = null;
         let activeEditorColor = "white";
 
-
-        /* ================================================
-           OPEN CREATE LABEL
-        ================================================= */
 
         let selectedLabelColor = "white";
 
         function openCreateLabel() {
-
             const box =
                 document.getElementById("createLabelBox");
 
             const titleInput =
                 document.getElementById("labelTitleInput");
 
-            const input =
-                document.getElementById("labelInput");
-
             box.classList.add("show");
-
             titleInput.focus();
-            titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
-            input.style.height = "auto";
         }
 
 
@@ -1289,14 +1524,8 @@ input {
             const titleInput =
                 document.getElementById("labelTitleInput");
 
-            const input =
-                document.getElementById("labelInput");
-
             box.classList.remove("show");
-
             titleInput.value = "";
-            input.value = "";
-            input.style.height = "auto";
             selectedLabelColor = "white";
 
             document.querySelectorAll(".color-dot").forEach(dot => {
@@ -1318,57 +1547,35 @@ input {
                 const titleInput =
                     document.getElementById("labelTitleInput");
 
-                const input =
-                    document.getElementById("labelInput");
-
                 const title =
                     (titleInput.value || "").trim();
 
-                const content =
-                    (input.value || "").trim();
-
-                const name = title || content;
-
-                if (!name) {
+                if (!title) {
                     return;
                 }
 
-
-                /* Check duplicate */
-
                 const exists = labels.some(
-                    label =>
-                        label.name.toLowerCase() ===
-                        name.toLowerCase()
+                    folder =>
+                        String(folder.parentId) === String(selectedFolderId) &&
+                        folder.name.toLowerCase() === title.toLowerCase()
                 );
 
                 if (exists) {
-
-                    alert("This label already exists.");
-
+                    alert("A folder with this name already exists here.");
                     return;
                 }
 
-
-                /* Create label */
-
                 labels.push({
-                    id: Date.now(),
-                    name: name,
+                    id: nextFolderId(),
+                    name: title,
                     color: selectedLabelColor,
-                    note: content || ""
+                    parentId: selectedFolderId,
+                    notes: []
                 });
 
-
-                /* Save */
-
                 saveLabelsForCurrentUser(labels);
-
-
                 closeCreateLabel();
-
                 renderLabels();
-
             });
 
 
@@ -1378,19 +1585,21 @@ input {
 
         function deleteLabel(id) {
 
-            const label =
-                labels.find(item => item.id === id);
+            const folder =
+                labels.find(item => Number(item.id) === Number(id));
 
-            if (!label) {
+            if (!folder) {
                 return;
             }
-
 
             if (window.KeepNotesSettings.load().confirmDelete &&
-                !confirm(`Delete "${label.name}" label?`)) {
+                !confirm(`Move "${folder.name}" and everything inside it to Deleted?`)) {
                 return;
             }
 
+            const folderTree = window.KeepNotesFolders.collectSubtree(labels, folder.id);
+            const folderIds = new Set(folderTree.map(item => String(item.id)));
+            const noteCount = folderTree.reduce((total, item) => total + item.notes.length, 0);
 
             const userId = getCurrentUserId() || "guest";
             const deletedKey = `keepNotesDeleted_${userId}`;
@@ -1404,32 +1613,27 @@ input {
 
             deletedItems.unshift({
                 id: Date.now(),
-                title: label.name,
-                content: label.note || "",
-                color: label.color || "white",
+                title: folder.name,
+                content: `${folderTree.length} folder(s), ${noteCount} note(s)`,
+                color: folder.color || "white",
                 deletedAt: new Date().toISOString(),
-                source: "label",
-                labelData: label
+                source: "folder",
+                folderTree: folderTree
             });
 
             localStorage.setItem(deletedKey, JSON.stringify(deletedItems));
-
-            labels =
-                labels.filter(
-                    item => item.id !== id
-                );
-
-
+            labels = labels.filter(item => !folderIds.has(String(item.id)));
             saveLabelsForCurrentUser(labels);
-
-
             renderLabels();
         }
 
 
         function archiveLabel(id) {
-            const label = labels.find(item => Number(item.id) === Number(id));
-            if (!label) return;
+            const folder = labels.find(item => Number(item.id) === Number(id));
+            if (!folder) return;
+            const folderTree = window.KeepNotesFolders.collectSubtree(labels, folder.id);
+            const folderIds = new Set(folderTree.map(item => String(item.id)));
+            const noteCount = folderTree.reduce((total, item) => total + item.notes.length, 0);
 
             const userId = getCurrentUserId() || "guest";
             const archiveKey = `keepNotesArchived_${userId}`;
@@ -1443,16 +1647,16 @@ input {
 
             archivedItems.unshift({
                 id: Date.now(),
-                title: label.name,
-                text: label.note || "",
-                color: label.color || "white",
+                title: folder.name,
+                text: `${folderTree.length} folder(s), ${noteCount} note(s)`,
+                color: folder.color || "white",
                 date: new Date().toLocaleDateString("en-IN"),
-                source: "label",
-                labelData: label
+                source: "folder",
+                folderTree: folderTree
             });
 
             localStorage.setItem(archiveKey, JSON.stringify(archivedItems));
-            labels = labels.filter(item => Number(item.id) !== Number(id));
+            labels = labels.filter(item => !folderIds.has(String(item.id)));
             saveLabelsForCurrentUser(labels);
             window.location.href = "/user/archive.html";
         }
@@ -1463,185 +1667,268 @@ input {
         ================================================= */
 
         function renameLabel(id) {
+            const folder = labels.find(item => String(item.id) === String(id));
+            if (!folder) return;
 
-            const label =
-                labels.find(item => item.id === id);
+            const newName = prompt("Enter new folder name:", folder.name);
+            if (!newName || !newName.trim()) return;
 
-            if (!label) {
+            const trimmedName = newName.trim();
+            const exists = labels.some(item =>
+                String(item.id) !== String(folder.id) &&
+                String(item.parentId) === String(folder.parentId) &&
+                item.name.toLowerCase() === trimmedName.toLowerCase()
+            );
+            if (exists) {
+                alert("A folder with this name already exists here.");
                 return;
             }
 
-
-            const newName =
-                prompt(
-                    "Enter new label name:",
-                    label.name
-                );
-
-
-            if (!newName) {
-                return;
-            }
-
-
-            const trimmedName =
-                newName.trim();
-
-
-            if (!trimmedName) {
-                return;
-            }
-
-
-            label.name = trimmedName;
-
-
+            folder.name = trimmedName;
             saveLabelsForCurrentUser(labels);
-
-
             renderLabels();
         }
 
+        function openNoteEditor(noteId) {
+            const folder = labels.find(item => String(item.id) === String(selectedFolderId));
+            if (!folder) return;
 
-        /* ================================================
-           DISPLAY LABELS
-        ================================================= */
+            const note = noteId == null
+                ? null
+                : folder.notes.find(item => String(item.id) === String(noteId));
+            if (noteId != null && !note) return;
 
-        function openNoteEditor(labelId) {
-            const label = labels.find(item => item.id === labelId);
-            if (!label) return;
-
-            activeEditingLabelId = labelId;
-            activeEditorColor = label.color || "white";
+            activeEditingNoteId = note ? note.id : null;
+            activeEditorColor = note ? (note.color || "white") : "white";
 
             const editor = document.getElementById("noteEditor");
             const titleInput = document.getElementById("noteEditorTitle");
             const bodyInput = document.getElementById("noteEditorBody");
 
             editor.className = `note-editor theme-${activeEditorColor}`;
-            titleInput.value = label.name || "";
-            bodyInput.value = label.note || "";
+            titleInput.value = note ? (note.title || "") : "";
+            bodyInput.value = note ? (note.body || "") : "";
 
             document.querySelectorAll(".note-editor-dot").forEach(dot => {
                 dot.classList.toggle("selected", dot.dataset.color === activeEditorColor);
             });
 
             document.getElementById("noteEditorBackdrop").classList.add("show");
+            document.getElementById("noteEditorSave").textContent =
+                note ? "Save changes" : "Save note";
             titleInput.focus();
-            titleInput.setSelectionRange(titleInput.value.length, titleInput.value.length);
         }
 
         function closeNoteEditor() {
-            activeEditingLabelId = null;
+            activeEditingNoteId = null;
             document.getElementById("noteEditorBackdrop").classList.remove("show");
         }
 
         function saveNoteEditor() {
-            if (!activeEditingLabelId) return;
-
-            const label = labels.find(item => item.id === activeEditingLabelId);
-            if (!label) return;
+            const folder = labels.find(item => String(item.id) === String(selectedFolderId));
+            if (!folder) return;
 
             const title = document.getElementById("noteEditorTitle").value.trim();
             const body = document.getElementById("noteEditorBody").value.trim();
+            if (!title && !body) {
+                alert("Enter a title or note content.");
+                return;
+            }
 
-            label.name = title || label.name || "Untitled";
-            label.note = body;
-            label.color = activeEditorColor;
+            let note = activeEditingNoteId == null
+                ? null
+                : folder.notes.find(item => String(item.id) === String(activeEditingNoteId));
 
+            if (!note) {
+                let id = Date.now();
+                while (folder.notes.some(item => String(item.id) === String(id))) id += 1;
+                note = { id };
+                folder.notes.push(note);
+            }
+
+            note.title = title || "Untitled";
+            note.body = body;
+            note.color = activeEditorColor;
             saveLabelsForCurrentUser(labels);
             renderLabels();
             closeNoteEditor();
         }
 
-        function renderLabels() {
-            labels = loadLabelsForCurrentUser();
+        function deleteFolderNote(noteId) {
+            const folder = labels.find(item => String(item.id) === String(selectedFolderId));
+            if (!folder) return;
+            const noteIndex = folder.notes.findIndex(item => String(item.id) === String(noteId));
+            if (noteIndex < 0) return;
 
-            const list =
-                document.getElementById("labelsList");
-
-            const empty =
-                document.getElementById("emptyState");
-
-            const count =
-                document.getElementById("labelCount");
-
-
-            list.innerHTML = "";
-
-
-            /* Count */
-
-            count.textContent =
-                `${labels.length} ${labels.length === 1
-                    ? "label"
-                    : "labels"
-                }`;
-
-
-            /* Empty */
-
-            if (labels.length === 0) {
-
-                empty.style.display = "block";
-
+            const note = folder.notes[noteIndex];
+            if (window.KeepNotesSettings.load().confirmDelete &&
+                !confirm(`Move "${note.title || "Untitled"}" to Deleted?`)) {
                 return;
             }
 
+            const userId = getCurrentUserId() || "guest";
+            const deletedKey = `keepNotesDeleted_${userId}`;
+            let deletedItems = [];
+            try {
+                deletedItems = JSON.parse(localStorage.getItem(deletedKey) || "[]");
+            } catch (error) {
+                deletedItems = [];
+            }
 
-            empty.style.display = "none";
+            deletedItems.unshift({
+                id: Date.now(),
+                title: note.title || "Untitled",
+                content: note.body || "",
+                color: note.color || "white",
+                deletedAt: new Date().toISOString(),
+                source: "folder-note",
+                folderId: folder.id,
+                folderName: folder.name,
+                folderParentId: folder.parentId,
+                noteData: note
+            });
+            localStorage.setItem(deletedKey, JSON.stringify(deletedItems));
 
+            folder.notes.splice(noteIndex, 1);
+            saveLabelsForCurrentUser(labels);
+            renderLabels();
+        }
 
-            /* Labels */
+        function renderLabels() {
+            labels = loadLabelsForCurrentUser();
 
-            labels.forEach(function (label) {
+            const list = document.getElementById("labelsList");
+            const empty = document.getElementById("emptyState");
+            const count = document.getElementById("labelCount");
+            const heading = document.getElementById("folderHeading");
+            const breadcrumb = document.getElementById("folderBreadcrumb");
+            const newNoteButton = document.getElementById("newFolderNoteBtn");
+            const currentFolder = labels.find(item =>
+                String(item.id) === String(selectedFolderId)
+            );
 
-                const item =
-                    document.createElement("div");
+            if (selectedFolderId != null && !currentFolder) selectedFolderId = null;
+            list.innerHTML = "";
+            breadcrumb.innerHTML = "";
 
-                item.className = "label-item";
+            const path = [];
+            let ancestor = currentFolder;
+            const visited = new Set();
+            while (ancestor && !visited.has(String(ancestor.id))) {
+                visited.add(String(ancestor.id));
+                path.unshift(ancestor);
+                ancestor = labels.find(item =>
+                    ancestor.parentId != null &&
+                    String(item.id) === String(ancestor.parentId)
+                );
+            }
 
-                const noteLines = (label.note || "").split(/\n/).map(line => line.trim()).filter(Boolean);
-                const linesHtml = noteLines.length
-                    ? noteLines.map(line => `<div class="label-card-line">${escapeHTML(line)}</div>`).join("")
-                    : `<div class="label-card-line empty">No items</div>`;
+            const rootCrumb = document.createElement("button");
+            rootCrumb.type = "button";
+            rootCrumb.textContent = "All folders";
+            rootCrumb.addEventListener("click", function () {
+                selectedFolderId = null;
+                renderLabels();
+            });
+            breadcrumb.appendChild(rootCrumb);
 
-                item.innerHTML = `
-
-                    <div class="label-card theme-${label.color || "white"}" data-label-id="${label.id}" style="cursor:pointer;">
-                        <div class="label-card-header">
-                            <div class="label-card-title">${escapeHTML(label.name)}</div>
-                            <div class="label-card-actions">
-                                <button class="label-delete-btn" onclick="event.stopPropagation(); deleteLabel(${label.id})" title="Delete">Delete</button>
-                                <button class="label-archive-btn" onclick="event.stopPropagation(); archiveLabel(${label.id})" title="Archive label">Archive</button>
-                            </div>
-                        </div>
-
-                        <div class="label-card-body">
-                            ${linesHtml}
-                        </div>
-
-                        <div class="label-card-footer">
-                            <div class="label-card-dots">
-                                <span class="label-card-dot white"></span>
-                                <span class="label-card-dot blue"></span>
-                                <span class="label-card-dot green"></span>
-                                <span class="label-card-dot red"></span>
-                                <span class="label-card-dot gold"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                `;
-
-                item.querySelector(".label-card").addEventListener("click", function () {
-                    openNoteEditor(Number(this.dataset.labelId));
+            path.forEach(function (folder, index) {
+                const crumb = document.createElement("button");
+                crumb.type = "button";
+                crumb.textContent = folder.name;
+                crumb.disabled = index === path.length - 1;
+                crumb.addEventListener("click", function () {
+                    selectedFolderId = folder.id;
+                    renderLabels();
                 });
-
-                list.appendChild(item);
-
+                breadcrumb.appendChild(crumb);
             });
 
+            heading.textContent = currentFolder ? currentFolder.name : "My Folders";
+            newNoteButton.hidden = !currentFolder;
+
+            const childFolders = labels.filter(folder =>
+                String(folder.parentId) === String(selectedFolderId)
+            );
+            const notes = currentFolder ? currentFolder.notes : [];
+            count.textContent = `${childFolders.length} folder(s) · ${notes.length} note(s)`;
+
+            const hasContent = childFolders.length > 0 || notes.length > 0;
+            empty.style.display = hasContent ? "none" : "block";
+            document.getElementById("emptyTitle").textContent =
+                currentFolder ? "This folder is empty" : "No folders yet";
+            document.getElementById("emptyDescription").textContent =
+                currentFolder
+                    ? "Create a subfolder or add a note to this folder."
+                    : "Create a folder to organize notes.";
+
+            childFolders.forEach(function (folder) {
+                const item = document.createElement("div");
+                item.className = "label-item";
+                item.innerHTML = `
+                    <div class="label-card folder-card theme-${escapeHTML(folder.color || "white")}" style="cursor:pointer;">
+                        <div class="label-card-header">
+                            <div class="label-card-title">📁 ${escapeHTML(folder.name)}</div>
+                            <div class="label-card-actions">
+                                <button class="folder-rename-btn" type="button" title="Rename">Rename</button>
+                                <button class="label-delete-btn" type="button" title="Delete">Delete</button>
+                                <button class="label-archive-btn" type="button" title="Archive folder">Archive</button>
+                            </div>
+                        </div>
+                        <div class="label-card-body folder-card-summary">
+                            ${folder.notes.length} note(s) ·
+                            ${labels.filter(child => String(child.parentId) === String(folder.id)).length} subfolder(s)
+                        </div>
+                    </div>`;
+
+                const card = item.querySelector(".label-card");
+                card.addEventListener("click", function () {
+                    selectedFolderId = folder.id;
+                    renderLabels();
+                });
+                item.querySelector(".folder-rename-btn").addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    renameLabel(folder.id);
+                });
+                item.querySelector(".label-delete-btn").addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    deleteLabel(folder.id);
+                });
+                item.querySelector(".label-archive-btn").addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    archiveLabel(folder.id);
+                });
+                list.appendChild(item);
+            });
+
+            notes.forEach(function (note) {
+                const item = document.createElement("div");
+                item.className = "label-item";
+                item.innerHTML = `
+                    <div class="label-card folder-note-card theme-${escapeHTML(note.color || "white")}" style="cursor:pointer;">
+                        <div class="label-card-header">
+                            <div class="label-card-title">${escapeHTML(note.title || "Untitled")}</div>
+                            <div class="label-card-actions">
+                                <button class="folder-note-edit-btn" type="button" title="Edit">Edit</button>
+                                <button class="label-delete-btn" type="button" title="Delete">Delete</button>
+                            </div>
+                        </div>
+                        <div class="label-card-body">${escapeHTML(note.body || "")}</div>
+                    </div>`;
+
+                item.querySelector(".label-card").addEventListener("click", function () {
+                    openNoteEditor(note.id);
+                });
+                item.querySelector(".folder-note-edit-btn").addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    openNoteEditor(note.id);
+                });
+                item.querySelector(".label-delete-btn").addEventListener("click", function (event) {
+                    event.stopPropagation();
+                    deleteFolderNote(note.id);
+                });
+                list.appendChild(item);
+            });
         }
 
 
@@ -1659,17 +1946,23 @@ input {
             return div.innerHTML;
         }
 
+        function syncLabelsViewButtons() {
+            const view = window.KeepNotesSettings.load().defaultView === "list"
+                ? "list"
+                : "grid";
 
-        /* ================================================
-           LOGOUT
-        ================================================= */
+            document.querySelectorAll(".labels-view-toggle button").forEach(button => {
+                button.setAttribute("aria-pressed", String(button.dataset.view === view));
+            });
+        }
 
-        function logoutUser() {
-
-            localStorage.removeItem("token");
-
-            localStorage.removeItem("user");
-
+        function setLabelsView(view) {
+            const settings = window.KeepNotesSettings.load();
+            window.KeepNotesSettings.save({
+                ...settings,
+                defaultView: view === "list" ? "list" : "grid"
+            });
+            syncLabelsViewButtons();
         }
 
 
@@ -1677,26 +1970,14 @@ input {
            LOAD
         ================================================= */
 
-        const labelInput = document.getElementById("labelInput");
-        const labelTitleInput = document.getElementById("labelTitleInput");
-
-        labelTitleInput.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                labelInput.focus();
-                const end = labelInput.value.length;
-                labelInput.setSelectionRange(end, end);
-            }
+        document.getElementById("newFolderBtn").addEventListener("click", openCreateLabel);
+        document.querySelectorAll(".labels-view-toggle button").forEach(button => {
+            button.addEventListener("click", function () {
+                setLabelsView(button.dataset.view);
+            });
         });
-
-        labelInput.addEventListener("keydown", function (event) {
-            if (event.key === "Enter" && !event.shiftKey) {
-                event.preventDefault();
-                const cursorPos = this.selectionStart;
-                const value = this.value;
-                this.value = value.slice(0, cursorPos) + "\n" + value.slice(cursorPos);
-                this.setSelectionRange(cursorPos + 1, cursorPos + 1);
-            }
+        document.getElementById("newFolderNoteBtn").addEventListener("click", function () {
+            openNoteEditor(null);
         });
 
         document.querySelectorAll(".color-dot").forEach(dot => {
@@ -1721,10 +2002,12 @@ input {
         document.getElementById("noteEditorCancel").addEventListener("click", closeNoteEditor);
         document.getElementById("noteEditorSave").addEventListener("click", saveNoteEditor);
 
+        syncLabelsViewButtons();
         renderLabels();
 
     </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 
 </html>

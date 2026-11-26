@@ -1,0 +1,11 @@
+main.main,
+main.main-content {
+    padding: 35px 35px !important;
+}
+
+@media (max-width: 850px) {
+    main.main,
+    main.main-content {
+        padding: 18px 12px !important;
+    }
+}

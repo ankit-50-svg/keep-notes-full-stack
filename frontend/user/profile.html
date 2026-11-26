@@ -6,6 +6,9 @@
 
     <title>Profile - Keep Notes</title>
     <link rel="stylesheet" href="../assets/css/profile.css">
+    <link rel="stylesheet" href="../assets/css/user-sidebar.css">
+    <link rel="stylesheet" href="../assets/css/user-content-spacing.css">
+    <link rel="stylesheet" href="../assets/css/user-mobile.css">
 </head>
 <style>
             * {
@@ -125,7 +128,7 @@
 ========================================== */
 
 .sidebar {
-    width: 270px;
+    width: 245px;
 
     background: #ffffff;
 
@@ -420,6 +423,29 @@
             color: #137333;
         }
 
+        .message.error {
+            display: block;
+            background: #fce8e6;
+            color: #c5221f;
+        }
+
+        .security-card {
+            max-width: 950px;
+            margin-top: 25px;
+        }
+
+        .security-card .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .password-reset-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #8c6900;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
         /* =========================================
            MOBILE
         ========================================= */
@@ -506,7 +532,7 @@
 
         <nav class="top-menu">
 
-            <a href="/index.html" id="logoutBtn">
+            <a href="/logout.html" id="logoutBtn">
                 Logout
             </a>
 
@@ -741,6 +767,62 @@
 
         </section>
 
+        <section class="details-card security-card" aria-labelledby="securityHeading">
+            <div class="details-header">
+                <h2 id="securityHeading">Security</h2>
+                <p>Change your password using your current password.</p>
+            </div>
+
+            <div id="passwordMessage" class="message" role="status" aria-live="polite"></div>
+
+            <form id="changePasswordForm">
+                <div class="form-row">
+                    <div class="form-group full">
+                        <label for="currentPassword">Current Password</label>
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            name="currentPassword"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="newPassword">New Password</label>
+                        <input
+                            type="password"
+                            id="newPassword"
+                            name="newPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="confirmNewPassword">Confirm New Password</label>
+                        <input
+                            type="password"
+                            id="confirmNewPassword"
+                            name="confirmNewPassword"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-save">Change Password</button>
+                </div>
+            </form>
+
+            <a class="password-reset-link" href="/password-recovery.html">
+                Forgot your password? Reset it by email.
+            </a>
+        </section>
+
     </main>
 
 </div>
@@ -937,18 +1019,66 @@
     document
         .getElementById("logoutBtn")
         .addEventListener("click", function(event) {
+            event.preventDefault();
+            window.location.href = "/logout.html";
+        });
 
+    document
+        .getElementById("changePasswordForm")
+        .addEventListener("submit", async function(event) {
             event.preventDefault();
 
-            localStorage.removeItem("token");
-            localStorage.removeItem("user");
+            const passwordMessage = document.getElementById("passwordMessage");
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmNewPassword").value;
+            const submitButton = this.querySelector('button[type="submit"]');
 
-            window.location.href =
-                "../login.html";
+            passwordMessage.className = "message";
+            passwordMessage.textContent = "";
 
+            if (newPassword !== confirmPassword) {
+                passwordMessage.className = "message error";
+                passwordMessage.textContent = "New passwords do not match.";
+                return;
+            }
+
+            const accessToken = localStorage.getItem("token");
+            if (!accessToken) {
+                passwordMessage.className = "message error";
+                passwordMessage.textContent = "Please sign in again to change your password.";
+                return;
+            }
+
+            submitButton.disabled = true;
+            try {
+                const response = await fetch("/api/auth/change-password", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${accessToken}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        currentPassword: document.getElementById("currentPassword").value,
+                        newPassword,
+                        confirmPassword
+                    })
+                });
+                const result = await response.json();
+
+                passwordMessage.className = response.ok ? "message success" : "message error";
+                passwordMessage.textContent = result.message || "Could not change password.";
+                if (response.ok) this.reset();
+            } catch (error) {
+                console.error("Change password request failed:", error);
+                passwordMessage.className = "message error";
+                passwordMessage.textContent = "Could not connect to the server. Please try again.";
+            } finally {
+                submitButton.disabled = false;
+            }
         });
 
 </script>
 
+<script src="/js/session-lifecycle.js"></script>
 </body>
 </html>

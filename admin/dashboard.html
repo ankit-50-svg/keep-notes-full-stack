@@ -215,6 +215,7 @@
 
         .topbar {
             height: 72px;
+            width: 100%;
 
             background: rgba(255, 255, 255, 0.95);
 
@@ -232,25 +233,15 @@
             z-index: 50;
         }
 
-
-        /* SEARCH */
-
         .search-box {
             width: 330px;
-
             height: 40px;
-
             background: #f8f9fa;
-
             border: 1px solid #eeeeee;
-
             border-radius: 10px;
-
             display: flex;
             align-items: center;
-
             padding: 0 13px;
-
             gap: 9px;
         }
 
@@ -260,13 +251,10 @@
         }
 
         .search-box input {
+            width: 100%;
             border: none;
             outline: none;
-
             background: transparent;
-
-            width: 100%;
-
             font-size: 13px;
         }
 
@@ -1089,12 +1077,31 @@
 
         @media (max-width: 600px) {
 
+            .topbar {
+                height: auto;
+                min-height: 0;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px 12px;
+            }
+
             .stats {
                 grid-template-columns: 1fr;
             }
 
             .search-box {
-                display: none;
+                flex: 1 1 100%;
+                width: 100%;
+                min-width: 0;
+            }
+
+            .search-box input {
+                min-width: 0;
+            }
+
+            .top-right {
+                width: 100%;
+                justify-content: flex-end;
             }
 
             .profile-info {
@@ -1247,6 +1254,11 @@
 
                 </a>
 
+                <a href="/admin/admin-login.html" class="menu-item admin-logout" id="adminLogoutButton" aria-label="Log out">
+                    <span class="menu-icon">↪</span>
+                    <span class="menu-text">Log out</span>
+                </a>
+
             </div>
 
         </aside>
@@ -1265,15 +1277,14 @@
             <header class="topbar">
 
                 <div class="search-box">
-
-                    <span class="search-icon">
-                        🔍
-                    </span>
-
-                    <input type="text" placeholder="Search users, activity...">
-
+                    <span class="search-icon">🔍</span>
+                    <input
+                        type="text"
+                        id="dashboardSearch"
+                        placeholder="Search users, activity..."
+                        aria-label="Search users and activity"
+                    >
                 </div>
-
 
                 <div class="top-right">
 
@@ -1498,7 +1509,7 @@
                             <div class="chart-summary">
 
                                 <div>
-                                    <div class="chart-number">
+                                    <div class="chart-number" id="activityTotal">
                                         0
                                     </div>
 
@@ -1510,30 +1521,9 @@
                             </div>
 
 
-                            <div class="chart-line">
+                            <div class="chart-line" id="activityChart"></div>
 
-                                <div class="bar" style="height:35%"></div>
-                                <div class="bar" style="height:50%"></div>
-                                <div class="bar" style="height:42%"></div>
-                                <div class="bar" style="height:72%"></div>
-                                <div class="bar" style="height:58%"></div>
-                                <div class="bar" style="height:85%"></div>
-                                <div class="bar" style="height:68%"></div>
-
-                            </div>
-
-
-                            <div class="chart-days">
-
-                                <span>Mon</span>
-                                <span>Tue</span>
-                                <span>Wed</span>
-                                <span>Thu</span>
-                                <span>Fri</span>
-                                <span>Sat</span>
-                                <span>Sun</span>
-
-                            </div>
+                            <div class="chart-days" id="activityDays"></div>
 
                         </div>
 
@@ -1710,7 +1700,7 @@
 
                                 <!-- USER 1 -->
 
-                                <tr>
+                                <tr class="dashboard-empty-state">
 
                                     <td>
 
@@ -2003,43 +1993,403 @@
 
         }
 
-        async function loadDashboardTodayLogins() {
+        function filterDashboardContent() {
+            const searchInput =
+                document.getElementById("dashboardSearch");
+            const query =
+                searchInput ? searchInput.value.trim().toLowerCase() : "";
+            const usersTable =
+                document.getElementById("usersTable");
+            const oldUserMessage =
+                usersTable && usersTable.querySelector(".dashboard-search-empty");
 
-            try {
+            if (oldUserMessage) {
+                oldUserMessage.remove();
+            }
 
-                const response =
-                    await fetch("/admin/login-activities");
+            if (usersTable) {
+                let hasVisibleUser = false;
 
-                if (!response.ok) {
-                    throw new Error("API Error: " + response.status);
-                }
-
-                const data =
-                    await response.json();
-
-                if (data.success) {
-
-                    const element =
-                        document.getElementById(
-                            "dashboardTodayLogins"
-                        );
-
-                    if (element) {
-                        element.textContent =
-                            data.todayLoginCount;
+                Array.from(usersTable.querySelectorAll("tr")).forEach(function (row) {
+                    if (row.classList.contains("dashboard-empty-state")) {
+                        row.hidden = Boolean(query);
+                        if (!query) hasVisibleUser = true;
+                        return;
                     }
+
+                    const searchableText = Array.from(row.cells)
+                        .slice(0, -1)
+                        .map(function (cell) {
+                            return cell.textContent;
+                        })
+                        .join(" ")
+                        .toLowerCase();
+                    const matches = !query || searchableText.includes(query);
+
+                    row.hidden = !matches;
+                    if (matches) hasVisibleUser = true;
+                });
+
+                if (query && !hasVisibleUser) {
+                    const row = document.createElement("tr");
+                    row.className = "dashboard-search-empty";
+                    row.innerHTML =
+                        '<td colspan="6" style="text-align:center;padding:25px;">No matching users found.</td>';
+                    usersTable.appendChild(row);
+                }
+            }
+
+            const activityList =
+                document.getElementById("loginActivity");
+
+            if (activityList) {
+                const oldActivityMessage =
+                    activityList.querySelector(".activity-search-empty");
+
+                if (oldActivityMessage) {
+                    oldActivityMessage.remove();
                 }
 
-            } catch (error) {
+                const activityItems =
+                    Array.from(activityList.querySelectorAll(".activity-item"));
+                let hasMatchingActivity = false;
 
-                console.error(
-                    "Dashboard Today's Login Error:",
-                    error
-                );
+                activityItems.forEach(function (item) {
+                    const matches =
+                        !query || item.textContent.toLowerCase().includes(query);
 
+                    item.hidden = !matches;
+                    if (matches) hasMatchingActivity = true;
+                });
+
+                if (query && activityItems.length > 0 && !hasMatchingActivity) {
+                    const message = document.createElement("div");
+                    message.className = "activity-search-empty";
+                    message.textContent = "No matching activity found.";
+                    activityList.appendChild(message);
+                }
             }
         }
-        loadDashboardTodayLogins();
+
+        document
+            .getElementById("dashboardSearch")
+            .addEventListener("input", filterDashboardContent);
+
+        function parseDashboardDate(value) {
+            if (!value) return null;
+
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? null : date;
+        }
+
+        function formatDashboardDate(value) {
+            const date = parseDashboardDate(value);
+            return date
+                ? date.toLocaleString("en-IN", {
+                    day: "2-digit",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+                : "--";
+        }
+
+        function renderDashboardActivityItem(icon, title, detail, timestamp) {
+            const item = document.createElement("div");
+            item.className = "activity-item";
+
+            const iconElement = document.createElement("div");
+            iconElement.className = "activity-dot";
+            iconElement.textContent = icon;
+
+            const details = document.createElement("div");
+            details.className = "activity-details";
+            const heading = document.createElement("strong");
+            heading.textContent = title;
+            const description = document.createElement("span");
+            description.textContent = detail;
+            details.append(heading, description);
+
+            const time = document.createElement("div");
+            time.className = "activity-time";
+            time.textContent = formatDashboardDate(timestamp);
+            item.append(iconElement, details, time);
+            return item;
+        }
+
+        function renderDashboardActivityChart(activityData, users, feedback) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const days = Array.from({ length: 7 }, function (_, index) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - (6 - index));
+                return { date: date, count: 0 };
+            });
+
+            function addActivity(value) {
+                const date = parseDashboardDate(value);
+                if (!date) return;
+
+                const day = days.find(function (item) {
+                    return item.date.toDateString() === date.toDateString();
+                });
+                if (day) day.count += 1;
+            }
+
+            (activityData.activities || []).forEach(function (activity) {
+                addActivity(activity.loginTime);
+                addActivity(activity.logoutTime);
+            });
+            (activityData.failedAttempts || []).forEach(function (attempt) {
+                addActivity(attempt.createdAt);
+            });
+            users.forEach(function (user) {
+                addActivity(user.createdAt);
+            });
+            feedback.forEach(function (item) {
+                addActivity(item.createdAt);
+            });
+
+            const total = days.reduce(function (sum, day) {
+                return sum + day.count;
+            }, 0);
+            const totalElement = document.getElementById("activityTotal");
+            const chart = document.getElementById("activityChart");
+            const dayLabels = document.getElementById("activityDays");
+            if (!totalElement || !chart || !dayLabels) return;
+
+            totalElement.textContent = total;
+            chart.textContent = "";
+            dayLabels.textContent = "";
+            const maximum = Math.max.apply(null, days.map(day => day.count));
+
+            days.forEach(function (day) {
+                const bar = document.createElement("div");
+                bar.className = "bar";
+                bar.style.height = maximum
+                    ? `${Math.max((day.count / maximum) * 100, 3)}%`
+                    : "0%";
+                bar.title = `${day.count} activities`;
+                bar.setAttribute(
+                    "aria-label",
+                    `${day.date.toLocaleDateString("en-IN", { weekday: "long" })}: ${day.count} activities`
+                );
+                chart.appendChild(bar);
+
+                const label = document.createElement("span");
+                label.textContent = day.date.toLocaleDateString("en-IN", {
+                    weekday: "short"
+                });
+                dayLabels.appendChild(label);
+            });
+        }
+
+        function renderDashboardRecentActivity(activityData, users, feedback) {
+            const activityList = document.getElementById("loginActivity");
+            if (!activityList) return;
+
+            const events = [];
+            (activityData.activities || []).forEach(function (activity) {
+                if (activity.loginTime) {
+                    events.push({
+                        icon: "🔐",
+                        title: "User Login",
+                        detail: `${activity.name || "User"}${activity.email ? ` · ${activity.email}` : ""}`,
+                        time: activity.loginTime
+                    });
+                }
+                if (activity.logoutTime) {
+                    events.push({
+                        icon: "🚪",
+                        title: "User Logout",
+                        detail: `${activity.name || "User"}${activity.email ? ` · ${activity.email}` : ""}`,
+                        time: activity.logoutTime
+                    });
+                }
+            });
+            (activityData.failedAttempts || []).forEach(function (attempt) {
+                events.push({
+                    icon: "⚠️",
+                    title: "Failed Login",
+                    detail: "User identity unavailable",
+                    time: attempt.createdAt
+                });
+            });
+            users.forEach(function (user) {
+                if (user.createdAt) {
+                    events.push({
+                        icon: "👤",
+                        title: "New User",
+                        detail: `${user.name || "User"}${user.email ? ` · ${user.email}` : ""}`,
+                        time: user.createdAt
+                    });
+                }
+            });
+            feedback.forEach(function (item) {
+                if (item.createdAt) {
+                    events.push({
+                        icon: "💬",
+                        title: "New Feedback",
+                        detail: `${item.userName || "User"}: ${item.message || ""}`,
+                        time: item.createdAt
+                    });
+                }
+            });
+
+            events.sort(function (left, right) {
+                return (parseDashboardDate(right.time) || 0) -
+                    (parseDashboardDate(left.time) || 0);
+            });
+            activityList.textContent = "";
+
+            if (events.length === 0) {
+                activityList.appendChild(renderDashboardActivityItem(
+                    "🔐",
+                    "No activity yet",
+                    "Login, logout and registration activity will appear here.",
+                    null
+                ));
+                return;
+            }
+
+            events.slice(0, 3).forEach(function (event) {
+                activityList.appendChild(renderDashboardActivityItem(
+                    event.icon,
+                    event.title,
+                    event.detail,
+                    event.time
+                ));
+            });
+        }
+
+        function renderDashboardRecentFeedback(items) {
+            const feedbackList = document.getElementById("feedbackList");
+            const feedbackCount = document.getElementById("totalFeedback");
+            if (!feedbackList) return;
+
+            if (feedbackCount) feedbackCount.textContent = items.length;
+            feedbackList.textContent = "";
+            const latestItems = items.slice().sort(function (left, right) {
+                return (parseDashboardDate(right.createdAt) || 0) -
+                    (parseDashboardDate(left.createdAt) || 0);
+            }).slice(0, 3);
+
+            if (latestItems.length === 0) {
+                const empty = document.createElement("div");
+                empty.className = "feedback-item";
+                const message = document.createElement("p");
+                message.textContent =
+                    "User feedback will appear here after users submit it.";
+                empty.appendChild(message);
+                feedbackList.appendChild(empty);
+                return;
+            }
+
+            latestItems.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "feedback-item";
+
+                const top = document.createElement("div");
+                top.className = "feedback-top";
+                const user = document.createElement("div");
+                user.className = "feedback-user";
+                const avatar = document.createElement("div");
+                avatar.className = "feedback-avatar";
+                avatar.textContent = String(item.userName || "U")
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase();
+                const name = document.createElement("strong");
+                name.textContent = item.userName || "User";
+                user.append(avatar, name);
+
+                const stars = document.createElement("div");
+                stars.className = "stars";
+                stars.textContent = item.rating
+                    ? `${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}`
+                    : "No rating";
+                top.append(user, stars);
+
+                const message = document.createElement("p");
+                message.textContent = item.message || "";
+                card.append(top, message);
+                feedbackList.appendChild(card);
+            });
+        }
+
+        async function fetchDashboardResource(url, label) {
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`${label} request failed (HTTP ${response.status}).`);
+            }
+
+            const data = await response.json();
+            if (!data.success) {
+                throw new Error(data.message || `Could not load ${label.toLowerCase()}.`);
+            }
+            return data;
+        }
+
+        async function loadDashboardInsights(users) {
+            const results = await Promise.allSettled([
+                fetchDashboardResource("/admin/login-activities", "Activity"),
+                fetchDashboardResource("/admin/feedback", "Feedback")
+            ]);
+            const activityResult = results[0];
+            const feedbackResult = results[1];
+
+            if (activityResult.status === "fulfilled" &&
+                Array.isArray(activityResult.value.activities)) {
+                const activityData = activityResult.value;
+                const todayLogins = document.getElementById("dashboardTodayLogins");
+                if (todayLogins) {
+                    todayLogins.textContent = activityData.todayLoginCount;
+                }
+                renderDashboardActivityChart(
+                    activityData,
+                    users,
+                    feedbackResult.status === "fulfilled" &&
+                        Array.isArray(feedbackResult.value.feedback)
+                        ? feedbackResult.value.feedback
+                        : []
+                );
+                renderDashboardRecentActivity(
+                    activityData,
+                    users,
+                    feedbackResult.status === "fulfilled" &&
+                        Array.isArray(feedbackResult.value.feedback)
+                        ? feedbackResult.value.feedback
+                        : []
+                );
+            } else {
+                const error = activityResult.status === "rejected"
+                    ? activityResult.reason
+                    : new Error("The activity response did not contain records.");
+                console.error("Dashboard Activity Error:", error);
+                document.getElementById("dashboardTodayLogins").textContent = "—";
+                document.getElementById("activityTotal").textContent = "—";
+                document.getElementById("activityChart").textContent = "";
+                document.getElementById("activityDays").textContent = "";
+                document.getElementById("loginActivity").textContent =
+                    "Could not load recent activity.";
+            }
+
+            if (feedbackResult.status === "fulfilled" &&
+                Array.isArray(feedbackResult.value.feedback)) {
+                renderDashboardRecentFeedback(feedbackResult.value.feedback);
+            } else {
+                const error = feedbackResult.status === "rejected"
+                    ? feedbackResult.reason
+                    : new Error("The feedback response did not contain records.");
+                console.error("Dashboard Feedback Error:", error);
+                document.getElementById("totalFeedback").textContent = "—";
+                document.getElementById("feedbackList").textContent =
+                    "Could not load recent feedback.";
+            }
+
+            filterDashboardContent();
+        }
         /* ==========================================
            LOAD USERS FROM MONGODB
         ========================================== */
@@ -2086,10 +2436,14 @@
                         data.message
                     );
 
+                    await loadDashboardInsights([]);
                     return;
 
                 }
 
+                if (!Array.isArray(data.users)) {
+                    throw new Error("The users response did not contain a user list.");
+                }
 
 
                 /* ==========================================
@@ -2165,13 +2519,10 @@
                    NO USERS
                 ========================================== */
 
-                if (
-                    !data.users ||
-                    data.users.length === 0
-                ) {
+                if (data.users.length === 0) {
 
                     usersTable.innerHTML = `
-                    <tr>
+                    <tr class="dashboard-empty-state">
                         <td
                             colspan="6"
                             style="
@@ -2184,6 +2535,7 @@
                     </tr>
                 `;
 
+                    await loadDashboardInsights([]);
                     return;
 
                 }
@@ -2315,7 +2667,7 @@
 
                 });
 
-
+                await loadDashboardInsights(data.users);
 
                 console.log(
                     "Dashboard users loaded successfully:",
@@ -2330,6 +2682,7 @@
                     "Dashboard Error:",
                     error
                 );
+                await loadDashboardInsights([]);
 
             }
 
@@ -2345,6 +2698,10 @@
 
     </script>
 
+    <script src="/admin/admin-appearance.js" defer></script>
+    <script src="/admin/admin-notifications.js" defer></script>
+    <script src="/admin/admin-system.js" defer></script>
+    <script src="/admin/admin-logout.js" defer></script>
 </body>
 
 </html>

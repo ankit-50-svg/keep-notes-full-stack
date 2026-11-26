@@ -387,6 +387,18 @@
             "DOMContentLoaded",
             function () {
 
+                const oldAdminToken = localStorage.getItem("adminToken");
+                const endOldSession = oldAdminToken
+                    ? fetch("/admin/security/logout", {
+                        method: "POST",
+                        headers: { "Authorization": `Bearer ${oldAdminToken}` }
+                    }).catch(function (error) {
+                        console.warn("Could not close the previous admin session:", error);
+                    })
+                    : Promise.resolve();
+                localStorage.removeItem("adminToken");
+                localStorage.removeItem("admin");
+
                 const form =
                     document.getElementById("adminLoginForm");
 
@@ -405,6 +417,7 @@
                     async function (event) {
 
                         event.preventDefault();
+                        await endOldSession;
 
 
                         console.log(
@@ -467,19 +480,43 @@
                             );
 
 
-                            const data =
-                                await response.json();
+                            let data = await response.json();
 
+                            if (data.requiresTwoFactor) {
+                                const code = prompt(
+                                    "Enter the 6-digit code sent to your admin email:"
+                                );
+                                if (code === null) {
+                                    message.textContent = "Two-factor verification cancelled.";
+                                    message.className = "message error";
+                                    return;
+                                }
 
-                            console.log(
-                                "Server response:",
-                                data
-                            );
-
+                                const verifyResponse = await fetch(
+                                    "/admin/login/verify-2fa",
+                                    {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/json"
+                                        },
+                                        body: JSON.stringify({
+                                            challengeToken: data.challengeToken,
+                                            code: code.trim()
+                                        })
+                                    }
+                                );
+                                data = await verifyResponse.json();
+                                if (!verifyResponse.ok || !data.success) {
+                                    message.textContent = data.message ||
+                                        "Two-factor verification failed.";
+                                    message.className = "message error";
+                                    return;
+                                }
+                            }
 
                             // SUCCESS
 
-                            if (data.success) {
+                            if (response.ok && data.success && data.token) {
 
                                 message.textContent =
                                     "Login successful!";
@@ -496,6 +533,7 @@
                                         data.admin
                                     )
                                 );
+                                localStorage.setItem("adminToken", data.token);
 
 
                                 // REDIRECT
