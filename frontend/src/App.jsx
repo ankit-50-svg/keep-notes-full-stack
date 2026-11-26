@@ -1,7 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function App() {
     const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+    }, []);
 
     return (
         <>

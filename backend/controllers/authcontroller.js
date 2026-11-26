@@ -3,14 +3,7 @@ const LoginActivity = require("../models/LoginActivity");
 const Label = require("../models/label");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const nodemailer = require("nodemailer");
-const { createHash, randomBytes, randomUUID } = require("node:crypto");
-const { notifyAdmins, recordFailedLogin } = require("../services/adminNotifications");
-const { getSystemSettings } = require("../services/systemSettings");
-const SESSION_LEASE_MS = 3 * 60 * 1000;
-const PASSWORD_RESET_TTL_MS = 30 * 60 * 1000;
-const PASSWORD_RESET_MESSAGE =
-    "If an account exists for that email, a password reset link will be sent.";
+const { randomUUID } = require("node:crypto");
 
 // =========================
 // REGISTER
