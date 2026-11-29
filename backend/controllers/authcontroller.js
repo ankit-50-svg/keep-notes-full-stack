@@ -4,6 +4,9 @@ const Label = require("../models/label");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { randomUUID } = require("node:crypto");
+const { recordFailedLogin } = require("../services/adminNotifications");
+
+const SESSION_LEASE_MS = 2 * 60 * 1000;
 
 // =========================
 // REGISTER
@@ -145,6 +148,13 @@ const login = async (req, res) => {
             return res.status(403).json({
                 success: false,
                 message: "This account has been deactivated."
+            });
+        }
+
+        if (!process.env.JWT_SECRET) {
+            return res.status(503).json({
+                success: false,
+                message: "Login is unavailable because JWT_SECRET is not configured."
             });
         }
 

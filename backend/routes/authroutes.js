@@ -26,10 +26,9 @@ router.post("/forgot-password", requestPasswordReset);
 router.post("/reset-password", resetPassword);
 
 router.post("/heartbeat", authMiddleware, heartbeat);
-<<<<<<< HEAD
+
 router.post("/change-password", authMiddleware, changePassword);
-=======
->>>>>>> 300cb04e8b422e0fe186c36e5bf8005dde092677
+
 
 // LOGOUT
 router.post("/logout", authMiddleware, logout);

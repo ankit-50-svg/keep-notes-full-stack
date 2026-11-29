@@ -336,3 +336,378 @@ button {
         padding: 14px 10px !important;
     }
 }
+
+.panel-menu-toggle,
+.panel-menu-backdrop,
+.panel-menu-brand,
+.panel-header-brand {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    body.panel-menu-enabled .panel-menu-toggle {
+        position: relative;
+        z-index: 1201;
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: grid;
+        place-items: center;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #202124;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+
+    body.panel-menu-enabled .panel-menu-toggle:focus-visible {
+        outline: 3px solid rgba(244, 180, 0, 0.45);
+        outline-offset: 2px;
+    }
+
+    body.panel-menu-enabled .top-navbar,
+    body.panel-menu-enabled .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 1100;
+        min-width: 0;
+    }
+
+    body.panel-menu-enabled .topbar {
+        justify-content: flex-start !important;
+    }
+
+    body.panel-menu-enabled .topbar .top-right,
+    body.panel-menu-enabled .topbar .topbar-right {
+        display: flex !important;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-left: auto;
+    }
+
+    body.panel-menu-enabled .topbar .profile {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    body.panel-menu-enabled .topbar .profile-info {
+        display: block !important;
+        min-width: 0;
+    }
+
+    body.panel-menu-enabled .topbar .profile-info > strong,
+    body.panel-menu-enabled .topbar .profile-info > .profile-name {
+        display: block !important;
+        color: #202124;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    body.panel-menu-enabled .topbar .profile-info > span,
+    body.panel-menu-enabled .topbar .profile-info > .profile-role {
+        display: none !important;
+    }
+
+    body.panel-menu-enabled .topbar .notification {
+        flex: 0 0 auto;
+    }
+
+    body.panel-menu-enabled .top-navbar {
+        flex-wrap: nowrap !important;
+    }
+
+    body.panel-menu-enabled .top-navbar .logo {
+        min-width: 0;
+        flex: 0 0 auto;
+    }
+
+    body.panel-menu-enabled .top-navbar .top-menu {
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+
+    body.panel-menu-enabled .topbar .panel-header-brand {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        color: #202124;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    body.panel-menu-enabled .topbar .panel-header-brand .brand-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+    }
+
+    body.panel-menu-enabled .sidebar .panel-menu-brand {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 11px;
+        margin: 0 0 8px;
+        padding: 4px 8px 16px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #202124;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    body.panel-menu-enabled .sidebar .panel-menu-brand .logo-icon {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+    }
+
+    body.panel-menu-enabled .topbar .search-box {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    @media (max-width: 600px) {
+        body.panel-menu-enabled .topbar .panel-header-brand {
+            order: 0;
+        }
+
+        body.panel-menu-enabled .topbar .top-right,
+        body.panel-menu-enabled .topbar .topbar-right {
+            order: 1;
+        }
+
+        body.panel-menu-enabled .topbar .search-box,
+        body.panel-menu-enabled .topbar .top-search {
+            order: 2;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .topbar {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px 12px;
+            height: auto;
+            min-height: 0;
+            padding: 10px 12px !important;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .panel-header-brand {
+            grid-column: 1;
+            grid-row: 1;
+            min-width: 0;
+            justify-self: start;
+            align-self: center;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .top-right {
+            grid-column: 2;
+            grid-row: 1;
+            width: auto !important;
+            margin: 0;
+            justify-self: end;
+            align-self: center;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .search-box {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            width: 100% !important;
+            min-width: 0;
+            height: 42px;
+            margin: 0;
+        }
+    }
+
+    @media (max-width: 400px) {
+        body.panel-menu-enabled:has(#dashboardSearch) .panel-header-brand {
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .panel-header-brand .brand-icon {
+            width: 32px;
+            height: 32px;
+            flex-basis: 32px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .top-right {
+            gap: 6px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .panel-menu-toggle {
+            width: 38px;
+            flex-basis: 38px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .notification {
+            width: 34px;
+            height: 34px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .profile {
+            gap: 6px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .profile-avatar {
+            width: 32px;
+            height: 32px;
+        }
+
+        body.panel-menu-enabled:has(#dashboardSearch) .profile-info > strong {
+            font-size: 10px;
+        }
+    }
+
+    @media (max-width: 360px) {
+        body.panel-menu-enabled .topbar .profile-avatar {
+            display: none;
+        }
+
+        body.panel-menu-enabled .topbar .panel-header-brand {
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        body.panel-menu-enabled .topbar .panel-header-brand .brand-icon {
+            width: 32px;
+            height: 32px;
+            flex-basis: 32px;
+        }
+    }
+
+    body.panel-menu-enabled .sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        z-index: 1200 !important;
+        display: flex !important;
+        flex: none !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        width: min(300px, calc(100vw - 56px)) !important;
+        max-width: 300px !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        padding: 18px 14px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        border: 0 !important;
+        border-right: 1px solid #e5e7eb !important;
+        background: #ffffff !important;
+        box-shadow: 12px 0 32px rgba(32, 33, 36, 0.14);
+        transform: translateX(-105%);
+        transition: transform 220ms ease;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body.panel-menu-enabled .sidebar .sidebar-item,
+    body.panel-menu-enabled .sidebar .menu-item {
+        display: flex !important;
+        flex: 0 0 auto !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        gap: 12px !important;
+        font-size: 14px !important;
+        line-height: 1.35 !important;
+        text-align: left;
+        white-space: normal !important;
+    }
+
+    body.panel-menu-enabled .sidebar .menu-text,
+    body.panel-menu-enabled .sidebar .brand-text,
+    body.panel-menu-enabled .sidebar .brand-name,
+    body.panel-menu-enabled .sidebar .admin-label,
+    body.panel-menu-enabled .sidebar .admin-badge,
+    body.panel-menu-enabled .sidebar .sidebar-title {
+        display: block !important;
+    }
+
+    body.panel-menu-enabled .sidebar .brand {
+        justify-content: flex-start !important;
+        padding: 5px 8px 18px !important;
+    }
+
+    body.panel-menu-enabled .sidebar .menu {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 5px !important;
+        width: 100%;
+    }
+
+    body.panel-menu-enabled .sidebar .sidebar-bottom {
+        margin-top: auto;
+    }
+
+    body.panel-menu-enabled .panel-menu-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1190;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(32, 33, 36, 0.48);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 220ms ease, visibility 220ms ease;
+        touch-action: manipulation;
+    }
+
+    body.panel-menu-enabled.panel-menu-open {
+        overflow: hidden;
+    }
+
+    body.panel-menu-enabled.panel-menu-open .sidebar {
+        transform: translateX(0);
+    }
+
+    body.panel-menu-enabled.panel-menu-open .panel-menu-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    body.panel-menu-enabled .dashboard,
+    body.panel-menu-enabled .app,
+    body.panel-menu-enabled .content-area {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    body.panel-menu-enabled .main,
+    body.panel-menu-enabled .main-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.panel-menu-enabled .sidebar,
+    body.panel-menu-enabled .panel-menu-backdrop {
+        transition: none;
+    }
+}

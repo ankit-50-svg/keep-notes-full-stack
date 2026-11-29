@@ -762,8 +762,15 @@ button {
    RESPONSIVE - MOBILE
    ========================================================= */
 @media (max-width: 700px) {
+    html,
+    body {
+        overflow-x: hidden;
+    }
+
     .nav-container {
+        position: relative;
         min-height: 65px;
+        width: calc(100% - 28px);
     }
 
     .nav-links,
@@ -778,44 +785,104 @@ button {
     .nav-links.active,
     .nav-buttons.active {
         display: flex;
-    }
-
-    .nav-container {
-        flex-wrap: wrap;
+        position: absolute;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+        background: #ffffff;
+        box-shadow: 0 14px 30px rgba(32, 33, 36, 0.12);
     }
 
     .nav-links.active {
-        width: 100%;
-        order: 3;
+        top: 58px;
         flex-direction: column;
-        padding: 15px 0;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+        padding: 8px 12px 0;
+        border: 1px solid var(--border);
+        border-bottom: 0;
+        border-radius: 14px 14px 0 0;
+    }
+
+    .nav-links.active a {
+        min-height: 46px;
+        display: flex;
+        align-items: center;
+        padding: 0 10px;
+        border-bottom: 1px solid #f1f3f4;
+        font-size: 15px;
     }
 
     .nav-buttons.active {
+        top: 202px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 10px 12px 12px;
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: 0 0 14px 14px;
+    }
+
+    .nav-buttons.active .btn {
+        min-height: 44px;
         width: 100%;
-        order: 4;
-        padding-bottom: 15px;
     }
 
     .hero {
-        padding: 65px 0 75px;
+        padding: 46px 0 58px;
+    }
+
+    .hero-container {
+        width: calc(100% - 32px);
+        gap: 40px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .badge {
+        margin-bottom: 18px;
     }
 
     .hero-content h1 {
-        font-size: 45px;
+        margin-bottom: 18px;
+        font-size: clamp(38px, 12vw, 46px);
+        line-height: 1.08;
         letter-spacing: -2px;
     }
 
     .hero-description {
+        margin-bottom: 25px;
         font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-buttons {
+        width: 100%;
+        margin-bottom: 30px;
     }
 
     .hero-info {
-        gap: 13px;
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .info-divider {
+        height: 28px;
+    }
+
+    .preview-window {
+        max-width: 430px;
+        transform: none;
     }
 
     .preview-body {
-        padding: 15px;
+        min-height: 0;
+        padding: 16px;
     }
 
     .notes-preview {
@@ -826,31 +893,94 @@ button {
         grid-column: auto;
     }
 
+    .note-card {
+        min-height: 118px;
+    }
+
     .features-section,
     .how-section,
     .about-section {
-        padding: 75px 0;
+        padding: 68px 0;
+    }
+
+    .section-container,
+    .about-container,
+    .footer-container,
+    .cta-container,
+    .footer-bottom {
+        width: calc(100% - 32px);
+    }
+
+    .section-heading {
+        margin-bottom: 36px;
+    }
+
+    .section-heading h2,
+    .about-content h2 {
+        font-size: 34px;
+        line-height: 1.16;
+        letter-spacing: -1.2px;
+    }
+
+    .section-heading p {
+        margin-top: 12px;
+        font-size: 14px;
     }
 
     .features-grid,
     .steps-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .feature-card,
+    .step {
+        padding: 24px 22px;
     }
 
     .about-container {
-        gap: 50px;
+        gap: 42px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+    }
+
+    .about-card {
+        width: min(280px, 88%);
+        min-height: 250px;
+        transform: none;
+    }
+
+    .cta-section {
+        padding: 68px 0;
+    }
+
+    .cta-container h2 {
+        font-size: 36px;
     }
 
     .footer-container {
+        padding: 50px 0 38px;
         flex-direction: column;
+        gap: 38px;
     }
 
     .footer-links {
-        gap: 45px;
-        flex-wrap: wrap;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-links a {
+        min-height: 28px;
+        display: flex;
+        align-items: center;
     }
 
     .footer-bottom {
+        padding: 18px 0;
         flex-direction: column;
         gap: 8px;
     }

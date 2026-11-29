@@ -21,7 +21,7 @@ function App() {
                         <a href="/about.html">About</a>
                         <a href="/contact.html">Contact</a>
                     </nav>
-                    <div className="nav-buttons">
+                    <div className={`nav-buttons${menuOpen ? " active" : ""}`}>
                         <a href="/login.html" className="btn btn-login">Login</a>
                         <a href="/register.html" className="btn btn-primary">Sign in</a>
                     </div>
