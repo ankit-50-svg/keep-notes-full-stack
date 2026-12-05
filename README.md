@@ -5,7 +5,6 @@ Built with **Node.js, Express, MongoDB (Mongoose)** and **JWT authentication**.
 
 live demo : https://keep-notes-full-stack.onrender.com/
 
-admin live demo : https://keep-notes-full-stack.onrender.com/admin/admin-login.html
 ---
 
 ## ✨ Features
